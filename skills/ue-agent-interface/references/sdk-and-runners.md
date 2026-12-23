@@ -4,25 +4,27 @@
 
 需要 workspace、operation、artifact、PIE 等 typed handle，或需连续消费结果时使用 SDK。
 普通单次调用见 [CLI](cli.md)，不为简单查询创建临时 Python。已有 SDK 流程中的查询可复用同一 Client。
-例如直接编辑 HJSON 后，沿用已导出的 `target` 和短名称导入：
+在已有 SDK 会话中，将待编辑资产的 UE 包路径传给 `target`。把下面打印出的本机路径交给文件工具。
 
 ```python
-import uai
+from pathlib import Path
 
-with uai.connect_project() as client:
-    workspace = client.content_graph.open_workspace(target, name="current")
-    result = workspace.import_changes()
-    result.raise_for_error()
-    print(result.payload.get("warnings"), result.payload.get("workspace_refresh"))
+opened = client.asset.open(at=target)
+opened.raise_for_error()
+draft = opened.payload["draft"]
+author_file = Path(draft) / opened.payload["file"]
+print(author_file)
 ```
 
-已有 SDK 环境直接运行：
+编辑完成后，`client.asset.apply(drafts=[draft])` 接收上面保留的草稿目录。检查返回的业务状态。创建与诊断定位见 [HJSON 资产编辑](hjson-workspace.md#资产编辑)。
+
+Windows Codex 会话已将 `VIRTUAL_ENV` 绑定到项目的 `.venv-sdk` 时，在项目根或子目录直接用 `py <script.py>`。脚本启动 Python 子进程时沿用 `sys.executable`。未加载项目绑定的会话在含 `.uproject` 的项目根用以下入口。
 
 ```powershell
 python.exe UeAgentInterfaceCMD/tools/sdk_environment.py run -- <script.py>
 ```
 
-SDK 与 CLI 共用预装环境，安装与卸载见 [CLI](cli.md#项目与安装)。独立连接见 CMD `docs/PYTHON_SDK_AND_CLI.md`。
+SDK 与 CLI 共用预装环境，安装与卸载见 [CLI](cli.md#项目与安装)。`uai.connect_project()` 从当前目录向上发现项目。项目外可以显式传入项目文件或项目根。见 CMD `docs/PYTHON_SDK_AND_CLI.md`。
 
 按决策边界组织有限批次，逐项检查 Result。前步生成的名称或字段能从公开结果确定性取得时继续；
 换命令或换资产本身不要求返回模型。需要新设计/视觉判断时结束批次。
@@ -39,14 +41,14 @@ SDK 普通调用用 named method；动态自动化已持有精确命令名和参
 警告不等于操作失败，不因此自动重试已经成功的写入。
 完整公开 payload 按需存任务文件，在执行脚本内一次输出下一判断需要的状态、诊断和产物路径。
 摘要已覆盖判断时直接消费；缺字段或出现异常再定向读原结果，不反复用全文搜索重建同一份摘要。
-文件通过 `result.artifacts` 的公开 handle 取得：
+导出或截图返回 artifact 时，给 `materialize(destination)` 传入本次任务选定的项目相对输出名。
 
 ```python
-file = result.artifacts[0].materialize("tmp/current-task/frame.png")
+file = result.artifacts[0].materialize(destination)
 print(file.path)
 ```
 
-默认复用内容一致的已有文件，不同内容自动选择带数字后缀的文件名；使用返回的 `file.path`，不假定输出仍是请求路径。
+默认复用内容一致的已有文件，不同内容自动选择带数字后缀的文件名。返回的 `file.path` 是实际落点的项目相对路径。从其他工作目录交给本机文件工具时使用 `Path(project_root) / file.path`。
 确需精确路径时传 `on_conflict="error"`。保存失败只重试同一 artifact 的 `materialize`，不恢复或重跑已成功的 UE 操作。
 不要提取原 locator、hash、artifact identity 或机器信封。
 PIE 的操作与截图结果见 [PIE 流程](pie.md)。

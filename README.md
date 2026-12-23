@@ -3,8 +3,8 @@
 本仓库统一分发 UAI 插件、Python SDK/CLI 的匹配 Git 引用、Codex skills 和 UE 知识内容。
 当前基线是 **Windows + 带配套原生补丁的 UE 5.6.1**，需要源码构建插件及相关引擎模块。
 从旧版升级请先阅读 [升级与旧版恢复](docs/UPGRADING.md)。
-当前组合为 **Plugin 0.4.0 / SDK、CLI 0.5.0 / v2026.11.15**，主要更新公共 HJSON 编辑、捕获与输出效率。
-版本、验证与已知限制见 [2026-11-15 发行说明](docs/releases/2026-11-15.md)；旧版说明及标签保留。
+**[v2026.12.23](https://github.com/xianruiyang/UeAgentInterfacePak/releases/tag/v2026.12.23)** 配套 Plugin 0.5.0 和 SDK / CLI 0.6.0，支持用 HJSON 草稿编辑资产、用逐骨目标制作动画，以及在本地录制和对照视频。
+查看 [本版更新说明](docs/releases/2026-12-23.md)、[动画展示](#效果一览) 或 [上版记录](docs/releases/2026-11-15.md)。
 
 ## 快速导航
 
@@ -27,8 +27,7 @@ README、command 数量、binding、示例图或旧测试外推。
 当前还需遵守这些现实边界：
 
 - 质量优先；质量同等充分时再降低 Token 与操作压力，两者不退化时再提高速度。
-- 实机实时调试不属于当前可承诺能力。模型交互延迟、缺少连续视频理解和长序列帧识别衰减，使它无法
-  承担要求实时反应的操作；截图、相机控制和短序列帧只能支持有界观察，不能冒充实时调试。
+- 可以录制、回看和对照指定时段。采样间隔与模型响应时间会影响判断，不能保证实时操作或捕捉到每一个瞬间。
 - 截图与结构读回仍可能遗漏或误判，视觉结果需要多证据校验。
 - 默认不弹出或抢占 UE 窗口，不进行全屏调试；需要前台交互时应先取得用户授权。
 - 当前验证基线是 Windows 与配套补丁的 UE 5.6.1；其他引擎版本和平台需要单独适配与验证，
@@ -36,22 +35,39 @@ README、command 数量、binding、示例图或旧测试外推。
 
 ## 效果一览
 
-下面两段录像记录不同阶段的测试内容。这里的 **v0.0.1 / v0.0.2 是测试内容版本**，
-与 Plugin、SDK/CLI 的发行版本分开编号；展示的是阶段性测试结果，不代表成品关卡或全部能力验收。
+这里按展示内容编号。Pak 使用日期标签，插件和 SDK 各自维护版本号。
 
-### v0.0.1 · 简单全流程测试
+### V0.0.3 · 骨骼动画
+
+#### 左轮逐颗装填
+
+同一段动作从两个机位录制。六颗子弹逐颗装入，转轮合回后再旋转。点击预览可打开对应的原速有声视频。
+
+| [外部视角 · 8 秒](docs/showcase/v0.0.3/aurora-six.mp4) | [第一人称 · 8 秒](docs/showcase/v0.0.3/aurora-six-fp.mp4) |
+| --- | --- |
+| [![左轮装填的外部视角](docs/showcase/v0.0.3/aurora-six.webp)](docs/showcase/v0.0.3/aurora-six.mp4) | [![左轮装填的第一人称视角](docs/showcase/v0.0.3/aurora-six-fp.webp)](docs/showcase/v0.0.3/aurora-six-fp.mp4) |
+
+#### 高速双刀连段
+
+左侧为[原片](https://b23.tv/aFXBFlj)，右侧为 UE 中的角色、双刀、特效与目标。可以对照抽刀斩、连续突刺、转身交叉斩和最后的穿越突刺。
+
+[![高速双刀连段，左侧原片，右侧 UE 动画，原速预览](docs/showcase/v0.0.3/dual-blades.webp)](docs/showcase/v0.0.3/dual-blades.mp4)
+
+[原片与 UE 同屏 · 原速有声 MP4](docs/showcase/v0.0.3/dual-blades.mp4) · 3 秒连播三遍 · 60 fps
+
+### V0.0.2 · 简易地编测试
+
+以新制作的场景进行简易地编测试，录像展示建筑、室内与楼梯等空间的游览片段。
+
+https://github.com/user-attachments/assets/491e91bc-ac50-4a95-aefd-33d6c977eb98
+
+### V0.0.1 · 简单全流程测试
 
 以小型灰盒内容进行简单全流程测试，录像展示角色在测试场景中的运行片段。
 
 https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
 
 [完整视频（B站）](https://www.bilibili.com/video/BV1RDxC67EXB)
-
-### v0.0.2 · 简易地编测试
-
-以新制作的场景进行简易地编测试，录像展示建筑、室内与楼梯等空间的游览片段。
-
-https://github.com/user-attachments/assets/491e91bc-ac50-4a95-aefd-33d6c977eb98
 
 ## 仓库内容与生命周期
 
@@ -64,7 +80,8 @@ https://github.com/user-attachments/assets/491e91bc-ac50-4a95-aefd-33d6c977eb98
 | `skills/ue-kb/` | Pak-owned UE 本地知识内容与索引分发候选 | 离线知识工作流使用；从 manifest/skill 进入 |
 | `skills/kbcli-knowledge-base/` | kbCli runtime submodule 发布引用 | 由其外部仓库和 gitlink 管理，不做 installed-to-Pak 复制 |
 | `understand-space`（外部） | AgentBase-owned 通用空间能力 | Pak 不保留同名副本；installed deployment 只跟随 AgentBase owner |
-| `docs/images/` | 菜单图片与保留的历史展示图片 | 随包；当前测试视频由上方 GitHub 附件播放 |
+| `docs/images/` | 菜单图片与历史展示图片 | 随包分发 |
+| `docs/showcase/v0.0.3/` | 双刀同屏对比与左轮双视角 | 原速 MP4 与无声预览，使用插件无需导入 |
 | `retired/strict_v2/` | 重构前历史证据 | 不安装、不运行、不作为当前规范；逐消费者审计后才退出 |
 
 版本组合由 Pak 提交的 gitlink 固定；更新和恢复步骤见 [升级说明](docs/UPGRADING.md)。
@@ -84,8 +101,8 @@ git clone --recurse-submodules https://github.com/xianruiyang/UeAgentInterfacePa
 ## 插件安装
 
 1. 关闭使用目标引擎安装的 Editor，保存需要保留的修改。
-2. 按 [引擎补丁说明](UeAgentInterface/EnginePatches/README.md) 为 UE 5.6.1 应用匹配补丁并重编对应模块。
-   PropertyEditor、UMGEditor、AudioEditor、MetasoundEditor 的新增接口是当前插件的编译/链接依赖。
+2. 按 [引擎补丁说明](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.23/EnginePatches/README.md) 为 UE 5.6.1 应用匹配补丁并重编对应模块。
+   编译和链接依赖 PropertyEditor、UMGEditor、AudioEditor、MetasoundEditor 和 UnrealEd 的配套接口。
 3. 在目标项目根目录创建 `Plugins`，将选定版本的 `UeAgentInterface/` 放到 `Plugins/UeAgentInterface/`。
 4. 重新生成 C++ 工程文件并执行非 Live Coding 的 Editor target 构建。
 5. 打开 `.uproject`，确认插件及其声明的依赖启用，再安装配套 SDK。
@@ -113,6 +130,12 @@ Pak-owned skill 应从 Pak 向 installed 做显式同步；同步入口只接受
 ```text
 <UaiCmdRoot>/cli/uai
 ```
+
+动画脚本需要 NumPy 或 SciPy 时，使用支持该选项的 CMD 执行
+`python.exe UeAgentInterfaceCMD/tools/sdk_environment.py install --with-animation`，将数值库装到同一个 `.venv-sdk`。
+用 `status` 查看版本或缺项，继续用 `run` 执行脚本。详见 [Python SDK 与 CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.23/docs/PYTHON_SDK_AND_CLI.md)。
+
+使用支持 `uai.video` 的 SDK 做本地 MP4 录制与同屏对照时，另将带 libx264 和 AAC 的 FFmpeg 及 FFprobe 放入当前进程的 PATH。普通 SDK、截图和 WAV 采集不依赖这两个程序。音画对齐需要配套插件提供同一实例的采样时间。用法见 [预览、录制与同屏对照](skills/ue-agent-interface/references/preview-capture.md)。
 
 单次查询使用 `ueagentinterfacecmd exec ...`，连续操作使用 SDK。在 GptProjectTest 开发工作区中还可使用
 `scripts/ue/InvokeUaiCommand.py` 保存机器收据；该项目脚本不随 Pak 分发，其他项目使用 CLI 的 `--report`。
@@ -146,10 +169,9 @@ Python 只调用公开 SDK，不直接 HTTP，也不在客户端复制 UE 业务
 1. 使用明确版本的插件、CMD 和 Pak skills，并确认它们的版本关系。
 2. 启动 UE 项目，通过菜单开启 UAI Server；默认最小化或不抢焦点。
 3. 安装配套 CMD，使用公开 `uai` SDK 或 `ueagentinterfacecmd`；项目 runner 仅在所属项目提供时使用。
-4. 未知 command 先做名称发现，再批量取得所选名称的最小用法；节点、组件或 actor 候选优先使用可读名称，只有服务端返回同名 refine 时才使用最短选择器。
-5. 临时 params、receipt、截图与运行输出写到任务专属 `tmp/<run-id>/`，不写入 Pak 或 skill 目录。
-6. 对复杂资产优先使用结构化 authoring；应用后检查错误、warning、compile/settle、dirty resource、
-   持久化、独立读回与必要截图。
+4. [编辑资产](skills/ue-agent-interface/references/hjson-workspace.md)时，用 `asset.find` 查候选和字段规则，用 `asset.open` 打开草稿。编辑返回的 HJSON 文件后，用 `asset.apply` 预检或提交。
+5. [制作骨骼动画](skills/ue-agent-interface/references/motion-authoring.md)时，可用 `uai.motion` 读取参考姿态、编写逐骨目标并生成动画。保存重开后，从正面、侧面核对实际动作与接触。
+6. 专项操作按需查询对应指令。应用后核对错误、警告、编译、保存和读回结果。临时参数、回执与截图放在项目的任务目录，避免写入 Pak 或 skill 目录。
 7. 真实任务暴露基础能力缺口时，在正确 Plugin/CMD/knowledge owner 修复，再回到原内容复验。
 
 ## 知识库使用
@@ -195,7 +217,7 @@ vector service 与 embedding 环境；环境不完整时可降级到 keyword 或
 - 当前项目使用源码 SDK 与正式 runner。未来 packaged CLI 只有在出现独立真实消费者后，才作为单独发布
   能力从当前 CMD 构建、验证和登记；不把旧可执行文件或静态连接模板留作 skill fallback。
 - `release dev-mirror` 只用于本地镜像或排查，不是正式发布。
-- `v2026.11.15` 纳入当前公共数据流与连续会话文件观察实现，并固定匹配的 Plugin/CMD gitlink。开发混合工作树本身不作为分发包；具体能力、验证和恢复边界见本版发行说明。
+- 开发工作区和已发布的 Pak 可能指向不同提交。核对某版能力时，以该版说明、实际子模块和对应构建为准。
 - 正式发布按当前项目政策直接核对分支、HEAD、拟提交 diff 与 submodule gitlink，只纳入本次发布范围。
 - GitHub push、tag 和 Release 需要用户明确授权；开发提交不会自动进入用户主线或远端。
 

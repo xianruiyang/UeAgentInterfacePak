@@ -58,8 +58,8 @@ print(closed.payload.get("lifecycle_status"), closed.payload.get("cleanup_comple
 
 ## 编辑预览配置
 
-普通资产 workspace 随支持能力导出 `preview/`。先读 `preview/index.hjson` 选择目标与参数组，
-按[公共 HJSON 编辑流程](hjson-workspace.md)直接修改组文件，再调用同一 `import_changes()`。
+打开资产时，`asset.open` 的 `preview` 指向可用的预览索引。按索引选择目标与参数组，
+直接编辑组文件并用 `asset.apply(drafts=[draft], scope="preview")` 应用。资产和预览均需提交时显式指定 `scope="both"`。见[资产编辑](hjson-workspace.md#资产编辑)。
 没有导出的组不能从另一类型照搬；`requires_open_preview` 表示真实相机等需先打开对应预览后刷新。
 未打开时标为 defaults 的值不是实时读回。
 
@@ -101,4 +101,4 @@ handle = started.operation
 动作能力以当前 index/status 为准，不把一种资产的播放接口套到另一种资产。
 不要关闭用户窗口来绕过能力缺口。打开窗口、`play` 或 `status` 只提供会话与播放状态，
 不代替视觉观察；按[预览截图与时间轴](preview-capture.md)取得已配置的真实图像。
-动态效果使用多帧观察运动及阶段变化；依赖模拟历史时沿同一轨迹连续推进，不逐点 seek 拼成运动证据。
+动态效果优先看原速片段及实际采样时间，按需听同次采集的音轨。依赖模拟历史时沿同一轨迹连续推进，不逐点 seek 拼成运动证据。已有序列收据可直接编码，避免重采。

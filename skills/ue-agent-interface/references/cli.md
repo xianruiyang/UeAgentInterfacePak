@@ -50,7 +50,7 @@ Python SDK 仍返回原有结构化 Result。更详细的参数来源和退出�
 
 ## 项目与安装
 
-默认从工作目录向上定位 UE 项目并托管连接；其他目录用 `ueagentinterfacecmd --project <项目目录或.uproject> exec ...`。
+默认从 CLI 进程的当前工作目录向上找最近的 `.uproject`，其所在目录是项目根。从项目外调用时用 `ueagentinterfacecmd --project <项目根或.uproject文件> exec ...`。同一目录有多个项目时指定目标 `.uproject`。显式选项目后，`--params-file` 和 `--report` 的相对文件名仍从 CLI 当前工作目录解析。命令参数中的 UE 内容目录、资产引用与草稿文件按[资产编辑](hjson-workspace.md#资产编辑)定位。
 独立部署才使用明确提供的 `--connection <connection.toml>`；已有本地项目使用托管入口，
 不搜索其他任务的连接文件或读取凭据。CLI 是 `ueagentinterfacecmd` 可执行程序；`cli/uai/` 是 SDK 包目录。
 
@@ -61,5 +61,8 @@ python.exe UeAgentInterfaceCMD/tools/sdk_environment.py install
 ```
 
 同一工具的 `status` 查看安装，`uninstall` 同时卸载用户 CLI 和专用 SDK 环境。正常调用不重复安装或检查环境。
+动画脚本需要 NumPy 或 SciPy 时，用支持该选项的 CMD 执行 `install --with-animation`。
+数值库与 SDK 共用 `.venv-sdk`，用 `status` 查看版本或缺项，脚本仍通过同一个 `run` 入口执行。[SDK 与 runner](sdk-and-runners.md)
+
 Windows 原生入口位于 `%USERPROFILE%/.local/bin/ueagentinterfacecmd.exe`；宿主尚未继承 PATH 时可用完整路径。
 不要换成 `.cmd` 包装器，以免改变 JSON 引号。CLI 与 SDK 共用同一公开实现，不依赖特定代理或编排工具。

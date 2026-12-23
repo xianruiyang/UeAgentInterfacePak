@@ -29,3 +29,4 @@ Custom 尺寸归资产默认值时，在 status 中只读，不借 preview 写�
 
 `audio` 配置控制试听音量与音调，动作支持 play/pause/stop，不生成图像 capture 组。
 试听复用 UE 共享组件；其他资产正在试听时须先明确处理该试听，不能暗中抢占。
+判断导入的声音用 `policy:media-recording:sound-preview-wav/v1` 读取 SoundWave PCM；判断实际混音用 `policy:media-recording:submix-wav/v1` 录目标总线。音画时序用[同次录制](preview-capture.md#录制-mp4-和同步对照)，核对起音、强弱、尾音与触发先后。导入 PCM 无法证明混音、空间衰减或当前播放结果。
