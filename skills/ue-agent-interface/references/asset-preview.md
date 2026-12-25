@@ -1,24 +1,12 @@
 # 资产预览
 
-学习已导入包、筛选形制时用文件夹总览；材质、网格、动画、Niagara等本体问题需要隔离观察时，在对应原生资产编辑器中
+学习已导入包、筛选形制时用[文件夹总览](asset-browser.md)；材质、网格、动画、Niagara等本体问题需要隔离观察时，在对应原生资产编辑器中
 取景并调用公开截图入口。已有有效场景画面能回答本体问题时直接复用，不固定先做原生预览再做场景预览。资产预览不要求先创建展示关卡，也不启动关卡PIE；
 依赖游戏运行的行为才进入 [PIE](pie.md)。
 
-本页承载公共配置与动作；单图、动态多帧的选择与采集读[预览截图与时间轴](preview-capture.md)，
+本页用于配置和播放。需要原帧时读[预览截图与时间轴](preview-capture.md)，
 具体资产的特殊组和原生限制按需读[预览类型差异](preview-types.md)。
 截图使用 `capture-subject:asset:<object-path>` 时可省略 `policy_id`，默认由资产预览 owner 按真实类型和目标取图；这不是所有资产共用的离屏渲染器。没有适用预览时保留诊断，图/窗口或独立序列相机等其他观察显式选策略。
-
-## 文件夹资产总览
-
-用 `client.asset.folder_preview(folder=content_folder)` 对所需UE内容目录取得带名称的原生缩略图总览，无需逐个打开资产窗口。按当前空间用途和视觉方向选择目录、类型及候选，不为“学完整个包”默认查看所有资产。它返回普通Operation：命名后提交，`finish()`取得回执，再materialize图片artifacts；结果未知时恢复该命名Operation。
-
-默认递归、每页 24 项，优先原生缓存，仅为当页缺图资产逐项生成；需要筛选类型、调整页大小、仅查缓存或续页时，读取 `asset.folder.preview` 的公开 usage/`describe --parameter options`。回执的 `asset_catalog` 把名称、完整路径、类型、缩略图状态与图上位置对应起来；用 `next_after` 继续同一目录和筛选条件。按 `primary_artifact` 后接 `additional_artifacts` 的显式顺序查看各张图，不以 `artifacts` 遍历顺序推断页序。失败或不支持项仍保留定位，不能把占位项算作已经看过的形态；对选中或缺图且影响判断的资产，再进入下方单资产原生预览。
-
-拟定场景缩放前，需要实际尺寸时用公开 `asset.sample` 的 `bounds` 采样。StaticMesh/SkeletalMesh 返回资产本地厘米空间的中心与半尺寸；它不同于要求场景组件身份的 `world.mesh.closest_vertex`，无需先落图取顶点来猜资产大小。
-
-网格材质路径正确但画面仍疑似缺材质时，`asset.sample` 的 `section` 采样可核对实际 LOD0 面段引用和材质槽索引；参数和返回字段从公开 usage/describe 读取，不能只凭槽列表推断所有面段绑定正确。
-
-总览和原生预览用于判断资产本体与选型，不证明实际场景的照明、邻接、通路或组合完成。选型可在场景替换前进行；新场景组合审阅仍遵守[场景制作](scene-creation.md)中对应旧内容先退出的顺序。
 
 ## 打开与收尾
 
@@ -83,7 +71,7 @@ Texture 中的 `viewport_and_user_defaults` 还会更新原生用户默认设置
 ## 执行原生动作
 
 瞬时动作使用 index 的 `actions`，不往配置中反复写入当前时间。入口返回 `Result`，
-成功后从 `started.operation` 取得句柄，按 [SDK 长任务流程](sdk-and-runners.md#非-pie-长任务与恢复)推进和释放：
+成功后从 `started.operation` 取得句柄，按 [SDK 长任务流程](sdk-operations.md#非-pie-长任务与恢复)推进和释放：
 
 ```python
 started = client.editor.session(
@@ -100,5 +88,5 @@ handle = started.operation
 操作释放不关闭预览窗口。Sequencer 的 `time_seconds` 是当前 focused sequence 本地绝对时间，允许其时间轴中的负起点；动画与 Flipbook 仍按自身 `[0, Duration]` 范围。截图在原生取景过渡结束后开始采集。
 动作能力以当前 index/status 为准，不把一种资产的播放接口套到另一种资产。
 不要关闭用户窗口来绕过能力缺口。打开窗口、`play` 或 `status` 只提供会话与播放状态，
-不代替视觉观察；按[预览截图与时间轴](preview-capture.md)取得已配置的真实图像。
+不代替视觉观察。静态用[截图](preview-capture.md)，动态用[视频](video.md)。
 动态效果优先看原速片段及实际采样时间，按需听同次采集的音轨。依赖模拟历史时沿同一轨迹连续推进，不逐点 seek 拼成运动证据。已有序列收据可直接编码，避免重采。

@@ -1,6 +1,6 @@
 # 运行时 PIE 调试
 
-仅在满足 [PIE 启动边界](../SKILL.md#先选择工作路径)后使用本流程。资产自身预览见[资产预览](asset-preview.md)，
+仅在满足 [PIE 启动边界](../SKILL.md#共用边界)后使用本流程。资产自身预览见[资产预览](asset-preview.md)，
 静态场景配置见[场景制作](scene-creation.md)。在授权范围内，只执行能回答当前问题的最小运行步骤，
 不自动追加复杂边界用例或全场景矩阵。
 
@@ -51,7 +51,7 @@ print(closed.payload.get("lifecycle_status"), closed.payload.get("cleanup_comple
 `capture_start` 采首帧，随后按游戏秒 `interval` 采样；`capture_stop` 返回截图集，未关闭的集合在段末关闭。
 先看集合 `overview` 再选择必要原帧；按实际 `game_seconds`、缺帧和失败信息判断覆盖，不假定设定频率均已采到。
 比较亮度时保持来源、视角和场景状态一致；固定等待不证明曝光已稳定。
-构图和曝光随[场景制作](scene-creation.md)在 Editor 中完成；已有适用画面则复用，运行时相机或效果另按实际需要观察。
+构图和曝光随[视口取景](scene-view.md)在 Editor 中完成；已有适用画面则复用，运行时相机或效果另按实际需要观察。
 
 `run` 的 `execution/results/snapshot/diagnostics` 分别说明执行、有序返回、暂停快照和诊断；调用成功不等于行为通过。
 `results` 按操作顺序包含读值、单图和截图集；每图 `artifact_index` 对应 `result.artifacts`：

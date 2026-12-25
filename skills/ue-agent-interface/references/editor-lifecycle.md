@@ -29,7 +29,7 @@ pwsh -File scripts/ue/StartUaiEditorLifecycle.ps1 `
 
 ## 关闭 owned Editor
 
-仅保存指定资源并保持Editor打开时，使用[仅保存既有资源](hjson-workspace.md#仅保存既有资源)的 `editor.save_resources`，不必启动退出流程。
+仅保存指定资源并保持Editor打开时，使用[仅保存既有资源](hjson-recovery.md#仅保存既有资源)的 `editor.save_resources`，不必启动退出流程。
 
 关闭前通过公开查询读取 dirty resources（单次查询可用 [CLI](cli.md)），并按任务授权决定。
 启动和退出继续使用本页生命周期 runner，它们的进程与收据管理不由普通 `exec` 替代：
