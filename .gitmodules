@@ -1,11 +1,11 @@
 [submodule "UeAgentInterface"]
 	path = UeAgentInterface
 	url = https://github.com/xianruiyang/UeAgentInterface.git
-	branch = main
+	branch = ue5.6
 [submodule "UeAgentInterfaceCMD"]
 	path = UeAgentInterfaceCMD
 	url = https://github.com/xianruiyang/UeAgentInterfaceCMD.git
-	branch = main
+	branch = ue5.6
 [submodule "skills/kbcli-knowledge-base"]
 	path = skills/kbcli-knowledge-base
 	url = https://github.com/xianruiyang/kbcli-knowledge-base.git
