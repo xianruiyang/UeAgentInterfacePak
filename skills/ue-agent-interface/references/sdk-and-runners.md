@@ -2,28 +2,48 @@
 
 ## 连续 SDK 操作与环境
 
-在已绑定的项目根或子目录直接 `py <脚本>`。用 `with uai.connect_project() as client:` 取得客户端，在块内连续调用。`connect_project()` 返回上下文管理器，直接赋值后访问 `.asset` 等会报 `AttributeError`。默认向上发现项目，也可传项目根或 `.uproject`。缺少绑定时查[环境](sdk-environment.md)。
+项目根或子目录用 `py <脚本>`，缺少绑定查[环境](sdk-environment.md)。同一次制作共用简短入口，按任务切换目录。临时脚本宜用 `make_用途.py`，避免遮蔽 Python 模块。
 
 ```python
 import uai
-with uai.connect_project() as client:
-    result = client.asset.open(at=target).raise_for_error()
-    print(result.payload["draft"], result.payload.get("warnings"))
+with uai.connect_project() as c:
+    w = c.work("tmp/my_task")  # 不留回执可用 c.work()
+    o = w.open(target, save="asset")  # 已有资产，返回实际草稿目录
+    rows = w.addable(o, key, names, file=filename, save="parts")
+    pending = [r for r in rows if "entry" not in r or r.get("needs") or r.get("choose")]
+    if pending:
+        print(uai.brief(pending))
+    # 已确认的行在此继续 d.add、填值和连线。引脚未知时只看对应行的 uai.brief。
 ```
 
-示例中 `target` 为已有资产包名。只验证连接时在 `with` 内用 `print(client.probe())`。`connection_state` 是客户端本地状态，`editor.session` 需要业务参数。分片和跨脚本见[编辑与提交](hjson-workspace.md)。
+新建用 `o=w.open(新包名,类名或显示名,输入字典)`，无输入省略第三项。成员用 `w.addable(o,key,names)` 自动翻页，子文件加 `file=`。按[新建与定位](hjson-create.md#新建与定位)处理未决项。预览、特殊工厂和原始查询仍用 `c.asset`。
 
-按依赖连续调用，逐项检查 Result。下一步的名称和参数能从回执确定时继续，换资产或换命令不必返回模型。需要设计或视觉判断时结束本批。
-普通 HJSON 修改用文件工具，批量重复生成或计算变换按需用脚本。无需为了保留句柄让脚本常驻。
-可按操作时长传 `io_timeout_seconds`；超时不证明写入失败，状态不明时先核对，不能直接重放。
+`p=w.check(result,save="名")` 返回公开 payload，失败抛原异常。`open/check/addable` 自动提示冲突、警告和未查范围，详见本次 `w.notices`。运行句柄与产物取原 Result。跨脚本或留证才传 `save`，同目录用 `w.read("asset")["draft"]`、`w.read("parts")`，其他 JSON 用 `w.save(名,值)`。遗忘时只定位当前目录的 `uai.<名>.json` 和入口脚本。验证看实际读回。
 
-通常直接调 SDK 方法。动态调用 `client.execute(name, params)` 需要精确指令名，如 `query.command.search`。查用法时从 `client.query.command_search(intent).raise_for_error().payload["commands"]` 原样取名，保留点和下划线。
+先列这次要决定的值。需要几种新对象时，同一脚本循环 `w.open`，各取代表项和所需字段。已知组或字段名时直接查到该层。多个对象有相同定义时复用模板，各自核实目标、可编辑性和结果。不要在查到每一层键、每个对象或每条连线后都返回。修改后只重跑受影响步骤。仅验证连接用 `c.probe()`，`connection_state` 是本地状态。
+
+Codex 调用时，外层 cell 与里面的进程分别计时。复用下面的函数时，长任务每次调用首行都带同一 pragma。默认等待，已有独立工作才考虑提前返回。提前返回用一次长 `functions.wait`，完成前新写的 store 不可用。SDK 的 `io_timeout_seconds` 只控制通信。
+
+```js
+// @exec: {"yield_time_ms":120000}
+store('ueRun', `async cmd=>{
+ let r=await tools.exec_command({cmd,yield_time_ms:30000})
+ while(r.session_id){
+   text([r.session_id,r.output])
+   r=await tools.write_stdin({session_id:r.session_id,chars:'',yield_time_ms:90000})
+ }
+ text([r.exit_code,r.output])
+}`)
+await eval(load('ueRun'))(cmd)
+```
+
+优先调 SDK 方法。`client.execute(name, params)` 用精确指令名，如 `query.command.search`。名称取自 `client.query.command_search(intent).raise_for_error().payload["commands"]`。
 
 ## Result 与文件产物
 
 消费 `result.ok/payload/error`；失败时保留具体诊断，停止依赖失败结果的步骤。
 `raise_for_error()` 只检查顶层 `ok`，不替代领域完成或清理判断。
-`ok=True` 仍可能有 `payload.warnings`；结果摘要保留并检查这些警告，不能仅输出 `ok/error`。
+直接用 Result 时，`ok=True` 也看 `uai.brief(result)` 中的冲突和警告。
 警告不等于操作失败，不因此自动重试已经成功的写入。
 完整公开 payload 按需存任务文件，在执行脚本内一次输出下一判断需要的状态、诊断和产物路径。
 摘要已覆盖判断时直接消费；缺字段或出现异常再定向读原结果，不反复用全文搜索重建同一份摘要。

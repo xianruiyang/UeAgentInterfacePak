@@ -6,7 +6,7 @@ Use the package for your project's engine. Both downloads include matching plugi
 
 | Engine | Plugin | SDK | Get started |
 | --- | --- | --- | --- |
-| UE 5.9.0 | 0.6.0 | 0.7.0 | [Download](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.9.0-Win64-Source.zip) · [Install](INSTALL.md) |
+| UE 5.9.0 | 0.7.0 | 0.8.0 | [Download](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) · [Install](INSTALL.md) |
 | UE 5.6.1 | 0.5.0 | 0.6.0 | [Download](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [Install with engine patches](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.md) |
 
 [main](https://github.com/xianruiyang/UeAgentInterfacePak/tree/main) tracks UE 5.9. The [ue5.6 branch](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) can accept independent fixes. The original [v2026.12.23 release](https://github.com/xianruiyang/UeAgentInterfacePak/releases/tag/v2026.12.23) is still available.

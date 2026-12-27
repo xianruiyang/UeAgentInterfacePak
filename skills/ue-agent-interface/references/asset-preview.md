@@ -1,72 +1,45 @@
 # 资产预览
 
-学习已导入包、筛选形制时用[文件夹总览](asset-browser.md)；材质、网格、动画、Niagara等本体问题需要隔离观察时，在对应原生资产编辑器中
-取景并调用公开截图入口。已有有效场景画面能回答本体问题时直接复用，不固定先做原生预览再做场景预览。资产预览不要求先创建展示关卡，也不启动关卡PIE；
-依赖游戏运行的行为才进入 [PIE](pie.md)。
-
-本页用于配置和播放。需要原帧时读[预览截图与时间轴](preview-capture.md)，
-具体资产的特殊组和原生限制按需读[预览类型差异](preview-types.md)。
-截图使用 `capture-subject:asset:<object-path>` 时可省略 `policy_id`，默认由资产预览 owner 按真实类型和目标取图；这不是所有资产共用的离屏渲染器。没有适用预览时保留诊断，图/窗口或独立序列相机等其他观察显式选策略。
+复用能回答问题的场景画面。查一批素材看[缩略图](asset-browser.md)，单独观察资产用原生预览，依赖游戏行为才进 [PIE](pie.md)。预览不要求创建展示关卡。
 
 ## 打开与收尾
 
-需要持续交互时使用公共资产编辑器会话，等到 active 后再编辑或采集：
+`asset_path` 用完整对象路径。将同资产的预览和取证合并，准备好机位再一次采集，最后按窗口归属收尾。
 
 ```python
-with client.operation.named("asset-preview"):
-    started = client.editor.session(
-        "asset_editor", "asset:" + asset_path,
-        "policy:asset-editor:open/v1", {"ownership": "managed"},
-    )
-started.raise_for_error()
-handle = started.operation
-ready = handle.wait(
-    until=lambda r: r.payload.get("latest_signal", {}).get("payload", {}).get("phase") == "active",
-    timeout=45,
-)
-ready.raise_for_error()
-state = ready.payload
-if state.get("terminal") or state.get("latest_signal", {}).get("payload", {}).get("phase") != "active":
-    raise RuntimeError(state)  # 保留未就绪的业务状态与诊断。
-# 编辑与采集完成后：
-closed = handle.close(timeout=45)
-closed.raise_for_error()
-print(closed.payload.get("lifecycle_status"), closed.payload.get("cleanup_complete"), closed.diagnostics)
+with c.operation.named("asset-preview"):
+    h = c.editor.session("asset_editor", "asset:"+asset_path,
+        "policy:asset-editor:open/v1", {"ownership":"managed"}).raise_for_error().operation
+try:
+    active = lambda r: r.payload.get("latest_signal",{}).get("payload",{}).get("phase")=="active"
+    ready = h.wait(until=active, timeout=45).raise_for_error()
+    if ready.payload.get("terminal") or not active(ready):
+        raise RuntimeError(ready.payload)
+    o = c.asset.open(at=package).raise_for_error()
+    # 改配置时按组读，改已有字段后保存各组，最后合并提交。只观察可跳过。
+    # v = c.draft(o, preview="view")  # 多目标加 target=索引名
+    # v.root["Location"]["value"]["components"] = [x,y,z]
+    # v.save()
+    # c.asset.apply([o],scope="preview").raise_for_error()
+    subject = "capture-subject:asset:"+asset_path
+    # uai.video.capture(c, "tmp/view.mp4", subject_ref=subject)
+finally:
+    closed = h.close(timeout=45).raise_for_error()
+    print(closed.payload.get("cleanup_complete"), closed.diagnostics)
 ```
 
-默认 `managed` 接续 UAI 创建的窗口，包括预览配置、动作或截图隐式打开的窗口，并在内容导入重载后
-保留归属。多个会话共享窗口，最后持有者负责关闭；用户原有窗口仅借用，收尾时保持打开。
-动作和截图完成后仍保留预览；当前资产判断结束且无继续需要时，用上述open会话按归属完成收尾，不让临时资产窗口长期占用场景工作。用户借用窗口仍保持打开。
+`managed` 接续 UAI 隐式打开或重载的窗口，最后持有者负责关闭。用户窗口只借用。只有明确获准关闭已有窗口才选 `adopt`。释放截图或动作不自动关窗。核对负责的窗口已从 `c.editor.open_assets()` 消失，借用的仍打开。
 
-只有明确负责关闭已有窗口时才使用 `{"ownership": "adopt"}`，包括旧操作已释放的遗留窗口。
-检查关闭结果的 `cleanup_complete`；本次负责关闭的窗口以真实窗口登记消失为准，借用的用户窗口仍保持打开。
-关闭不自动保存或丢弃未保存内容。`cleanup_pending` 或本地超时不代表已清理：
-处理诊断指出的编辑器状态后，用 `client.operation.recover("asset-preview").close(timeout=45)` 继续收尾；
-不重放原操作，也不将仍打开的窗口记为恢复成功。
+关闭不代存或丢弃修改。`cleanup_pending` 或超时先核实状态，按诊断处理后用 `c.operation.recover("asset-preview").close(timeout=45)` 继续，勿重放开启。
 
 ## 编辑预览配置
 
-打开资产时，`asset.open` 的 `preview` 指向可用的预览索引。按索引选择目标与参数组，
-直接编辑组文件并用 `asset.apply(drafts=[draft], scope="preview")` 应用。资产和预览均需提交时显式指定 `scope="both"`。见[资产编辑](hjson-workspace.md#资产编辑)。
-没有导出的组不能从另一类型照搬；`requires_open_preview` 表示真实相机等需先打开对应预览后刷新。
-未打开时标为 defaults 的值不是实时读回。
+`c.draft(o,preview=组名)` 和 `draft_file` 按 `o.payload["preview"]` 索引定位。单目标自动选，多目标用 `target=名`。查看可选项用 `c.draft(o,o.payload["preview"]).root`。部分组须窗口就绪后重新 `open`。仅同时提交内容才用 `scope="both"`。按需读[类型差异](preview-types.md)。
 
-`view` 管相机，`display` 管显示，`subject` 管临时预览载体，`environment` 与 `post_process`
-管环境和后处理，`playback` 管速率等稳定播放配置，`simulation` 管原生模拟选项，`capture` 管渲染/输出尺寸及多图采样配置。后台原生预览尺寸为0时截图自动按窗口所属显示器工作区临时初始化，无需先手改 `RenderWidth/RenderHeight`；回执说明尺寸来源与恢复，未切换为另一渲染器。只编辑需要改变的字段；如只切换材质形状，
-修改 `Shape` 即可，不同时回填旧 `Mesh`。各组仍使用公共类型、引用、枚举和诊断。
-
-`view` 的 `OrbitCamera`、`LookAtLocation`、`CameraLocked` 沿用原生相机状态。环绕模式下
-`Location/Rotation` 表示绕观察中心的变换；按世界坐标指定普通相机姿态时设置 `OrbitCamera=false`。
-固定轴正交视图的方向由 `Projection` 决定，`Rotation` 不改变其观察轴向。
-
-作用域沿用 UE：`viewport` 为该预览视口，`shared_profile` 会影响使用同一原生 profile 的其他预览。
-Texture 中的 `viewport_and_user_defaults` 还会更新原生用户默认设置；以 index 对具体字段的分组为准。
-导入只应用修改字段，不自动保存内容资产或额外执行 SaveConfig；UE 自身关闭窗口等原生持久化行为仍适用。
-预览编辑不等于资产内容修改，亦不自动开始播放或进入 PIE。
-
-内容导入重建资产编辑器时保留仍有效的预览设置。若旧 section 或预览 Mesh 引用已失效，
-自动恢复保留新编辑器的原生有效选择，并在结果 `warnings` 中说明；刷新后的 workspace 给出当前值。
-主动写入无效预览参数仍明确报错。
+- `view` 相机，`display` 显示，`subject` 载体，`environment/post_process` 场景和后处理，`playback/simulation` 播放及模拟配置。只改已导出且需要变的字段。如改 `Shape` 不回填旧 `Mesh`。配置不启动播放或 PIE。
+- `capture` 组的 `FrameCount`、`IntervalSeconds`、`RenderWidth/RenderHeight` 按实际字段改 `["value"]["literal"]`。尺寸为零时复用视口，必要时临时初始化。一次脚本循环多个机位，每组配置合并提交后录制。`uai.video.capture` 等到收尾并返回实测时刻和最大间隔。可传 `on_frame=函数` 在内存分析 `(秒, 原图字节)`，不用展开原帧目录。只需 MP4 读到这里即可。要单图或原始收据见[截图](preview-capture.md)，音画或对照见[视频](video.md)。
+- 普通相机用 `OrbitCamera=false` 设置世界位置与角度，环绕模式相对观察中心。固定轴正交方向看 `Projection`。平面看法线，UE 5.9 材质默认 `Shape=Plane` 正面可用位置 `[d,0,0]`（d 为正）、旋转 `[0,180,0]`，沿 Y 轴只见薄边。
+- `viewport` 仅当前预览，`shared_profile` 影响共用配置的其他预览，Texture 的 `viewport_and_user_defaults` 还涉及用户默认值。导入不额外执行 SaveConfig，UE 关闭窗口可能持久化设置。
 
 ## 执行原生动作
 

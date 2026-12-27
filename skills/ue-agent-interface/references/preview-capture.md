@@ -9,11 +9,8 @@ SDK 调用与 operation 示例见 `UeAgentInterfaceCMD/docs/active/t44_capture_m
 
 ## 按观察目标采样
 
-- 静态颜色、形状或构图可用单图；运动方向、速度、扰动、消隐、循环与衔接使用 `mode="sequence"`。
-- 帧间隔要能辨认相邻变化，采样时段要覆盖当前要判断的过程；持续效果观察生命周期交替，
-  阶段效果按需覆盖开始、过渡或结束。不固定帧数、时长或每次必查的阶段，也不只挑一张好看的静帧。
-- 对比前后保持取景、曝光和播放条件可比。先按原速看、听原始片段，按可辨事件一次对齐参考与结果。需要复刻时覆盖所要求的完整时段和交接，快速过程或遮挡再按实际时间密看、放大或换角度。帧表用于找位置，不能代替播放或原图细节。
-- 支持直接音视频读取时复用同一媒体引用。先确定时长、音轨与实际帧时刻，按问题选择时段和模态，长片分段保留交界。概览采样不能证明没有短暂异常。没有相应能力或材料不能上传时，使用本地解码的带时刻图像和声音片段，说明实际覆盖。字幕、教学文字和转写可校对口令与术语，不能证明动作或听感。
+- 静态构图看单帧。先确认载体、取景和重点细节，再按变化速度采足完整时段，读回实际帧时刻。看原片和成片，帧表与指标只辅助定位。细则见[录制与对照](video.md)。
+- 已确定的机位、采集和分析可在一个脚本循环完成，等待覆盖整批时长，避免反复回到模型查进度。用 `uai.video.capture(c, "tmp/view.mp4", subject_ref="capture-subject:asset:"+asset_path)`，还需逐帧分析时可同步传 `on_frame=处理函数`。无需分别录制和落盘每一帧。
 
 ## 触发采集
 
@@ -28,7 +25,7 @@ started.raise_for_error()
 ```
 
 资产 subject 省略策略时由现有 `asset-preview/v1` 按实际类与 target 取图；不支持的资产或目标明确报错，不切换渲染器。
-省略策略使用 `parameters=`；显式 `policy_id` 优先，原三位置参数调用仍有效，空值/空白不是默认。Actor取景、图/窗口、独立序列相机等不同观察职责仍显式选择策略。地图资产引用不代表切图，当前Level画面使用上方 viewport subject。
+SDK 省略策略时默认 `parameters={}`。显式 `policy_id` 时仍传 `parameters`，原三位置参数调用仍有效，空值/空白不是默认。Actor取景、图/窗口、独立序列相机等不同观察职责仍显式选择策略。地图资产引用不代表切图，当前Level画面使用上方 viewport subject。
 
 多图用 `mode="sequence"`，帧数和间隔从目标的 `capture.hjson` 读取；多目标时传 index 中的
 `target` 名称。按[非 PIE 长任务](sdk-operations.md#非-pie-长任务与恢复)用 `started.operation.finish()`
@@ -63,6 +60,8 @@ started.raise_for_error()
 Continuous 必然从起点重建过程。
 
 ## 读取实际结果
+
+材质预览采集会先按当前机位预绘，收据 `capture.material_ready_delay_seconds` 给出超出 `WarmupSeconds` 的准备时间。无需另加固定等待，核对首尾和中间帧时保留实际时间与异常画面。
 
 请求时间和实际时间分别报告，不能把请求间隔当作达到的帧率。连续播放优先保留原生求值区间，
 可能晚于请求帧；查看 `actual_asset_frame`/`frame_deviation`，Niagara 再看真实 `simulation_age_seconds`。

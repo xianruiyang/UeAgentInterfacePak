@@ -5,7 +5,7 @@
 
 只动已有 Actor 时用[关卡草稿](level-edit.md)。搭建时按当前工作选用。
 
-- [分配对象与搭建](scene-actors.md) · [白盒建模](scene-modeling.md) · [CubeGrid](cubegrid.md)
+- [分配对象与搭建](scene-actors.md) · [基础体](scene-modeling.md) · [可改实体](scene-solids.md) · [CubeGrid](cubegrid.md)
 - [重导与替换](scene-replacement.md) · [空间与通行](scene-spatial.md) · [视口取景](scene-view.md)
 
 ## 与 UE 基础知识的分工

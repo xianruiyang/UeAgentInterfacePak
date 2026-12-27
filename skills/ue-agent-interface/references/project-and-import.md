@@ -4,7 +4,7 @@
 
 项目设置使用设置索引及原生设置更新。用 `project.settings` 的 `project_settings.index` 和 `project_settings.page` 定位真实 section 和字段。设置效果区分已保存、实时生效与需重启。
 
-从外部文件导入时，SDK 的 `client.external_source.from_project("fixtures/Walk.fbx")` 按连接项目的根目录定位本机源文件。FBX 动画导入的目标包可为 `/Game/Animations/Walk`，骨架则取已有 UE 资产的引用。后续使用导入结果中确认的目标。Fab 下载和导入的实际资源路径见 [Fab 资源](fab.md)。项目设置与外部导入合同分别见 Plugin 的 `docs/active/t06_non_hjson_query_migration.md` 和 CMD 的 `docs/active/t28_external_factory_import.md`、`docs/active/t60_hjson_external_input_domain.md`。
+导入一组图片可在同一脚本循环用 `client.external.texture_import(source_ref=client.external_source.from_project(项目相对路径),destination_ref=目标包名)`，逐项检查并用实际资源路径。SDK 的 `client.external_source.from_project("fixtures/Walk.fbx")` 按连接项目的根目录定位本机源文件。FBX 动画导入的目标包可为 `/Game/Animations/Walk`，骨架则取已有 UE 资产的引用。后续使用导入结果中确认的目标。Fab 下载和导入的实际资源路径见 [Fab 资源](fab.md)。项目设置与外部导入合同分别见 Plugin 的 `docs/active/t06_non_hjson_query_migration.md` 和 CMD 的 `docs/active/t28_external_factory_import.md`、`docs/active/t60_hjson_external_input_domain.md`。
 
 ## 特殊创建
 

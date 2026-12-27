@@ -4,13 +4,15 @@
 
 UAI connects an AI assistant or a Python script to your running Unreal Editor. Find a node in a Blueprint, adjust a Niagara effect, build a level, or author a skeletal animation. Read the result back from Unreal and record it for review.
 
-**[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.9.0-Win64-Source.zip)** · [Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-25.md) · [UE 5.6.1 setup](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.md)
+**[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip)** · [Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-28.md) · [UE 5.6.1 setup](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.md)
+
+**Eight-task benchmark** · Including cached input, UAI used **14.11% fewer tokens** on independent tasks and **4.64% fewer** in one continuous session versus earlier development runs. Against UE 5.9’s official MCP in this test, UAI used **11.94%** and **29.65%** fewer tokens, respectively. Some tasks cost more. [Results, method and limitations](docs/benchmarks/2026-12-28.md)
 
 ## Choose your engine
 
 | Windows build | Source package | Plugin / Python SDK | Engine requirements |
 | --- | --- | --- | --- |
-| **UE 5.9.0** · `main` | [Download ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.9.0-Win64-Source.zip) | 0.6.0 / 0.7.0 | Builds against stock UE. [Some features need a patch](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.25/EnginePatches/README.md). |
+| **UE 5.9.0** · `main` | [Download ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) | 0.7.0 / 0.8.0 | Builds against stock UE. [Some features need a patch](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.28/EnginePatches/README.md). |
 | **UE 5.6.1** · [ue5.6](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) | [Download ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) | 0.5.0 / 0.6.0 | Build the [required engine patches](https://github.com/xianruiyang/UeAgentInterface/blob/ue5.6/EnginePatches/README.md) first. |
 
 Both ZIPs include the plugin source, Python SDK, CLI and two Codex skills. You compile the plugin locally. Use the downloads above. GitHub's automatic **Source code** archives omit the submodules.
@@ -25,7 +27,7 @@ Try a read-only request first.
 
 > List the point lights in the open level, sorted by intensity. Include the name, position and intensity of each light. Leave the level unchanged.
 
-For edits, UAI exports the selected content to a local HJSON draft. The assistant can find a field and edit the file directly. Unreal validates and applies the submitted changes. The same [SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.25) handles discovery, edits and readback. No MCP setup is required.
+For edits, UAI exports the selected content to a local HJSON draft. The assistant can find a field and edit the file directly. Unreal validates and applies the submitted changes. The same [SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.28) handles discovery, edits and readback. No MCP setup is required.
 
 <a id="效果一览"></a>
 
@@ -59,4 +61,4 @@ These demo numbers identify earlier videos. The source packages do not include t
 
 ## Documentation
 
-[Plugin and build](https://github.com/xianruiyang/UeAgentInterface/tree/v2026.12.25) · [Python SDK and CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.25) · [Branches and pinned versions](docs/UPGRADING.md) · [Releases](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [License](LICENSE)
+[Plugin and build](https://github.com/xianruiyang/UeAgentInterface/tree/v2026.12.28) · [Python SDK and CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.28) · [Branches and pinned versions](docs/UPGRADING.md) · [Releases](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [License](LICENSE)

@@ -1,9 +1,9 @@
 # 导出和截图的文件产物
 
-截图按回执选主图或逐帧产物，不能按下标猜主图。下例假定已确认第一个是所需产物。导出或截图返回 artifact 时，给 `materialize(destination)` 传入本次任务选定的项目相对输出名。
+截图在操作完成后用 `result.primary_artifact`，附件按回执顺序在 `result.additional_artifacts`。其他导出若没有声明主产物，按回执从 `result.artifacts` 选择。不要用下标或大小猜主图。`destination` 是项目相对文件名。
 
 ```python
-file = result.artifacts[0].materialize(destination)
+file = result.primary_artifact.materialize(destination)
 print(file.path)
 ```
 

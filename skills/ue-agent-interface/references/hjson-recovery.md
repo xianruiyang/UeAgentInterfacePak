@@ -10,7 +10,7 @@
 
 蓝图草稿里选错节点时，先在该图的 `["nodes"]` 查 `want="addable", template=True`，用返回的 `entry` 和选择项修正。若需从一个已保存且类型未改的引脚查候选，草稿中的错误妨碍查询时用 `source="ue"` 查该引脚。新增引脚或类型依赖本次修改时，要先修正草稿才能确定引脚菜单。
 
-用 `client.asset.apply([opened])`，需要预检才传 `mode="check"`。逐骨草稿可能触发整窗求解，局部调整见[逐骨制作](motion-hjson.md#逐骨制作)。看 `status` 和 `issues`，按文件、键、行列及已有的 `expected`、`actual`、`choices`、`fix` 修正。`asset.open(at=draft)` 合并外部保存的修改。冲突时核对 `opened`、`current` 和 `desired`。保留草稿值时把 `at` 和已查的 `current` 传给 `resolve`，UE 值变化后重新确认。
+用 `client.asset.apply([opened])`，需要预检才传 `mode="check"`。逐骨草稿可能触发整窗求解，局部调整见[逐骨制作](motion-hjson.md#逐骨制作)。看 `status` 和 `issues`，先看 `related`，再按文件、键及 `expected/actual/choices/fix` 修正原稿。`asset.open(at=draft)` 合并外部修改。即使成功也可能提示冲突，按提示下标从 `w.notices` 或原回执核对 `opened/current/desired`。保留草稿值时把 `at` 和已查的 `current` 传给 `resolve`，UE 值变化后重新确认。
 
 若回执含 `effects`，`expected` 表示预期，`saved` 表示已保存。受条件限制的字段即使保存也可能未启用。按目标核对 `enabled` 与 `effective_source`，缺少证据时按该项的 `at` 查实际值或查看成品。跨版本合并时保留冲突位置和作者修改，按实际类型、单位和条件修正。
 

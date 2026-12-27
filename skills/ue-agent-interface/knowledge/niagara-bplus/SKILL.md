@@ -1,6 +1,6 @@
 ---
 name: uai-niagara-bplus
-description: Knowledge-base skill for UAI Niagara BPlus Tutorials. Use when questions need this local knowledge base, source-backed answers, or version-sensitive documentation lookup.
+description: Source-backed Niagara BPlus tutorials and theory. For current UE assets, available modules, input names and authoring use ue-agent-interface → references/hjson-graphs.md first.
 ---
 
 # UAI Niagara BPlus Tutorials

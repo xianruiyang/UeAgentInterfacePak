@@ -2,31 +2,36 @@
 
 ## 新建与定位
 
-- **新资产**　在目标目录查 `r=c.asset.find(at={"folder":folder},want="addable",template=True,where={"kind":kind}).raise_for_error().payload`。模糊查用 `text`。若无下一页且唯一匹配，直接在同一次调用取 `create=r["items"][0]["create"]`，按 `needs` 补输入，再 `o=c.asset.open(at=新包路径,create=create).raise_for_error()`。如 `kind="Blueprint"`、Actor 父类用 `create["inputs"]={"parent":"/Script/Engine.Actor"}`。多项看 `select`，不猜工厂名。
-- **新增成员**　对目标图、引脚、父级或集合查 `want="addable",template=True`。唯一时用 `d=c.draft(o,item)` 按 `into` 定位，将 `entry` 合入 `d.value` 并 `d.save()`。查询不占名。遇 `select_owner` 选实际归属。重名仍有歧义才取 `choose` 一项原样填入 `select`，声明含 `candidate` 时用 `candidate.select`。
-- 默认内容可直接 `c.asset.apply([o])` 提交。确认 `status="applied"` 后再引用新包。见[资产编辑](hjson-workspace.md#资产编辑)。仅 `pending`、复制或特殊工厂查[专用入口](project-and-import.md#特殊创建)。
+- `w=c.work()`。新建用 `o=w.open(新包路径,"Blueprint",{"parent":"/Script/Engine.Actor"})`，无输入省略末项。类名、类路径或 `create.type` 都可用。同目录多种类型用 `c.asset.find(at={"folder":folder},want="addable",where={"names":names})`，按 `needs` 补所选 `create.inputs` 后用 `c.asset.open(at=新包路径,create=create)`。
+- 同处多项用 `rows=w.addable(o,键路径,names,file=文件名)`，入口文件省略 file。每项是名称或 `{"name":名称,"select":所选项}`。对应 `asset.find` 的 `want="addable",where={"names":names}`，按序收齐各页。模糊查询用 `text=词,template=True`。
+- 先看草稿已有成员，包含工厂默认生成的事件和根组件。需要新增的再按名成组查。`choose` 需消歧，`options/miss` 只供参考，按 `query` 补未决项。`pending`、复制或特殊工厂见[专用入口](project-and-import.md#特殊创建)。
+- 单成员用 `d=c.draft(o,row)`、`body=d.add(row,key,properties={"组":{"字段":值}})`。字段直接给值，SDK 自动包一层 `value`。省略 key 用建议键。跨资产同上下文用 `c.draft(o,row["into"]["file"])`。同文件共用 d，改 body 后 `d.save()`。数组或多键按 `into/entry` 写。复用新增模板，不整条复制读回节点。
+- 蓝图组件、控件和槽位、动画图、PCG、Sound Cue、关卡 Actor 及组件用 `properties.<组>.<字段>.value`，变形器图用 `settings`。新增与修改同写法。未知字段先保存本地代表项，用 `want="rules"` 查具体路径。已知结构体成员可直接追加 `value,fields,成员名`，枚举取 `rule.choices`。未知组才看 `rule.fields`。原型值以提交后 UE 读回为准。
+- 外部引用不明确时，用 `c.asset.registry_record(target=包名).raise_for_error().payload["assets"]` 核对 `class_path` 和 `object_path`，保留已有对象名。只填有意指定的字段，保留候选选择。关闭、清零、清空文本、解除可空引用用 `false`、`0`、`""`、`null`。
 
-## Niagara 发射器与模块
+## 控件与布局
 
-`asset.open` 返回的 `effect.hjson` 中，`emitters` 按实例名添加 `{source: 已保存发射器路径, enabled: true}`，提交并重开后按顶层 `stages` 的完整键定位。在 `modules` 新增 `{script: 模块脚本资产路径, index: 顺序}`。菜单显示名用于查询，`script` 填实际路径。提交后在 `inputs` 查 `want="rules"`。删除用 `$delete: true`。
-读回的 `compile_scripts` 是受检脚本数。独立发射器的 `not_applicable` 不能证明使用方编译。
+- Widget Blueprint 是蓝图。控件在 `widgets.hjson`，同一容器 `key=["widgets"]` 用 `where.names` 查齐类型。复用同一 `d=c.draft(o,"widgets.hjson")`，每次 `v=d.add(row,实例名)`，按需设 `v["parent"]=父实例名`、`v["make_variable"]=True`。根用面板。实例键默认也作成员名，优先用带用途的名称，避免与继承属性重名。
+- 先保存本地代表项，合查 `["widgets",实例名,"properties"]` 与 `["widgets",实例名,"slot","properties"]` 的规则。父容器决定槽位。同类批量写好后 `d.save()`，可直接按下节查新控件的变量和事件，界面与图表一次提交。
+- 交互与尺寸用 [PIE 批量合图](pie.md#开始运行查看继续)，多次运行的回执可一起传给 `uai.video.encode`。要观察 Designer 时读[预览](preview-types.md#umg)。
 
 ## 蓝图声明和连线
 
-- 已知变量和函数结构可在打开后直接写。`d=c.draft(o)` 取入口，`d.root["members"][变量名]={"kind":类型}`，如 bool、int。其他类型及类型路径在 `["members",变量名]` 查 `rules`。需要声明示例时才从根查 `want="addable",template=True`。
-- 新函数在 `graphs` 下写 `Refresh: {kind: "function", file: "graphs/Refresh.hjson"}`，`d.save()` 后用 `c.draft_file(o,文件名)` 创建对应新文件，内容为 `{nodes: {}}`。UE 自动生成入口。同步函数键、文件名和连线来源。
-- 在新图的 `["nodes"]` 查原生候选，把 `entry` 合入该集合。首个执行节点加 `inputs: {execute: {from: [{node: "Refresh", pin: "then"}]}}`。其他输入写 `{value: 实际值}` 或 `{from: [...]}`，省略只读的 `kind`、`outputs`。组件在入口指定的组件文件、`["components", 父组件键]` 下查候选，保留其 `parent`。
-- 新增节点可省略坐标。声明和连线一次 `c.asset.apply([o])` 提交，确认 `status="applied"` 和[编译状态](hjson-workspace.md#资产编辑)。
+- 固定外观、相对变换和组件参数优先写类默认值，放进关卡即可见。蓝图自建组件查 `components.hjson`，原生继承组件查 `defaults.hjson` 的 `properties.<组>.<组件>.value.owned_object.properties`，用 `d.matches` 定位。需在运行中变化的部分再接事件。只在 BeginPlay 赋的值不会出现在编辑器静态实例上。
+- 用 `d=c.draft(o)`，变量可直接写 `d.root["members"][变量名]={"kind":类型}`，如 bool、int。结构体用 `{kind:"struct",class:结构体对象路径}`。查类型和路径用 `["members",变量名]` 的 `rules`。新函数在 `graphs` 下写 `Refresh: {kind:"function",file:"graphs/Refresh.hjson"}`，保存后用 `c.draft_file(o,文件名)` 创建 `{nodes:{}}`，UE 生成入口。键、文件名和连线来源同步。
+- 同一上下文一次查齐并复用。组件用 `["components",父组件键]` 并保留 parent。图节点可填 UE 菜单原名，成员用 `Get 属性名`，控件事件用 `事件名 (实例名)`，同名函数用 `函数名 (所属类)`。保留模板的 select，歧义看 choose。
 
-## 材质图连线
+```python
+rows = w.addable(o, "nodes", names, file=graph_file)
+print(uai.brief(rows))  # * 表示必须接线
+if rows and all("entry" in x for x in rows):
+    d = c.draft(o, rows[0])
+    for x in rows: d.add(x)  # 可一起传 values={"A":1}, links={"B":("上游键","输出名")}
+    d.save()  # 补完本图连线后保存
+```
 
-材质图的 `inputs.<输入名>.from` 是单个 `{node: 源节点键, pin: 源输出名}` 对象。Custom 的 `custom_inputs` 名称、代码和对应接线一起提交。预检看 `warnings`，`checked` 只表示预检完成，正式提交后再查编译状态和实际画面。
-材质 `inherited` 表示沿用父级资源。材质函数的 `not_applicable` 不能证明使用方编译。
+- 只写 `entry`。新增节点键供本次连线，重开按实际函数、引脚和连线定位，键可能重命名。用 `inputs/outputs` 的实际引脚名。输入填 `{from:[{node:上游键,pin:输出名}]}`（含执行线）或 `{value:值}`。K2 向量引脚用 `"X,Y,Z"` 文本。`connect` 中的输入必须接线。支持同型常量的只读引用可填 `value`，UAI 自动接线，重开后改常量节点。`pins:inspect_after_creation` 需查看创建后的引脚。重载要匹配实参类型，无排版要求时省略坐标。
+- 查某个对象的成员时，本地 `d.save()` 后将上面 pos 的 key 换成 `["nodes",源节点键,"outputs",输出名]` 再查。同样适用于控件和动画蓝图。拖出引脚的来源只作默认连线。同一输入显式写 `from` 时用所列来源，多来源一次列全。
+- 无依赖冲突时 `c.asset.apply([o1,o2])`，逐包核对[编译及读回](hjson-workspace.md#资产编辑)，保存成功后再引用。失败读 `payload.issues` 的定位、选项和 `related`，同图一起修。背景查询允许未完成节点，拖出引脚查询需要有效连线和类型。
 
-## 动画蓝图
-
-用 `create.inputs.skeleton` 绑定骨架。首次提交可同时编辑工厂生成的图。重开后按实际节点键，沿 `properties → 类别 → 结构体 → value.fields` 修改未暴露为引脚的骨骼、引用等设置。已暴露的引脚仍用 `inputs`。保留其他字段，用 `source="ue"` 核实保存值。
-
-## 有序数组与蒙太奇
-
-带 `instance: "Entry…"` 的有序结构数组（如蒙太奇片段），编辑或重排原项时保留其 `instance`。新增项填业务字段，复制原项时去掉副本的 `instance`，提交重开后读取新标识。
+[材质](hjson-graphs.md#材质图连线) · [Niagara](hjson-graphs.md#niagara-发射器与模块) · [动画图](hjson-graphs.md#动画蓝图) · [有序数组](hjson-graphs.md#有序数组与蒙太奇)

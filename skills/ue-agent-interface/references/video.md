@@ -5,7 +5,8 @@
 
 ## 录制 MP4 和同步对照
 
-项目 SDK 的 `uai.video` 在本机调用 PATH 中的 FFmpeg、FFprobe。录制目的地使用新项目相对路径。用 `capture` 取当前真实视口或已配置好的资产预览，用 `encode` 复用已有多帧终态收据。纯本地 `compare`、`probe` 可直接用绝对路径，不需要启动 UE。
+项目 SDK 的 `uai.video` 用 FFmpeg、FFprobe，输出用新项目相对路径。`capture` 录视口或资产预览，`encode` 复用多帧收据或 [PIE 截图集](pie.md#截图与结果)。两者可传 `on_frame=函数`，按实际时刻调用 `函数(秒,原图字节)`，变速和重复不重复取帧。`compare`、`probe` 可离线读绝对路径。
+分析像素时用现有 FFmpeg 一次解码全段，`ffmpeg -v error -i 输入 -fps_mode passthrough -f rawvideo -pix_fmt rgb24 -` 每帧连续读取宽×高×3 字节，按实际时刻对齐。需额外库时先在同一脚本用 `importlib.util.find_spec` 查可用性，SDK 不依赖 OpenCV 或 Pillow。
 
 ```python
 import uai

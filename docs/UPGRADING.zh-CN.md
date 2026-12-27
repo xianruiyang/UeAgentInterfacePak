@@ -6,7 +6,7 @@
 
 | 引擎 | 插件 | SDK | 下载与安装 |
 | --- | --- | --- | --- |
-| UE 5.9.0 | 0.6.0 | 0.7.0 | [下载](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.9.0-Win64-Source.zip) · [安装](INSTALL.zh-CN.md) |
+| UE 5.9.0 | 0.7.0 | 0.8.0 | [下载](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) · [安装](INSTALL.zh-CN.md) |
 | UE 5.6.1 | 0.5.0 | 0.6.0 | [下载](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [安装与引擎补丁](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.zh-CN.md) |
 
 [main](https://github.com/xianruiyang/UeAgentInterfacePak/tree/main) 维护 UE 5.9。[ue5.6 分支](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6)可单独修复问题。[v2026.12.23 原始发行版](https://github.com/xianruiyang/UeAgentInterfacePak/releases/tag/v2026.12.23)继续保留。

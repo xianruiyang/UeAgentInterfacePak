@@ -2,7 +2,7 @@
 
 ## 有需要时使用空间查询
 
-空间查询按问题逐步收窄：`nearby_shapes`的组件Bounds只作候选定位，`overlap`/射线/形状查询回答各自碰撞表示下的问题。命中聚合组件时不能编造内部墙、屋顶或道具身份；转到当前workspace及部件来源判断，仍无法定位时明确未知，不用名称猜HJSON selector。
+当前几何用 `c.world.scene_context(input={"targets":[对象路径]})` 或给 `regions`。样条网格的 `bounds_cm` 已含弯曲，组件变换本身不含弯曲。`nearby_shapes`的组件Bounds只作候选定位，`overlap`/射线/形状查询回答各自碰撞表示下的问题。命中聚合组件时不能编造内部墙、屋顶或道具身份；转到当前workspace及部件来源判断，仍无法定位时明确未知，不用名称猜HJSON selector。
 只消费下一决定需要的目标引用、位置、计数或属性，完整回执按任务需要保留，不默认展开全部通道或组件字段。
 
 只查当前现役表现面时，`world.geometry_overlap`可显式用`input.geometry_scope="main_pass_eligible"`，在抓三角前按已注册、Native `IsVisible()`、Actor未Editor隐藏且MainPass开启筛选；这是原viewport几何资格，不是完整渲染show-flag判定，普通查询默认`all`不变。该scope不接`workspace_root`，同`analysis_ref`不可换scope；未支持的表现组件仍留coverage未知，相关已消费几何/资格/成员变化仍使ref失效，不把粒子bounds变化或纯物理退场Root当成已消费表现面。参数、分页与source LOD0边界见CMD `docs/active/t26_level_world_domain.md`，不能据此声称完整渲染覆盖或无Zfight。

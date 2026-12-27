@@ -5,47 +5,24 @@
 
 ## 发现与调用
 
-已知命令和参数直接执行；未知名称先搜索，再一次查询选中命令的用法：
+已知命令和参数直接用。只搜索缺少的能力，将选中的原名合成一组查用法，保留相关参数与返回字段。
 
 ```powershell
 ueagentinterfacecmd exec query.command.search --params-json '{"intent":"asset clone"}'
 ueagentinterfacecmd exec query.command.usage --params-json '{"commands":["asset.object.clone"]}'
 ```
 
-`command_search` 返回命令名；`command_usage` 的 CLI 紧凑输出同时给出 SDK 示例和 `required_params`
-必填参数名、类型（来自同一生成 binding）。CLI JSON 按这些名称填写，不根据示例的位置值猜字段名。
-参数名称、可选项或嵌套结构不明确时，按需读取同一生成合同，不连接 Editor：
+从 `command_search` 取精确命令名。`command_usage` 的紧凑输出给 SDK 示例及 `required_params` 名称和类型，CLI JSON 按名称填。参数、可选项和结构不明时离线查生成合同。
 
 ```powershell
 ueagentinterfacecmd describe animation.sequence.pose.sample
 ueagentinterfacecmd describe animation.sequence.pose.sample --parameter input --pointer /properties/time_point
 ```
 
-不指定参数只给短列表及已注册的 `variants`；有分支时用 `--variant <variant_id>` 读取所选合同，
-再用 `--parameter` 返回该分支的参数结构，`--pointer` 缩到所需部分。未选分支时读取基础参数合同。
-SDK 对应 `uai.describe_command(...)`。结构中包含实际必填字段、类型、固定值和枚举，按返回值填写；
-没有结构会明确返回 `schema_available: false`；先核对是否应选择已列出的 variant，再查领域合同。
-解释 UE 语义时也查所属领域合同。
-`--format json` 和 `--report` 保持 SDK 公开结果结构，不附加 CLI 提示。
+先看短列表与 `variants`，需要分支时传 `--variant <variant_id>`。再按需用 `--parameter`、`--pointer` 缩到必填、类型、固定值及枚举。SDK 对应 `uai.describe_command(...)`。`schema_available: false` 时核对所选分支，领域语义查对应合同。
 
-参数已明确的只读调用示例：
+默认 stdout 紧凑展示 `ok/payload/error`，`[N]` 表示列表长度，表头对应各列。程序解析用 `--format json`，完整公开结果用 `--report` 保存为 JSON，二者不含 CLI 提示。先判 ok，再查状态和警告。按诊断路径和 expected 修正参数。复杂输入用 `--params-file` 或 `--params-stdin`，`cli_params_invalid` 指向连接 UE 前的 JSON 行列。
 
-```powershell
-ueagentinterfacecmd exec asset.registry_record --params-json '{"target":"/Engine/BasicShapes/Cube.Cube"}'
-```
-
-stdout 默认是紧凑阅读格式，完整保留 `ok`、`payload`、`error`：对象用缩进键值，
-列表的 `[N]` 表示条目数，统一记录用 `{列名…}` 表头与制表符分隔行；标量列表在一行内用制表符分隔。
-有歧义的字符串使用 JSON 引号和转义，空对象/数组/字符串分别为 `{}` / `[]` / `""`。
-先判断 `ok`；参数错误按诊断的路径和 `expected` 修正字段，不靠更换搜索词重试同一缺参调用。
-不为简单查询编写 Python、参数文件或结果摘要脚本。参数较大或已存在文件时才用 `--params-file`；
-复杂多行参数也可经 `--params-stdin` 输入，避免 shell 改写引号。`cli_params_invalid` 给出参数来源、
-JSON 错误原因与行列；这时尚未连接 UE，按该位置修正输入，不更换连接或反复改转义。
-需要保存完整公开结果时用 `--report`，报告始终为 JSON；程序解析 stdout 时显式加 `--format json`。
-Python SDK 仍返回原有结构化 Result。更详细的参数来源和退出码见 CMD `docs/PYTHON_SDK_AND_CLI.md`。
-
-候选搜索使用简短关键词，在查询适用的目标/图/引脚上下文中复用返回的可读名称。切换上下文时
-查询新上下文所需的候选，不把另一资产的名称视为通用创建许可。已确定且参数接受的类路径或资产引用可以直接使用，
-不把工厂候选查询当作所有资产操作的前置步骤。
+候选只对当前目标、图或引脚有效，复用返回的可读名。已知且参数接受的类路径或资产引用可直接使用。参数来源和退出码见 CMD `docs/PYTHON_SDK_AND_CLI.md`。
 
 项目外、多个项目、独立部署或安装见[项目与安装](sdk-environment.md#项目与安装)。

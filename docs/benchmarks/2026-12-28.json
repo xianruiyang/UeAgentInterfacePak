@@ -1,0 +1,1715 @@
+{
+  "date": "2026-12-28",
+  "engine": "5.9.0 Win64",
+  "model": "GPT-6.3 Astra medium",
+  "method": "2026-12-28.md",
+  "metric": "total_tokens = cached_input_tokens + uncached_input + output_tokens, including reasoning",
+  "turn_calls": "Model-side tool calls. One may send many requests.",
+  "seconds": "Formal turns only. Warm-ups, project launch and inter-task waits excluded.",
+  "tasks": [
+    {
+      "number": 1,
+      "requirement": 16,
+      "domain": "Blueprint",
+      "en": "Double doors",
+      "zh": "自动双开门"
+    },
+    {
+      "number": 2,
+      "requirement": 29,
+      "domain": "Material",
+      "en": "Procedural Taiji",
+      "zh": "动态太极材质"
+    },
+    {
+      "number": 3,
+      "requirement": 26,
+      "domain": "UMG",
+      "en": "Skill tree",
+      "zh": "暗色技能树"
+    },
+    {
+      "number": 4,
+      "requirement": 28,
+      "domain": "Niagara",
+      "en": "Lightning orb",
+      "zh": "Niagara 雷电电球"
+    },
+    {
+      "number": 5,
+      "requirement": 30,
+      "domain": "PCG",
+      "en": "Spline fence",
+      "zh": "PCG 样条栅栏"
+    },
+    {
+      "number": 6,
+      "requirement": 27,
+      "domain": "Input & animation",
+      "en": "Knight controller",
+      "zh": "骑士移动与连击"
+    },
+    {
+      "number": 7,
+      "requirement": 25,
+      "domain": "Level design",
+      "en": "Fortress blockout",
+      "zh": "城堡阶梯白盒"
+    },
+    {
+      "number": 8,
+      "requirement": 31,
+      "domain": "Behavior Tree",
+      "en": "Ranged enemy",
+      "zh": "行为树远程敌人"
+    }
+  ],
+  "independent": {
+    "sum_of_task_means": {
+      "earlier_uai": {
+        "total_tokens": 20868831,
+        "cached_input_tokens": 20366691,
+        "uncached_input": 417000,
+        "output_tokens": 85140,
+        "turn_calls": 402,
+        "model_steps": 410,
+        "seconds": 4395.316,
+        "compactions": 0
+      },
+      "later_uai": {
+        "total_tokens": 17923471.5,
+        "cached_input_tokens": 17367288.5,
+        "uncached_input": 466581.0,
+        "output_tokens": 89602.0,
+        "turn_calls": 289.5,
+        "model_steps": 298.0,
+        "seconds": 4140.6445,
+        "compactions": 0
+      },
+      "official_mcp": {
+        "total_tokens": 20354130,
+        "cached_input_tokens": 19935514,
+        "uncached_input": 337485,
+        "output_tokens": 81131,
+        "turn_calls": 428,
+        "model_steps": 437,
+        "seconds": 3529.958,
+        "compactions": 0
+      }
+    },
+    "excluded_warmup_means": {
+      "earlier_uai": {
+        "total_tokens": 713262,
+        "seconds": 202.299
+      },
+      "later_uai": {
+        "total_tokens": 822506.0,
+        "seconds": 264.026
+      },
+      "official_mcp": {
+        "total_tokens": 323614.0,
+        "seconds": 83.088
+      }
+    },
+    "later_vs_earlier_percent": -14.1137,
+    "later_vs_mcp_percent": -11.9418,
+    "results": [
+      {
+        "task": 1,
+        "earlier_uai": [
+          {
+            "run": "U06",
+            "total_tokens": 1417212,
+            "cached_input_tokens": 1377226,
+            "uncached_input": 33235,
+            "output_tokens": 6751,
+            "turn_calls": 34,
+            "model_steps": 35,
+            "seconds": 382.134,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U88",
+            "development_build": 106,
+            "total_tokens": 930524,
+            "cached_input_tokens": 891413,
+            "uncached_input": 32799,
+            "output_tokens": 6312,
+            "turn_calls": 20,
+            "model_steps": 21,
+            "seconds": 300.615,
+            "compactions": 0
+          },
+          {
+            "run": "U89",
+            "development_build": 106,
+            "total_tokens": 636687,
+            "cached_input_tokens": 598691,
+            "uncached_input": 32950,
+            "output_tokens": 5046,
+            "turn_calls": 14,
+            "model_steps": 15,
+            "seconds": 235.905,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M03",
+            "total_tokens": 1210116,
+            "cached_input_tokens": 1173954,
+            "uncached_input": 29904,
+            "output_tokens": 6258,
+            "turn_calls": 29,
+            "model_steps": 30,
+            "seconds": 254.223,
+            "compactions": 0,
+            "mcp_requests": 69
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 1417212,
+            "cached_input_tokens": 1377226,
+            "uncached_input": 33235,
+            "output_tokens": 6751,
+            "turn_calls": 34,
+            "model_steps": 35,
+            "seconds": 382.134,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 783605.5,
+            "cached_input_tokens": 745052,
+            "uncached_input": 32874.5,
+            "output_tokens": 5679,
+            "turn_calls": 17,
+            "model_steps": 18,
+            "seconds": 268.26,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 1210116,
+            "cached_input_tokens": 1173954,
+            "uncached_input": 29904,
+            "output_tokens": 6258,
+            "turn_calls": 29,
+            "model_steps": 30,
+            "seconds": 254.223,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -44.708,
+        "later_vs_mcp_percent": -35.2454
+      },
+      {
+        "task": 2,
+        "earlier_uai": [
+          {
+            "run": "U07",
+            "total_tokens": 1645459,
+            "cached_input_tokens": 1603461,
+            "uncached_input": 35721,
+            "output_tokens": 6277,
+            "turn_calls": 39,
+            "model_steps": 40,
+            "seconds": 368.284,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U44",
+            "development_build": 74,
+            "total_tokens": 1228352,
+            "cached_input_tokens": 1177473,
+            "uncached_input": 44626,
+            "output_tokens": 6253,
+            "turn_calls": 25,
+            "model_steps": 26,
+            "seconds": 256.297,
+            "compactions": 0
+          },
+          {
+            "run": "U45",
+            "development_build": 74,
+            "total_tokens": 1534351,
+            "cached_input_tokens": 1478456,
+            "uncached_input": 48535,
+            "output_tokens": 7360,
+            "turn_calls": 28,
+            "model_steps": 30,
+            "seconds": 301.794,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M04",
+            "total_tokens": 888093,
+            "cached_input_tokens": 861449,
+            "uncached_input": 22008,
+            "output_tokens": 4636,
+            "turn_calls": 25,
+            "model_steps": 26,
+            "seconds": 207.592,
+            "compactions": 0,
+            "mcp_requests": 66
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 1645459,
+            "cached_input_tokens": 1603461,
+            "uncached_input": 35721,
+            "output_tokens": 6277,
+            "turn_calls": 39,
+            "model_steps": 40,
+            "seconds": 368.284,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 1381351.5,
+            "cached_input_tokens": 1327964.5,
+            "uncached_input": 46580.5,
+            "output_tokens": 6806.5,
+            "turn_calls": 26.5,
+            "model_steps": 28,
+            "seconds": 279.0455,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 888093,
+            "cached_input_tokens": 861449,
+            "uncached_input": 22008,
+            "output_tokens": 4636,
+            "turn_calls": 25,
+            "model_steps": 26,
+            "seconds": 207.592,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -16.0507,
+        "later_vs_mcp_percent": 55.5413
+      },
+      {
+        "task": 3,
+        "earlier_uai": [
+          {
+            "run": "U08",
+            "total_tokens": 2140566,
+            "cached_input_tokens": 2084100,
+            "uncached_input": 44705,
+            "output_tokens": 11761,
+            "turn_calls": 48,
+            "model_steps": 49,
+            "seconds": 553.419,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U116",
+            "development_build": 124,
+            "total_tokens": 1993621,
+            "cached_input_tokens": 1921992,
+            "uncached_input": 60816,
+            "output_tokens": 10813,
+            "turn_calls": 34,
+            "model_steps": 35,
+            "seconds": 617.437,
+            "compactions": 0
+          },
+          {
+            "run": "U117",
+            "development_build": 124,
+            "total_tokens": 1564627,
+            "cached_input_tokens": 1503198,
+            "uncached_input": 50819,
+            "output_tokens": 10610,
+            "turn_calls": 30,
+            "model_steps": 31,
+            "seconds": 488.736,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M05",
+            "total_tokens": 3151468,
+            "cached_input_tokens": 3086841,
+            "uncached_input": 51365,
+            "output_tokens": 13262,
+            "turn_calls": 59,
+            "model_steps": 60,
+            "seconds": 552.516,
+            "compactions": 0,
+            "mcp_requests": 295
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 2140566,
+            "cached_input_tokens": 2084100,
+            "uncached_input": 44705,
+            "output_tokens": 11761,
+            "turn_calls": 48,
+            "model_steps": 49,
+            "seconds": 553.419,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 1779124,
+            "cached_input_tokens": 1712595,
+            "uncached_input": 55817.5,
+            "output_tokens": 10711.5,
+            "turn_calls": 32,
+            "model_steps": 33,
+            "seconds": 553.0865,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 3151468,
+            "cached_input_tokens": 3086841,
+            "uncached_input": 51365,
+            "output_tokens": 13262,
+            "turn_calls": 59,
+            "model_steps": 60,
+            "seconds": 552.516,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -16.8853,
+        "later_vs_mcp_percent": -43.5462
+      },
+      {
+        "task": 4,
+        "earlier_uai": [
+          {
+            "run": "U09",
+            "total_tokens": 3656622,
+            "cached_input_tokens": 3568666,
+            "uncached_input": 72686,
+            "output_tokens": 15270,
+            "turn_calls": 64,
+            "model_steps": 65,
+            "seconds": 744.963,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U62",
+            "development_build": 88,
+            "total_tokens": 2275742,
+            "cached_input_tokens": 2200476,
+            "uncached_input": 61958,
+            "output_tokens": 13308,
+            "turn_calls": 37,
+            "model_steps": 38,
+            "seconds": 535.322,
+            "compactions": 0
+          },
+          {
+            "run": "U63",
+            "development_build": 88,
+            "total_tokens": 3582635,
+            "cached_input_tokens": 3493874,
+            "uncached_input": 72398,
+            "output_tokens": 16363,
+            "turn_calls": 51,
+            "model_steps": 52,
+            "seconds": 667.991,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M06",
+            "total_tokens": 2464646,
+            "cached_input_tokens": 2401287,
+            "uncached_input": 52261,
+            "output_tokens": 11098,
+            "turn_calls": 52,
+            "model_steps": 54,
+            "seconds": 516.881,
+            "compactions": 0,
+            "mcp_requests": 245
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 3656622,
+            "cached_input_tokens": 3568666,
+            "uncached_input": 72686,
+            "output_tokens": 15270,
+            "turn_calls": 64,
+            "model_steps": 65,
+            "seconds": 744.963,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 2929188.5,
+            "cached_input_tokens": 2847175,
+            "uncached_input": 67178,
+            "output_tokens": 14835.5,
+            "turn_calls": 44,
+            "model_steps": 45,
+            "seconds": 601.6565,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 2464646,
+            "cached_input_tokens": 2401287,
+            "uncached_input": 52261,
+            "output_tokens": 11098,
+            "turn_calls": 52,
+            "model_steps": 54,
+            "seconds": 516.881,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -19.8936,
+        "later_vs_mcp_percent": 18.8482
+      },
+      {
+        "task": 5,
+        "earlier_uai": [
+          {
+            "run": "U15",
+            "total_tokens": 2681856,
+            "cached_input_tokens": 2627482,
+            "uncached_input": 44875,
+            "output_tokens": 9499,
+            "turn_calls": 57,
+            "model_steps": 58,
+            "seconds": 518.222,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U96",
+            "development_build": 111,
+            "total_tokens": 1962185,
+            "cached_input_tokens": 1910398,
+            "uncached_input": 43254,
+            "output_tokens": 8533,
+            "turn_calls": 37,
+            "model_steps": 38,
+            "seconds": 409.731,
+            "compactions": 0
+          },
+          {
+            "run": "U97",
+            "development_build": 111,
+            "total_tokens": 1754740,
+            "cached_input_tokens": 1698776,
+            "uncached_input": 48076,
+            "output_tokens": 7888,
+            "turn_calls": 33,
+            "model_steps": 34,
+            "seconds": 375.005,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M07",
+            "total_tokens": 2887442,
+            "cached_input_tokens": 2839877,
+            "uncached_input": 38224,
+            "output_tokens": 9341,
+            "turn_calls": 71,
+            "model_steps": 72,
+            "seconds": 456.933,
+            "compactions": 0,
+            "mcp_requests": 67
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 2681856,
+            "cached_input_tokens": 2627482,
+            "uncached_input": 44875,
+            "output_tokens": 9499,
+            "turn_calls": 57,
+            "model_steps": 58,
+            "seconds": 518.222,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 1858462.5,
+            "cached_input_tokens": 1804587,
+            "uncached_input": 45665,
+            "output_tokens": 8210.5,
+            "turn_calls": 35,
+            "model_steps": 36,
+            "seconds": 392.368,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 2887442,
+            "cached_input_tokens": 2839877,
+            "uncached_input": 38224,
+            "output_tokens": 9341,
+            "turn_calls": 71,
+            "model_steps": 72,
+            "seconds": 456.933,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -30.7024,
+        "later_vs_mcp_percent": -35.6364
+      },
+      {
+        "task": 6,
+        "earlier_uai": [
+          {
+            "run": "U11",
+            "total_tokens": 5474817,
+            "cached_input_tokens": 5379338,
+            "uncached_input": 77456,
+            "output_tokens": 18023,
+            "turn_calls": 87,
+            "model_steps": 88,
+            "seconds": 986.881,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U118",
+            "development_build": 124,
+            "total_tokens": 3425263,
+            "cached_input_tokens": 3324496,
+            "uncached_input": 85489,
+            "output_tokens": 15278,
+            "turn_calls": 46,
+            "model_steps": 47,
+            "seconds": 719.669,
+            "compactions": 0
+          },
+          {
+            "run": "U119",
+            "development_build": 124,
+            "total_tokens": 4215198,
+            "cached_input_tokens": 4095573,
+            "uncached_input": 103995,
+            "output_tokens": 15630,
+            "turn_calls": 49,
+            "model_steps": 50,
+            "seconds": 792.574,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M08",
+            "total_tokens": 5136088,
+            "cached_input_tokens": 5047127,
+            "uncached_input": 71711,
+            "output_tokens": 17250,
+            "turn_calls": 89,
+            "model_steps": 90,
+            "seconds": 707.697,
+            "compactions": 0,
+            "mcp_requests": 242
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 5474817,
+            "cached_input_tokens": 5379338,
+            "uncached_input": 77456,
+            "output_tokens": 18023,
+            "turn_calls": 87,
+            "model_steps": 88,
+            "seconds": 986.881,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 3820230.5,
+            "cached_input_tokens": 3710034.5,
+            "uncached_input": 94742,
+            "output_tokens": 15454,
+            "turn_calls": 47.5,
+            "model_steps": 48.5,
+            "seconds": 756.1215,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 5136088,
+            "cached_input_tokens": 5047127,
+            "uncached_input": 71711,
+            "output_tokens": 17250,
+            "turn_calls": 89,
+            "model_steps": 90,
+            "seconds": 707.697,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -30.2218,
+        "later_vs_mcp_percent": -25.6198
+      },
+      {
+        "task": 7,
+        "earlier_uai": [
+          {
+            "run": "U12",
+            "total_tokens": 1327587,
+            "cached_input_tokens": 1270426,
+            "uncached_input": 49988,
+            "output_tokens": 7173,
+            "turn_calls": 27,
+            "model_steps": 28,
+            "seconds": 339.93,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U122",
+            "development_build": 126,
+            "total_tokens": 3535077,
+            "cached_input_tokens": 3456115,
+            "uncached_input": 63752,
+            "output_tokens": 15210,
+            "turn_calls": 55,
+            "model_steps": 56,
+            "seconds": 725.737,
+            "compactions": 0
+          },
+          {
+            "run": "U123",
+            "development_build": 126,
+            "total_tokens": 1922876,
+            "cached_input_tokens": 1851132,
+            "uncached_input": 57162,
+            "output_tokens": 14582,
+            "turn_calls": 32,
+            "model_steps": 33,
+            "seconds": 607.765,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M09",
+            "total_tokens": 1085781,
+            "cached_input_tokens": 1053077,
+            "uncached_input": 24974,
+            "output_tokens": 7730,
+            "turn_calls": 32,
+            "model_steps": 33,
+            "seconds": 330.964,
+            "compactions": 0,
+            "mcp_requests": 93
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 1327587,
+            "cached_input_tokens": 1270426,
+            "uncached_input": 49988,
+            "output_tokens": 7173,
+            "turn_calls": 27,
+            "model_steps": 28,
+            "seconds": 339.93,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 2728976.5,
+            "cached_input_tokens": 2653623.5,
+            "uncached_input": 60457,
+            "output_tokens": 14896,
+            "turn_calls": 43.5,
+            "model_steps": 44.5,
+            "seconds": 666.751,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 1085781,
+            "cached_input_tokens": 1053077,
+            "uncached_input": 24974,
+            "output_tokens": 7730,
+            "turn_calls": 32,
+            "model_steps": 33,
+            "seconds": 330.964,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": 105.5591,
+        "later_vs_mcp_percent": 151.3377
+      },
+      {
+        "task": 8,
+        "earlier_uai": [
+          {
+            "run": "U05",
+            "total_tokens": 2524712,
+            "cached_input_tokens": 2455992,
+            "output_tokens": 10386,
+            "turn_calls": 46,
+            "model_steps": 47,
+            "seconds": 501.483,
+            "compactions": 0,
+            "uncached_input": 58334
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U85",
+            "development_build": 105,
+            "total_tokens": 2509169,
+            "cached_input_tokens": 2428693,
+            "uncached_input": 67033,
+            "output_tokens": 13443,
+            "turn_calls": 41,
+            "model_steps": 42,
+            "seconds": 631.973,
+            "compactions": 0
+          },
+          {
+            "run": "U86",
+            "development_build": 105,
+            "total_tokens": 2775896,
+            "cached_input_tokens": 2703821,
+            "uncached_input": 59500,
+            "output_tokens": 12575,
+            "turn_calls": 47,
+            "model_steps": 48,
+            "seconds": 614.738,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M10",
+            "total_tokens": 3530496,
+            "cached_input_tokens": 3471902,
+            "uncached_input": 47038,
+            "output_tokens": 11556,
+            "turn_calls": 71,
+            "model_steps": 72,
+            "seconds": 503.152,
+            "compactions": 0,
+            "mcp_requests": 96
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 2524712,
+            "cached_input_tokens": 2455992,
+            "uncached_input": 58334,
+            "output_tokens": 10386,
+            "turn_calls": 46,
+            "model_steps": 47,
+            "seconds": 501.483,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 2642532.5,
+            "cached_input_tokens": 2566257,
+            "uncached_input": 63266.5,
+            "output_tokens": 13009,
+            "turn_calls": 44,
+            "model_steps": 45,
+            "seconds": 623.3555,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 3530496,
+            "cached_input_tokens": 3471902,
+            "uncached_input": 47038,
+            "output_tokens": 11556,
+            "turn_calls": 71,
+            "model_steps": 72,
+            "seconds": 503.152,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": 4.6667,
+        "later_vs_mcp_percent": -25.1512
+      }
+    ]
+  },
+  "continuous": {
+    "sum_of_task_means": {
+      "earlier_uai": {
+        "total_tokens": 28541920.0,
+        "cached_input_tokens": 28190767.0,
+        "uncached_input": 278978.5,
+        "output_tokens": 72174.5,
+        "turn_calls": 213.0,
+        "model_steps": 222.5,
+        "seconds": 3230.9795,
+        "compactions": 0.5
+      },
+      "later_uai": {
+        "total_tokens": 27218349.0,
+        "cached_input_tokens": 26856690.0,
+        "uncached_input": 287504.0,
+        "output_tokens": 74155.0,
+        "turn_calls": 212.5,
+        "model_steps": 223.5,
+        "seconds": 2919.1155,
+        "compactions": 1
+      },
+      "official_mcp": {
+        "total_tokens": 38687204,
+        "cached_input_tokens": 38380488,
+        "uncached_input": 228900,
+        "output_tokens": 77816,
+        "turn_calls": 294,
+        "model_steps": 303,
+        "seconds": 3052.565,
+        "compactions": 0
+      }
+    },
+    "excluded_warmup_means": {
+      "earlier_uai": {
+        "total_tokens": 111455,
+        "seconds": 30.6315
+      },
+      "later_uai": {
+        "total_tokens": 103700,
+        "seconds": 27.4615
+      },
+      "official_mcp": {
+        "total_tokens": 40495,
+        "seconds": 22.477
+      }
+    },
+    "later_vs_earlier_percent": -4.6373,
+    "later_vs_mcp_percent": -29.6451,
+    "results": [
+      {
+        "task": 1,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 1609589,
+            "cached_input_tokens": 1563179,
+            "uncached_input": 39289,
+            "output_tokens": 7121,
+            "turn_calls": 30,
+            "model_steps": 32,
+            "seconds": 477.254,
+            "compactions": 0
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 912625,
+            "cached_input_tokens": 875806,
+            "uncached_input": 30812,
+            "output_tokens": 6007,
+            "turn_calls": 21,
+            "model_steps": 22,
+            "seconds": 252.264,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 721550,
+            "cached_input_tokens": 690411,
+            "uncached_input": 26065,
+            "output_tokens": 5074,
+            "turn_calls": 16,
+            "model_steps": 17,
+            "seconds": 190.335,
+            "compactions": 0
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 993900,
+            "cached_input_tokens": 961650,
+            "uncached_input": 27202,
+            "output_tokens": 5048,
+            "turn_calls": 22,
+            "model_steps": 23,
+            "seconds": 208.566,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 1543128,
+            "cached_input_tokens": 1504048,
+            "uncached_input": 32842,
+            "output_tokens": 6238,
+            "turn_calls": 35,
+            "model_steps": 36,
+            "seconds": 256.584,
+            "compactions": 0,
+            "mcp_requests": 47
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 1261107,
+            "cached_input_tokens": 1219492.5,
+            "uncached_input": 35050.5,
+            "output_tokens": 6564,
+            "turn_calls": 25.5,
+            "model_steps": 27,
+            "seconds": 364.759,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 857725,
+            "cached_input_tokens": 826030.5,
+            "uncached_input": 26633.5,
+            "output_tokens": 5061,
+            "turn_calls": 19,
+            "model_steps": 20,
+            "seconds": 199.4505,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 1543128,
+            "cached_input_tokens": 1504048,
+            "uncached_input": 32842,
+            "output_tokens": 6238,
+            "turn_calls": 35,
+            "model_steps": 36,
+            "seconds": 256.584,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -31.9863,
+        "later_vs_mcp_percent": -44.4165
+      },
+      {
+        "task": 2,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 1001362,
+            "cached_input_tokens": 982883,
+            "uncached_input": 15036,
+            "output_tokens": 3443,
+            "turn_calls": 13,
+            "model_steps": 14,
+            "seconds": 181.502,
+            "compactions": 0
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 734390,
+            "cached_input_tokens": 718593,
+            "uncached_input": 12785,
+            "output_tokens": 3012,
+            "turn_calls": 11,
+            "model_steps": 12,
+            "seconds": 142.593,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 667256,
+            "cached_input_tokens": 650974,
+            "uncached_input": 13448,
+            "output_tokens": 2834,
+            "turn_calls": 10,
+            "model_steps": 11,
+            "seconds": 132.103,
+            "compactions": 0
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 656443,
+            "cached_input_tokens": 640089,
+            "uncached_input": 13420,
+            "output_tokens": 2934,
+            "turn_calls": 10,
+            "model_steps": 11,
+            "seconds": 124.254,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 737047,
+            "cached_input_tokens": 725384,
+            "uncached_input": 8844,
+            "output_tokens": 2819,
+            "turn_calls": 12,
+            "model_steps": 13,
+            "seconds": 123.965,
+            "compactions": 0,
+            "mcp_requests": 49
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 867876,
+            "cached_input_tokens": 850738,
+            "uncached_input": 13910.5,
+            "output_tokens": 3227.5,
+            "turn_calls": 12,
+            "model_steps": 13,
+            "seconds": 162.0475,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 661849.5,
+            "cached_input_tokens": 645531.5,
+            "uncached_input": 13434,
+            "output_tokens": 2884,
+            "turn_calls": 10,
+            "model_steps": 11,
+            "seconds": 128.1785,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 737047,
+            "cached_input_tokens": 725384,
+            "uncached_input": 8844,
+            "output_tokens": 2819,
+            "turn_calls": 12,
+            "model_steps": 13,
+            "seconds": 123.965,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -23.7392,
+        "later_vs_mcp_percent": -10.2025
+      },
+      {
+        "task": 3,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 2201076,
+            "cached_input_tokens": 2152605,
+            "uncached_input": 39195,
+            "output_tokens": 9276,
+            "turn_calls": 23,
+            "model_steps": 24,
+            "seconds": 415.705,
+            "compactions": 0
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 2412206,
+            "cached_input_tokens": 2374255,
+            "uncached_input": 28820,
+            "output_tokens": 9131,
+            "turn_calls": 29,
+            "model_steps": 30,
+            "seconds": 431.744,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 1734690,
+            "cached_input_tokens": 1699309,
+            "uncached_input": 27024,
+            "output_tokens": 8357,
+            "turn_calls": 21,
+            "model_steps": 22,
+            "seconds": 295.553,
+            "compactions": 0
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 2341657,
+            "cached_input_tokens": 2301487,
+            "uncached_input": 31142,
+            "output_tokens": 9028,
+            "turn_calls": 27,
+            "model_steps": 29,
+            "seconds": 354.015,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 2787504,
+            "cached_input_tokens": 2751282,
+            "uncached_input": 26665,
+            "output_tokens": 9557,
+            "turn_calls": 37,
+            "model_steps": 38,
+            "seconds": 342.716,
+            "compactions": 0,
+            "mcp_requests": 41
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 2306641,
+            "cached_input_tokens": 2263430,
+            "uncached_input": 34007.5,
+            "output_tokens": 9203.5,
+            "turn_calls": 26,
+            "model_steps": 27,
+            "seconds": 423.7245,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 2038173.5,
+            "cached_input_tokens": 2000398,
+            "uncached_input": 29083,
+            "output_tokens": 8692.5,
+            "turn_calls": 24,
+            "model_steps": 25.5,
+            "seconds": 324.784,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 2787504,
+            "cached_input_tokens": 2751282,
+            "uncached_input": 26665,
+            "output_tokens": 9557,
+            "turn_calls": 37,
+            "model_steps": 38,
+            "seconds": 342.716,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -11.6389,
+        "later_vs_mcp_percent": -26.8818
+      },
+      {
+        "task": 4,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 2852181,
+            "cached_input_tokens": 2816758,
+            "uncached_input": 27048,
+            "output_tokens": 8375,
+            "turn_calls": 21,
+            "model_steps": 22,
+            "seconds": 356.203,
+            "compactions": 0
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 2721132,
+            "cached_input_tokens": 2683862,
+            "uncached_input": 28828,
+            "output_tokens": 8442,
+            "turn_calls": 24,
+            "model_steps": 25,
+            "seconds": 339.233,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 3725912,
+            "cached_input_tokens": 3675815,
+            "uncached_input": 39311,
+            "output_tokens": 10786,
+            "turn_calls": 32,
+            "model_steps": 34,
+            "seconds": 449.767,
+            "compactions": 0
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 2982614,
+            "cached_input_tokens": 2940929,
+            "uncached_input": 32716,
+            "output_tokens": 8969,
+            "turn_calls": 26,
+            "model_steps": 27,
+            "seconds": 497.196,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 4859376,
+            "cached_input_tokens": 4815564,
+            "uncached_input": 33252,
+            "output_tokens": 10560,
+            "turn_calls": 46,
+            "model_steps": 48,
+            "seconds": 465.055,
+            "compactions": 0,
+            "mcp_requests": 261
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 2786656.5,
+            "cached_input_tokens": 2750310,
+            "uncached_input": 27938,
+            "output_tokens": 8408.5,
+            "turn_calls": 22.5,
+            "model_steps": 23.5,
+            "seconds": 347.718,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 3354263,
+            "cached_input_tokens": 3308372,
+            "uncached_input": 36013.5,
+            "output_tokens": 9877.5,
+            "turn_calls": 29,
+            "model_steps": 30.5,
+            "seconds": 473.4815,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 4859376,
+            "cached_input_tokens": 4815564,
+            "uncached_input": 33252,
+            "output_tokens": 10560,
+            "turn_calls": 46,
+            "model_steps": 48,
+            "seconds": 465.055,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": 20.3687,
+        "later_vs_mcp_percent": -30.9734
+      },
+      {
+        "task": 5,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 5256433,
+            "cached_input_tokens": 5213353,
+            "uncached_input": 34673,
+            "output_tokens": 8407,
+            "turn_calls": 32,
+            "model_steps": 33,
+            "seconds": 426.705,
+            "compactions": 0
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 5104007,
+            "cached_input_tokens": 5063855,
+            "uncached_input": 30821,
+            "output_tokens": 9331,
+            "turn_calls": 36,
+            "model_steps": 37,
+            "seconds": 403.457,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 3419302,
+            "cached_input_tokens": 3386461,
+            "uncached_input": 26638,
+            "output_tokens": 6203,
+            "turn_calls": 23,
+            "model_steps": 24,
+            "seconds": 271.544,
+            "compactions": 0
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 2894298,
+            "cached_input_tokens": 2864292,
+            "uncached_input": 24091,
+            "output_tokens": 5915,
+            "turn_calls": 20,
+            "model_steps": 21,
+            "seconds": 249.775,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 6873460,
+            "cached_input_tokens": 6833083,
+            "uncached_input": 30825,
+            "output_tokens": 9552,
+            "turn_calls": 52,
+            "model_steps": 53,
+            "seconds": 469.077,
+            "compactions": 0,
+            "mcp_requests": 98
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 5180220,
+            "cached_input_tokens": 5138604,
+            "uncached_input": 32747,
+            "output_tokens": 8869,
+            "turn_calls": 34,
+            "model_steps": 35,
+            "seconds": 415.081,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 3156800,
+            "cached_input_tokens": 3125376.5,
+            "uncached_input": 25364.5,
+            "output_tokens": 6059,
+            "turn_calls": 21.5,
+            "model_steps": 22.5,
+            "seconds": 260.6595,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 6873460,
+            "cached_input_tokens": 6833083,
+            "uncached_input": 30825,
+            "output_tokens": 9552,
+            "turn_calls": 52,
+            "model_steps": 53,
+            "seconds": 469.077,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -39.0605,
+        "later_vs_mcp_percent": -54.0726
+      },
+      {
+        "task": 6,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 6963653,
+            "cached_input_tokens": 6901390,
+            "uncached_input": 48731,
+            "output_tokens": 13532,
+            "turn_calls": 34,
+            "model_steps": 35,
+            "seconds": 603.847,
+            "compactions": 0
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 7920419,
+            "cached_input_tokens": 7855109,
+            "uncached_input": 50366,
+            "output_tokens": 14944,
+            "turn_calls": 43,
+            "model_steps": 45,
+            "seconds": 677.977,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 7927859,
+            "cached_input_tokens": 7861537,
+            "uncached_input": 51462,
+            "output_tokens": 14860,
+            "turn_calls": 43,
+            "model_steps": 44,
+            "seconds": 585.66,
+            "compactions": 0
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 8945394,
+            "cached_input_tokens": 8870358,
+            "uncached_input": 58822,
+            "output_tokens": 16214,
+            "turn_calls": 48,
+            "model_steps": 50,
+            "seconds": 662.913,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 9695625,
+            "cached_input_tokens": 9633200,
+            "uncached_input": 44859,
+            "output_tokens": 17566,
+            "turn_calls": 57,
+            "model_steps": 58,
+            "seconds": 654.868,
+            "compactions": 0,
+            "mcp_requests": 144
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 7442036,
+            "cached_input_tokens": 7378249.5,
+            "uncached_input": 49548.5,
+            "output_tokens": 14238,
+            "turn_calls": 38.5,
+            "model_steps": 40,
+            "seconds": 640.912,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 8436626.5,
+            "cached_input_tokens": 8365947.5,
+            "uncached_input": 55142,
+            "output_tokens": 15537,
+            "turn_calls": 45.5,
+            "model_steps": 47,
+            "seconds": 624.2865,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 9695625,
+            "cached_input_tokens": 9633200,
+            "uncached_input": 44859,
+            "output_tokens": 17566,
+            "turn_calls": 57,
+            "model_steps": 58,
+            "seconds": 654.868,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": 13.3645,
+        "later_vs_mcp_percent": -12.9852
+      },
+      {
+        "task": 7,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 5491548,
+            "cached_input_tokens": 5396618,
+            "uncached_input": 80160,
+            "output_tokens": 14770,
+            "turn_calls": 33,
+            "model_steps": 35,
+            "seconds": 570.803,
+            "compactions": 1
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 4187304,
+            "cached_input_tokens": 4154608,
+            "uncached_input": 23682,
+            "output_tokens": 9014,
+            "turn_calls": 19,
+            "model_steps": 20,
+            "seconds": 359.78,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 5008067,
+            "cached_input_tokens": 4965447,
+            "uncached_input": 31857,
+            "output_tokens": 10763,
+            "turn_calls": 22,
+            "model_steps": 23,
+            "seconds": 368.3,
+            "compactions": 0
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 4811812,
+            "cached_input_tokens": 4770908,
+            "uncached_input": 30587,
+            "output_tokens": 10317,
+            "turn_calls": 21,
+            "model_steps": 22,
+            "seconds": 355.585,
+            "compactions": 0
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 4568592,
+            "cached_input_tokens": 4531458,
+            "uncached_input": 26738,
+            "output_tokens": 10396,
+            "turn_calls": 22,
+            "model_steps": 23,
+            "seconds": 313.395,
+            "compactions": 0,
+            "mcp_requests": 19
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 4839426,
+            "cached_input_tokens": 4775613,
+            "uncached_input": 51921,
+            "output_tokens": 11892,
+            "turn_calls": 26,
+            "model_steps": 27.5,
+            "seconds": 465.2915,
+            "compactions": 0.5
+          },
+          "later_uai": {
+            "total_tokens": 4909939.5,
+            "cached_input_tokens": 4868177.5,
+            "uncached_input": 31222,
+            "output_tokens": 10540,
+            "turn_calls": 21.5,
+            "model_steps": 22.5,
+            "seconds": 361.9425,
+            "compactions": 0
+          },
+          "official_mcp": {
+            "total_tokens": 4568592,
+            "cached_input_tokens": 4531458,
+            "uncached_input": 26738,
+            "output_tokens": 10396,
+            "turn_calls": 22,
+            "model_steps": 23,
+            "seconds": 313.395,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": 1.4571,
+        "later_vs_mcp_percent": 7.4716
+      },
+      {
+        "task": 8,
+        "earlier_uai": [
+          {
+            "run": "U109",
+            "development_build": 114,
+            "total_tokens": 2858364,
+            "cached_input_tokens": 2804836,
+            "uncached_input": 42477,
+            "output_tokens": 11051,
+            "turn_calls": 37,
+            "model_steps": 38,
+            "seconds": 454.573,
+            "compactions": 0
+          },
+          {
+            "run": "U110",
+            "development_build": 114,
+            "total_tokens": 4857551,
+            "cached_input_tokens": 4823824,
+            "uncached_input": 25234,
+            "output_tokens": 8493,
+            "turn_calls": 20,
+            "model_steps": 21,
+            "seconds": 368.319,
+            "compactions": 0
+          }
+        ],
+        "later_uai": [
+          {
+            "run": "U124",
+            "development_build": 126,
+            "total_tokens": 3789663,
+            "cached_input_tokens": 3694593,
+            "uncached_input": 78664,
+            "output_tokens": 16406,
+            "turn_calls": 42,
+            "model_steps": 45,
+            "seconds": 604.408,
+            "compactions": 1
+          },
+          {
+            "run": "U125",
+            "development_build": 126,
+            "total_tokens": 3816281,
+            "cached_input_tokens": 3739120,
+            "uncached_input": 62559,
+            "output_tokens": 14602,
+            "turn_calls": 42,
+            "model_steps": 44,
+            "seconds": 488.257,
+            "compactions": 1
+          }
+        ],
+        "official_mcp": [
+          {
+            "run": "M11",
+            "total_tokens": 7622472,
+            "cached_input_tokens": 7586469,
+            "uncached_input": 24875,
+            "output_tokens": 11128,
+            "turn_calls": 33,
+            "model_steps": 34,
+            "seconds": 426.905,
+            "compactions": 0,
+            "mcp_requests": 128
+          }
+        ],
+        "means": {
+          "earlier_uai": {
+            "total_tokens": 3857957.5,
+            "cached_input_tokens": 3814330,
+            "uncached_input": 33855.5,
+            "output_tokens": 9772,
+            "turn_calls": 28.5,
+            "model_steps": 29.5,
+            "seconds": 411.446,
+            "compactions": 0
+          },
+          "later_uai": {
+            "total_tokens": 3802972,
+            "cached_input_tokens": 3716856.5,
+            "uncached_input": 70611.5,
+            "output_tokens": 15504,
+            "turn_calls": 42,
+            "model_steps": 44.5,
+            "seconds": 546.3325,
+            "compactions": 1
+          },
+          "official_mcp": {
+            "total_tokens": 7622472,
+            "cached_input_tokens": 7586469,
+            "uncached_input": 24875,
+            "output_tokens": 11128,
+            "turn_calls": 33,
+            "model_steps": 34,
+            "seconds": 426.905,
+            "compactions": 0
+          }
+        },
+        "later_vs_earlier_percent": -1.4252,
+        "later_vs_mcp_percent": -50.1084
+      }
+    ]
+  }
+}
