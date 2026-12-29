@@ -1,44 +1,51 @@
 [English](README.md) · **简体中文**
 
-# UAI · 用 AI 和 Python 编辑 Unreal Engine 项目
+# UAI · 用 HJSON 编辑 Unreal Engine 资产
 
-让助手用少量通用操作处理蓝图、材质、特效和关卡。UAI 把当前可编辑的内容写成 HJSON 草稿，助手可以查找、修改、批量提交，再回到 Unreal Editor 看实际效果。
+UAI 让 AI 助手用同一套方法编辑蓝图、材质、Niagara 特效和关卡。**打开资产，编辑本地 HJSON 文件，再交给 UE 校验并应用。** 改一个属性和批量修改一组对象，都沿用这套流程。
+
+> **与 UE 5.9 官方 MCP 相比，UAI 分开完成八题合计少用 32.24% Token，同一代理连续完成八题少用 35.64%。** 两组都计入全部缓存输入。[查看八道题、参考素材和成品动图](docs/benchmarks/README.zh-CN.md#tasks)
 
 **[下载 UE 5.9 源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[安装指南](docs/INSTALL.zh-CN.md) · [本版改动](docs/releases/2026-12-29.zh-CN.md)
 
-**UE 5.9.0 · Windows x64 · 插件 0.8.0 · Python SDK 0.9.0**
-源码包包含插件、SDK、CLI 和两套 Codex skill。插件需要在本地编译。GitHub 自动生成的 Source code 压缩包缺少子模块。
+## 实测节省了多少 Token？
 
-## 八个领域的 Token 实测
+| UE 5.9 八题测试 | 官方 MCP | UAI | 节省的 Token | 降幅 |
+|---|---:|---:|---:|---:|
+| 每题使用新代理和独立工程 | 20,354,130 | 13,791,598 | **6,562,532** | **32.24%** |
+| 同一代理在同一工程连续完成八题 | 38,687,204 | 24,898,434 | **13,788,770** | **35.64%** |
 
-每个领域各选一道题，分别测试蓝图交互、程序化材质、UI、Niagara 特效、PCG、角色动画、关卡白盒和 AI。两组测试分别衡量单题独立制作和同一代理连续完成八题的用量。
+两组均使用 GPT-6.3 Astra medium 完成八个领域的任务，涵盖蓝图交互、程序化材质、界面、Niagara、PCG、角色动画、关卡白盒和 AI。独立测试中 UAI 有 **7 题**用量更低，关卡白盒多用 0.97%。连续测试中 **8 题**用量都更低。
 
-| 含全部缓存输入 | UAI 平均 Token | UE 5.9 官方 MCP Token | UAI 少用 |
-|---|---:|---:|---:|
-| 分别从新工程开始 | 13,791,598 | 20,354,130 | **32.24%** |
-| 同一工程连续八题 | 24,898,434 | 38,687,204 | **35.64%** |
+预热后开始计量，每组用 UAI 两次通过的均值与官方 MCP 一次实测对比。UAI 两组总耗时均较长。节省的主要是缓存输入，实际费用降幅取决于计费方式。
 
-同一模型，揭题后计量，UAI 各取两次通过的均值，MCP 各测一次。UAI 两组总耗时均略长，独立白盒题多用 0.97% Token。主要差额来自缓存输入，不能直接折算为费用降幅。
+[逐题用量与耗时](docs/benchmarks/README.zh-CN.md#costs) · [测试方法](docs/benchmarks/README.zh-CN.md#method) · [基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次记录](docs/benchmarks/runs.csv)
 
-[八题概述、素材与成品动图](docs/benchmarks/README.zh-CN.md#tasks) · [用量、调用与耗时](docs/benchmarks/README.zh-CN.md#costs) · [基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次记录](docs/benchmarks/runs.csv)
+## 模型实际怎么编辑 HJSON？
 
-## 为什么只需要少量操作
+> 把走廊里的点光源都调暗 20%，保持各自的颜色和照明范围。应用前先给我看改动。
 
-1. **定位**　用 `asset.find` 查对象或当前可添加的内容，保留 UE 返回的标识与候选。
-2. **编辑**　用 `asset.open` 打开草稿，在本地修改 HJSON。遇到陌生字段再查该位置的规则。重复工作可交给脚本批量完成。
-3. **应用与检查**　用 `asset.apply` 提交，按返回的位置修正问题。读回保存结果，按任务需要查看场景、预览或运行录像。
+1. **打开并定位。** 用 `asset.open` 生成关卡的本地 HJSON 草稿。用 `asset.find` 定位各盏灯，需要时再查对应字段的填写规则。
+2. **在草稿里修改。** 每盏灯的强度都乘以 0.8。以原强度为 1800 的灯为例，属性组里只改这一项。
 
-可直接使用 [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/main/README.zh-CN.md)，无需配置 MCP。
+   ```diff
+   - Intensity: { value: 1800 }
+   + Intensity: { value: 1440 }
+   ```
+
+3. **应用并核对。** 模型可以先展示差异，此时关卡还没变。确认后用 `asset.apply` 一次提交多处修改，UAI 在 UE 中校验并反馈问题。最后读回保存值，查看实际效果。
+
+改图节点和发射器参数也用这套操作。完整草稿留在本地，模型只需读相关条目，遇到陌生字段再查，多处改动可以一起提交。八题实测中，模型调用工具的次数从 428 次降至 238 次（独立），从 294 次降至 184 次（连续）。
 
 ## 第一次使用
 
+**UE 5.9.0 · Windows x64 · 插件 0.8.0 · SDK 与 CLI 0.9.0**
+
+请使用上方的完整源码包，内含插件、SDK、CLI 和两套 Codex 技能。GitHub 自动生成的源码压缩包缺少子模块。
+
 1. [把插件装进项目](docs/INSTALL.zh-CN.md)，编译后在 UE 的 **Window → UeAgentInterface** 下启动服务。
 2. 安装 SDK，在 `.uproject` 所在目录运行 `ueagentinterfacecmd exec project.summary`，确认返回 `ok: true` 和 `GeneralProjectSettings`。
-3. 使用 Codex 时，按[安装 skill](skills/README.zh-CN.md) 配置操作指南。也可以直接写 Python 脚本。
-
-可以先给助手一个只读任务。
-
-> 在当前关卡找出所有点光源，按亮度从高到低列出名称、位置和强度。先不要修改场景。
+3. 使用 Codex 时，按[技能安装指南](skills/README.zh-CN.md) 配置操作指引。也可以直接通过 [Python SDK 或命令行](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/main/README.zh-CN.md) 调用，无需配置 MCP。
 
 ## 效果一览
 

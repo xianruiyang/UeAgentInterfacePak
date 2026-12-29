@@ -1,44 +1,51 @@
 **English** · [简体中文](README.zh-CN.md)
 
-# UAI · Edit Unreal Engine projects with AI and Python
+# UAI · Edit Unreal Engine assets with HJSON
 
-Give an assistant a small set of operations it can reuse across Blueprints, materials, effects and levels. UAI exposes editable content as local HJSON drafts. The assistant can search, edit, submit a batch and inspect the result in the running Unreal Editor.
+UAI gives AI agents a common way to edit Blueprints, materials, Niagara effects and levels. **Open an asset as a local HJSON draft, edit the relevant entries, then apply the changes in Unreal Editor.** An agent can use the same workflow for a single property or a batch of related edits.
+
+> **UAI used 32.24% fewer tokens on eight independent tasks and 35.64% fewer in one continuous session** compared with the official UE 5.9 MCP. Both totals include all cached input. [See the tasks and results](docs/benchmarks/README.md#tasks)
 
 **[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-29.md)
 
-**UE 5.9.0 · Windows x64 · Plugin 0.8.0 · Python SDK 0.9.0**
-The ZIP includes the plugin source, SDK, CLI and two Codex skills. Build the plugin locally. GitHub’s automatic Source code archives omit the submodules.
+## How many tokens did UAI save?
 
-## Token use across eight UE tasks
+| Eight tasks in UE 5.9 | Official MCP | UAI | Tokens saved | Reduction |
+|---|---:|---:|---:|---:|
+| Fresh agent and project per task | 20,354,130 | 13,791,598 | **6,562,532** | **32.24%** |
+| One agent and project across all eight | 38,687,204 | 24,898,434 | **13,788,770** | **35.64%** |
 
-We chose one task for each of eight workflows. They cover Blueprint interactions, procedural materials, UI, Niagara effects, PCG, character animation, level blockouts and AI. We measured each task in isolation and then measured one agent completing all eight in sequence.
+The eight tasks cover Blueprint interactions, procedural materials, UI, Niagara, PCG, character animation, level blockouts and AI. Both groups used GPT-6.3 Astra medium. UAI used fewer tokens on **7 of 8** independent tasks and **8 of 8** in sequence. The independent level blockout used 0.97% more.
 
-| All cached input included | UAI mean tokens | Official UE 5.9 MCP tokens | Fewer with UAI |
-|---|---:|---:|---:|
-| Fresh project per task | 13,791,598 | 20,354,130 | **32.24%** |
-| All eight in sequence | 24,898,434 | 38,687,204 | **35.64%** |
+Each row compares the mean of two accepted UAI runs with one MCP run after warm-up. UAI took longer in both modes. Most of the reduction came from cached input, so the percentages measure token volume and do not predict the bill.
 
-Same model, measured from task disclosure. We averaged two accepted UAI runs per mode and measured MCP once per mode. Both UAI time totals were higher. The standalone blockout used 0.97% more tokens. Most of the difference was cached input, so billing savings can differ.
+[Results by task](docs/benchmarks/README.md#costs) · [Test method](docs/benchmarks/README.md#method) · [Starting assets](docs/benchmarks/INPUTS.md) · [Run data](docs/benchmarks/runs.csv)
 
-[Task briefs, reference images and results](docs/benchmarks/README.md#tasks) · [Tokens, calls and time](docs/benchmarks/README.md#costs) · [Starting assets](docs/benchmarks/INPUTS.md) · [Run data](docs/benchmarks/runs.csv)
+## What the agent edits
 
-## A small set of operations
+> Dim the point lights in the corridor by 20%. Keep their colors and ranges. Show me the changes before applying them.
 
-1. **Find.** Use `asset.find` to identify an object or an action available in its current context. Keep the identifiers returned by Unreal.
-2. **Edit.** Use `asset.open` to get a local HJSON draft. Query the rules for an unfamiliar field as needed. Script repeated changes in a batch.
-3. **Apply and inspect.** Submit through `asset.apply`. Resolve any issues at the reported locations. Read back the saved result and inspect the scene, preview or recording.
+1. **Open and locate.** `asset.open` creates a local HJSON draft of the level. With `asset.find`, the agent can locate each light and check the field rules where needed.
+2. **Edit the draft.** Multiply each light’s current intensity by 0.8. For a light starting at 1,800, only this entry in its property group changes.
 
-The [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/main) works without MCP setup.
+   ```diff
+   - Intensity: { value: 1800 }
+   + Intensity: { value: 1440 }
+   ```
+
+3. **Apply and verify.** The agent can show the diff while the level is unchanged. After approval, `asset.apply` submits the edits together. UAI validates them in Unreal and reports any issues. The agent checks the saved values and previews the result.
+
+The same operations work with graph nodes and emitter settings. The full draft stays on disk, so the agent can read just the relevant entries, look up unfamiliar fields on demand and submit several changes in one call. In the benchmark, the number of model tool calls fell from 428 to 238 across the independent tasks and from 294 to 184 in sequence.
 
 ## First session
 
+**UE 5.9.0 · Windows x64 · Plugin 0.8.0 · SDK and CLI 0.9.0**
+
+Use the named source ZIP above. It includes the plugin, SDK, CLI and two Codex skills. GitHub’s automatic source archives omit the submodules.
+
 1. [Install and build the plugin](docs/INSTALL.md). In the editor, start the server from **Window → UeAgentInterface**.
 2. Install the SDK and run `ueagentinterfacecmd exec project.summary` next to your `.uproject`. Look for `ok: true` and `GeneralProjectSettings`.
-3. [Add the Codex skills](skills/README.md) if you want an assistant to operate the editor. Python scripts work on their own.
-
-Try a read-only request first.
-
-> List the point lights in the open level, sorted by intensity. Include the name, position and intensity of each light. Leave the level unchanged.
+3. [Set up the Codex skills](skills/README.md) to work with an assistant. You can also use the [Python SDK or CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/main/README.md) directly. No MCP setup is required.
 
 <a id="效果一览"></a>
 

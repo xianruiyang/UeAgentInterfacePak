@@ -1,14 +1,18 @@
 **English** · [简体中文](README.zh-CN.md)
 
-# Eight tasks in UE 5.9 · UAI and official MCP
+# How many tokens did UAI’s HJSON workflow save in UE 5.9?
+
+Compared with the official UE 5.9 MCP, **UAI saved 6,562,532 tokens (32.24%) across eight independent tasks and 13,788,770 tokens (35.64%) in the continuous test**. Both totals include all cached input after task disclosure.
 
 [Tasks and outcomes](#tasks) · [Token use and time](#costs) · [Method](#method)
 
 [Home](../../README.md) · [Inputs](INPUTS.md) · [File inventory](inputs.txt) · [48 measurements](runs.csv) · [Results and warm-up](results.json)
 
+The UAI agent used the SDK to open, query and submit HJSON drafts. It could edit several entries locally and read back selected results. The official MCP agent could also use Python. The measurements cover both workflows end to end and cannot isolate the contribution of the file format.
+
 The eight tasks target different skills. For example, changing direction mid-swing exercises Blueprint state changes. Turning a still image into a rotating material tests procedural shading. Making the enemy back away and resume patrol tests decisions over time. Each task has its own acceptance criteria.
 
-UAI used **32.24% fewer tokens** for the isolated set and **35.64% fewer** across one continuous session, based on two UAI runs and one MCP run per mode. Both UAI time totals were higher. The independent blockout used **0.97% more tokens** than MCP.
+Each mode compares the mean of two accepted UAI runs with one MCP run. UAI used fewer tokens on 7 of 8 independent tasks and all 8 tasks in sequence. The isolated blockout used 0.97% more. UAI took longer in both modes.
 
 <a id="tasks"></a>
 
