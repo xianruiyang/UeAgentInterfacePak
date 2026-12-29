@@ -4,18 +4,14 @@
 
 让助手用少量通用操作处理蓝图、材质、特效和关卡。UAI 把当前可编辑的内容写成 HJSON 草稿，助手可以查找、修改、批量提交，再回到 Unreal Editor 看实际效果。
 
-**[下载 UE 5.9 源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[安装指南](docs/INSTALL.zh-CN.md) · [本版改动](docs/releases/2026-12-29.zh-CN.md) · [80 秒成品合集](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**[下载 UE 5.9 源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[安装指南](docs/INSTALL.zh-CN.md) · [本版改动](docs/releases/2026-12-29.zh-CN.md)
 
 **UE 5.9.0 · Windows x64 · 插件 0.8.0 · Python SDK 0.9.0**
 源码包包含插件、SDK、CLI 和两套 Codex skill。插件需要在本地编译。GitHub 自动生成的 Source code 压缩包缺少子模块。
 
-## 同一个代理连续完成八道题
+## 八个领域的 Token 实测
 
-| [Niagara · 电球触墙放电](docs/benchmarks/README.zh-CN.md#case-04) | [UMG · 技能树选中状态](docs/benchmarks/README.zh-CN.md#case-03) |
-|---|---|
-| [![电球实录](docs/benchmarks/media/04-niagara.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4) | [![技能树三个状态的截图轮播](docs/benchmarks/media/03-ui.gif)](docs/benchmarks/README.zh-CN.md#case-03) |
-
-这组题分别检查交互、材质、界面、特效、程序化生成、角色动画、空间布局和敌人决策。上图取自同一轮连续制作。左侧为 UE 实录，右侧为三张实际操作截图轮播。
+每个领域各选一道题，分别测试蓝图交互、程序化材质、UI、Niagara 特效、PCG、角色动画、关卡白盒和 AI。两组测试分别衡量单题独立制作和同一代理连续完成八题的用量。
 
 | 含全部缓存输入 | UAI 平均 Token | UE 5.9 官方 MCP Token | UAI 少用 |
 |---|---:|---:|---:|
@@ -24,7 +20,7 @@
 
 同一模型，揭题后计量，UAI 各取两次通过的均值，MCP 各测一次。UAI 两组总耗时均略长，独立白盒题多用 0.97% Token。主要差额来自缓存输入，不能直接折算为费用降幅。
 
-[八题原文与成品](docs/benchmarks/README.zh-CN.md) · [基础资源与三张参考图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次测量 CSV](docs/benchmarks/runs.csv)
+[八题原文、验收与结果](docs/benchmarks/README.zh-CN.md) · [基础资源与三张参考图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次测量 CSV](docs/benchmarks/runs.csv)
 
 ## 为什么只需要少量操作
 
@@ -32,7 +28,7 @@
 2. **编辑**　用 `asset.open` 打开草稿，在本地修改 HJSON。遇到陌生字段再查该位置的规则。重复工作可交给脚本批量完成。
 3. **应用与检查**　用 `asset.apply` 提交，按返回的位置修正问题。读回保存结果，按任务需要查看场景、预览或运行录像。
 
-可直接使用 [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.29/README.zh-CN.md)，无需配置 MCP。
+可直接使用 [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/main/README.zh-CN.md)，无需配置 MCP。
 
 ## 第一次使用
 

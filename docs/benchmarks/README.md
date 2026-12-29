@@ -2,9 +2,9 @@
 
 # Eight tasks in UE 5.9 · UAI and official MCP
 
-[Home](../../README.md) · [80-second reel](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4) · [Inputs](INPUTS.md) · [File inventory](inputs.txt) · [48 measurements](runs.csv) · [Results and warm-up](results.json)
+[Home](../../README.md) · [Inputs](INPUTS.md) · [File inventory](inputs.txt) · [48 measurements](runs.csv) · [Results and warm-up](results.json)
 
-These briefs were chosen to exercise different parts of the editor. A working door tests reversible state changes. A material has to animate on its own. A Behavior Tree has to react to a moving player. One result cannot stand in for the others. Select a task below to see its inputs, prompts, full acceptance criteria and actual output.
+These briefs were chosen to exercise different parts of the editor. A working door tests reversible state changes. A material has to animate on its own. A Behavior Tree has to react to a moving player. One result cannot stand in for the others. Select a task below to see its inputs, prompts, full acceptance criteria and test findings.
 
 UAI used **32.24% fewer tokens** for the isolated set and **35.64% fewer** across one continuous session, based on two UAI runs and one MCP run per mode. Both UAI time totals were higher. The independent blockout used **0.97% more tokens** than MCP.
 
@@ -65,86 +65,54 @@ The largest difference is cached input. UAI used **more uncached input** in both
 4. **Builds.** These were pre-release Development builds. The isolated runs used build 160 on task 06, build 163 on task 08 and build 158 elsewhere. Both continuous runs used 163. Build numbers are local identifiers. The official MCP runs were recorded on December 28, 2026 in separate sessions. Workflows, warm-up and sample counts differed.
 5. **Selection.** Each isolated UAI task required two consecutive accepted runs within a token cap. Each brief gives the budget. Development iterations and attempts outside the selected runs are excluded. All rework inside a measured run counts. One task per field and one MCP sample per mode limit the conclusions. The numbers do not establish equivalent art quality.
 
-## Results from one continuous session
+## What each task verified
 
-All previews below come from U264. Click a title for the brief. Full-resolution captures and stills are linked individually. The [silent reel](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4) marks captures as PLAY and sequences of screenshots as STILL. The GIFs are reduced previews, with excerpts for the knight and enemy.
+The observations below come from continuous run U264. Select a task for its full prompt, starting assets and acceptance criteria. The comparison tables above aggregate multiple runs.
 
 <a id="case-01"></a>
 
 ### [01 · Automatic double door](prompts/01-door.md)
 
-**00:00 · UE capture**　[Two-way passage](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/01-door-both.mp4)
-
-[![Automatic double door](media/01-door.gif)](prompts/01-door.md#output)
-
-The actor opens from either side and swings shut after the player leaves. The two leaves reached −90° and +90° and returned to 0°. In a separate reversal check the measured angle changed directly from −84.2° to −76.0°. The clip here shows the two-way traversal. The reversal recording missed 11 planned samples, so those angles come from state readback.
+Both leaves opened for approaches from either side, reached −90° and +90°, then returned to 0° after the player left. During a quick reversal, one leaf went from −84.2° back to −76.0° without first completing the swing. These angles come from editor state because that recording missed 11 samples.
 
 <a id="case-02"></a>
 
 ### [02 · Animated Taiji](prompts/02-material.md)
 
-**00:04 · UE capture**　[Loop](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/02-material-near.mp4) · [Reversed](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/02-material-reverse.mp4)
-
-[![Animated Taiji](media/02-material.gif)](prompts/02-material.md#output)
-
-The pattern is generated inside the material. At about four seconds it returns to its original phase. A second capture shows larger dots and the opposite direction of rotation. Smaller and oblique views were also inspected.
+The material generated the pattern and completed one turn in about four seconds. Changing its parameters enlarged the dots and reversed rotation. The checks also covered smaller sizes and oblique views.
 
 <a id="case-03"></a>
 
 ### [03 · Dark skill tree](prompts/03-ui.md)
 
-**00:10 · Stills**　[First](media/03-ui-state-0.png) · [Second](media/03-ui-state-1.png) · [Third](media/03-ui-state-2.png)
-
-[![Dark skill tree](media/03-ui.gif)](prompts/03-ui.md#output)
-
-Pointer input changed the path, details, tab and selection across five viewport sizes. The three 1920 × 1080 stills show different selections. Six moves are selectable. Other nodes indicate paths or locked states.
+Across five viewport sizes, selecting a move updated the highlighted path, details and active tab. Six moves were selectable. The other nodes indicated paths or locked states.
 
 <a id="case-04"></a>
 
 ### [04 · Lightning orb](prompts/04-niagara.md)
 
-**00:18 · UE capture**　[Impact](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/04-niagara-second.mp4)
-
-[![Lightning orb](media/04-niagara.gif)](prompts/04-niagara.md#output)
-
-The second camera captured the charge, flight, wall impact and falling sparks without missed samples. With an 18 cm sweep radius the last sampled center was near X = 732 cm and the discharge was at the wall near X = 750 cm. The impact uses the hit location. The other camera missed 18 planned samples.
+The orb charged, flew, discharged on impact and scattered sparks. With an 18 cm sweep radius, its last sampled center was near X = 732 cm. The discharge started at the wall contact near X = 750 cm. One camera missed 18 samples and the second captured the full sequence.
 
 <a id="case-05"></a>
 
 ### [05 · Spline fence](prompts/05-pcg.md)
 
-**00:24 · Stills**　[Straight](media/05-pcg-long.png) · [Bent](media/05-pcg-bend.png) · [Short](media/05-pcg-capshort.png) · [Reopened](media/05-pcg-reloaded.png)
-
-[![Spline fence](media/05-pcg.gif)](prompts/05-pcg.md#output)
-
-Editing spline data produced straight, bent and curved runs. The 125 cm segment retained both end posts after correction. Rebuilding and reopening the placed example preserved the six posts and six rail meshes. The spline was edited through data, without dragging viewport handles.
+Changing spline data produced straight, bent and curved runs. After correction, a 125 cm span retained both end posts. Rebuilding and reopening the placed example preserved six posts and six rail meshes. The test edited spline data directly and did not exercise viewport handles.
 
 <a id="case-06"></a>
 
 ### [06 · Knight movement and combat](prompts/06-knight.md)
 
-**00:33 · UE capture**　[Movement](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-stride.mp4) · [Combo](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-chain.mp4) · [Slope](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-slope.mp4)
-
-[![Knight movement and combat](media/06-knight.gif)](prompts/06-knight.md#output)
-
-The clips show movement, the three-part attack and slope IK. The run also checked the spin, input buffering and recovery after a jump interrupted an attack. In the last slope sample the feet were at 52.91 and 38.22 cm, with −10.26 cm of pelvis offset. The mesh had empty material slots, so the component supplies the armor material.
+The checks covered movement, a three-hit combo, a spin attack, buffered input and recovery after jumping interrupted an attack. At the last slope sample, the feet were at 52.91 and 38.22 cm and the pelvis offset was −10.26 cm. The character component provided the armor material because the mesh slots were empty.
 
 <a id="case-07"></a>
 
 ### [07 · Fortress stairway](prompts/07-whitebox.md)
 
-**00:43 · Stills**　[Main view](media/07-whitebox-main-view.png) · [Overview](media/07-whitebox-overview.png) · [Lower court](media/07-whitebox-lower-court.png)
-
-[![Fortress stairway](media/07-whitebox.gif)](prompts/07-whitebox.md#output)
-
-The main camera, overview and lower courtyard show the main stair, rubble landing, two short flights, thick wall and recessed gate. The level reused the knight built in task 06. The scene is brighter than the reference and the wall overlap differs. The brief restricted verification to normal editor views and saving.
+The level reused the knight from task 06. Editor inspection covered the main stair, rubble landing, two short flights, thick walls and recessed gate. The scene was brighter than the reference and the foreground wall obscured a different amount of the scene. The brief limited verification to editor views and saving.
 
 <a id="case-08"></a>
 
 ### [08 · Ranged enemy](prompts/08-enemy.md)
 
-**00:51 · UE capture**　[Acquire](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-discover.mp4) · [Retreat](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-evade.mp4) · [Return](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-depart.mp4)
-
-[![Ranged enemy](media/08-enemy.gif)](prompts/08-enemy.md#output)
-
-Three takes in one play session show patrol, acquisition, fire, retreat and return to patrol. The target was acquired at 944.6 cm and firing began near 546 cm. Five shots hit. The enemy cleared its target and stopped firing after separation. The precise loss instant, occlusion and damage handling were outside the measured evidence.
+In one play session, the enemy detected the player at 944.6 cm, fired near 546 cm and hit with all five shots. It retreated at close range, then cleared the target, stopped firing and resumed patrol after separation. The test did not measure the exact loss instant or cover occlusion and damage handling.

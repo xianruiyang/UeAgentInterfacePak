@@ -2,7 +2,7 @@
 
 # 05 · Spline fence / PCG 样条栅栏
 
-[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Output / 成品](#output)
+[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Test findings / 实测说明](#output)
 
 **PCG · Regeneration** — Drive a fence from an editable spline. Check straight, angular and curved paths, then move, insert and remove points and edit tangents. Regenerate twice and look for stale segments, duplicates and incorrect end posts.
 
@@ -98,17 +98,13 @@ Editor 重算能力，不外推为全部 PCG 节点、数据类型、Partition�
 
 <a id="output"></a>
 
-## Actual result / 实际成品
+## Test findings / 实测说明
 
-**U264 · 00:24** · Screenshots in sequence / 截图轮播 · [MP4](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**Continuous run U264 / 连续测试 U264**
 
-[![Spline fence](../media/05-pcg.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+Changing spline data produced straight, bent and curved runs. After correction, a 125 cm span retained both end posts. Rebuilding and reopening the placed example preserved six posts and six rail meshes. The test edited spline data directly and did not exercise viewport handles.
 
-[Straight](../media/05-pcg-long.png) · [Bent](../media/05-pcg-bend.png) · [Short](../media/05-pcg-capshort.png) · [Reopened](../media/05-pcg-reloaded.png)
-
-Editing spline data produced straight, bent and curved runs. The 125 cm segment retained both end posts after correction. Rebuilding and reopening the placed example preserved the six posts and six rail meshes. The spline was edited through data, without dragging viewport handles.
-
-修改样条数据可生成直线、折线和曲线。修正后 125 cm 短段也有两端立柱。重算和重新打开后，摆放实例中的 6 根立柱和 6 段横栏网格保持一致。验证使用样条数据，没有直接拖动视口手柄。
+修改样条数据后能生成直线、折线和曲线栅栏。修正后，125 cm 的短段也保留了两端立柱。重算并重新打开后，场景中的 6 根立柱和 6 段横栏网格保持一致。验证采用样条数据编辑，未测试拖动视口手柄。
 
 独立 / 连续两种口径下，UAI 的平均用量分别为 1,841,485 / 4,603,400.5 Token。相对官方 MCP 分别为 −36.22% / −33.03%。
 

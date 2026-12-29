@@ -2,9 +2,9 @@
 
 # UE 5.9 八题实测 · UAI 与官方 MCP
 
-[首页](../../README.zh-CN.md) · [80 秒成品合集](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4) · [基础资源](INPUTS.zh-CN.md) · [文件清单](inputs.txt) · [48 条测量记录](runs.csv) · [统计与预热](results.json)
+[首页](../../README.zh-CN.md) · [基础资源](INPUTS.zh-CN.md) · [文件清单](inputs.txt) · [48 条测量记录](runs.csv) · [统计与预热](results.json)
 
-这八道题分别考察不同的编辑能力。双开门要能在开启途中反向，材质要靠自身节点持续旋转，行为树要根据玩家移动及时切换决策。每道题单独验收。点题名可查看提示词、素材、完整验收要求及实际成品。
+这八道题分别考察不同的编辑能力。双开门要能在开启途中反向，材质要靠自身节点持续旋转，行为树要根据玩家移动及时切换决策。每道题单独验收。点题名可查看提示词、素材、完整验收要求及实测说明。
 
 本次每种模式取两轮 UAI 均值，与一轮官方 MCP 实测对比。独立单题合计**少用 32.24% Token**，连续八题**少用 35.64%**。UAI 两种模式的总耗时均较长，单题白盒多用 **0.97% Token**。
 
@@ -65,86 +65,54 @@
 4. **取样**　UAI 使用发布前 Development 构建，独立测试中第 06 题为 160，第 08 题为 163，其他为 158。连续测试两轮都是 163。构建编号仅供定位。官方 MCP 复用 2026 年 12 月 28 日的独立和连续实测，未与 UAI 同步重跑。两边的操作路径、预热方式和选样次数不同。
 5. **结果边界**　独立 UAI 组采用用量上限和连续两次通过的规则，开发迭代与未入选尝试不计入交付样本。上限见每题提示词。正式样本内的返工和试错全部保留。每个领域只选一题，不能由这组小样本推断长期均值或美术质量等同。
 
-## 同一轮连续制作的八项成品
+## 逐题验证结果
 
-下面八项均来自 U264。点击标题查看题面，原尺寸录制和截图分别链接。[无声合集](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)用 PLAY 标注实录，用 STILL 标注截图轮播。GIF 为缩小预览，骑士和敌人选取了片段。
+下列现象取自连续测试 U264，表格中的统计覆盖多轮测试。点击题名可查看完整提示词、起始素材和验收要求。
 
 <a id="case-01"></a>
 
 ### [01 · 自动双开门](prompts/01-door.md)
 
-**00:00 · UE 实录**　[双向通行](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/01-door-both.mp4)
-
-[![自动双开门](media/01-door.gif)](prompts/01-door.md#output)
-
-玩家从两侧通过后门都自动关闭，左右门扇分别开至 −90° 和 +90°，再回到 0°。展示的是双向通行。另一次快速折返的录制漏采 11 个时点，角度读回显示门扇从 −84.2° 直接转回 −76.0°。
+玩家从任一侧靠近都能触发开门。两扇门分别开至 −90° 和 +90°，玩家离开后回到 0°。快速折返时，一侧门扇从 −84.2° 直接回转到 −76.0°。该次录制漏采 11 个时点，角度取自编辑器状态读回。
 
 <a id="case-02"></a>
 
 ### [02 · 动态太极材质](prompts/02-material.md)
 
-**00:04 · UE 实录**　[正常循环](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/02-material-near.mp4) · [调整后反转](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/02-material-reverse.mp4)
-
-[![动态太极材质](media/02-material.gif)](prompts/02-material.md#output)
-
-材质内部生成图案，约 4 秒转回起始相位。第二段调大圆点并反转方向。另检查了缩小与斜视画面。
+材质自行生成图案，约 4 秒旋转一周。调整参数后，圆点变大，旋转方向反转。另检查了缩小和斜视时的图案。
 
 <a id="case-03"></a>
 
 ### [03 · 暗色技能树](prompts/03-ui.md)
 
-**00:10 · 多状态截图**　[选择一](media/03-ui-state-0.png) · [选择二](media/03-ui-state-1.png) · [选择三](media/03-ui-state-2.png)
-
-[![暗色技能树](media/03-ui.gif)](prompts/03-ui.md#output)
-
-在五档视口尺寸下用指针切换，选中项、路径、详情和页签随之变化。三张图取自 1920 × 1080 下的不同选择。六个招式可选，其余节点展示路径或锁定状态。
+在五档视口尺寸下，用指针选择招式后，高亮路径、详情和页签同步更新。六个招式可选，其他节点用于表示路径或锁定状态。
 
 <a id="case-04"></a>
 
 ### [04 · Niagara 雷电电球](prompts/04-niagara.md)
 
-**00:18 · UE 实录**　[撞墙放电](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/04-niagara-second.mp4)
-
-[![Niagara 雷电电球](media/04-niagara.gif)](prompts/04-niagara.md#output)
-
-第二机位完整拍到蓄力、飞行、撞墙放电和火花落地。球体扫掠半径 18 cm，球心最后一次读数约为 X = 732 cm，放电使用墙上约 X = 750 cm 的命中点。另一机位漏采 18 个预定时点。
+电球完成蓄力、飞行、撞墙放电和火花落地。扫掠半径为 18 cm，最后一次采样的球心约在 X = 732 cm，放电从 X ≈ 750 cm 的墙面命中点开始。一个机位漏采 18 个时点，另一机位覆盖了全过程。
 
 <a id="case-05"></a>
 
 ### [05 · PCG 样条栅栏](prompts/05-pcg.md)
 
-**00:24 · 多状态截图**　[直线](media/05-pcg-long.png) · [折线](media/05-pcg-bend.png) · [短段](media/05-pcg-capshort.png) · [重开后](media/05-pcg-reloaded.png)
-
-[![PCG 样条栅栏](media/05-pcg.gif)](prompts/05-pcg.md#output)
-
-修改样条数据可生成直线、折线和曲线。修正后 125 cm 短段也有两端立柱。重算和重新打开后，摆放实例中的 6 根立柱和 6 段横栏网格保持一致。验证使用样条数据，没有直接拖动视口手柄。
+修改样条数据后能生成直线、折线和曲线栅栏。修正后，125 cm 的短段也保留了两端立柱。重算并重新打开后，场景中的 6 根立柱和 6 段横栏网格保持一致。验证采用样条数据编辑，未测试拖动视口手柄。
 
 <a id="case-06"></a>
 
 ### [06 · 骑士移动与连击](prompts/06-knight.md)
 
-**00:33 · UE 实录**　[移动](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-stride.mp4) · [连击](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-chain.mp4) · [坡面](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-slope.mp4)
-
-[![骑士移动与连击](media/06-knight.gif)](prompts/06-knight.md#output)
-
-片段展示移动、三段普通攻击和坡面 IK。另验证了旋转攻击、预输入、跳跃中断及恢复。坡面末次采样左右脚高度为 52.91 和 38.22 cm，骨盆补偿 −10.26 cm。原网格材质槽为空，钢甲材质由组件提供。
+验证了移动、三段连击、旋转攻击、预输入，以及跳跃打断攻击后的恢复。坡面 IK 最后一次采样的两脚高度为 52.91 和 38.22 cm，骨盆补偿为 −10.26 cm。原网格材质槽为空，钢甲材质由角色组件提供。
 
 <a id="case-07"></a>
 
 ### [07 · 城堡阶梯白盒](prompts/07-whitebox.md)
 
-**00:43 · 多状态截图**　[主机位](media/07-whitebox-main-view.png) · [俯视](media/07-whitebox-overview.png) · [下层庭院](media/07-whitebox-lower-court.png)
-
-[![城堡阶梯白盒](media/07-whitebox.gif)](prompts/07-whitebox.md#output)
-
-主视角、俯视和下层庭院可以看清主梯、碎石平台、两处短梯、厚墙和凹入的城门。场景复用第 06 题制作的骑士。整体比参考图亮，前景墙遮挡比例有差异。按题意只做编辑器观察和保存。
+场景复用第 06 题的骑士。按题意在编辑器内查看主梯、碎石平台、两处短梯、厚墙和凹入的城门，并保存关卡。整体亮度高于参考图，前景墙的遮挡比例也有差异。
 
 <a id="case-08"></a>
 
 ### [08 · 行为树远程敌人](prompts/08-enemy.md)
 
-**00:51 · UE 实录**　[发现](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-discover.mp4) · [后撤](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-evade.mp4) · [返回](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-depart.mp4)
-
-[![行为树远程敌人](media/08-enemy.gif)](prompts/08-enemy.md#output)
-
-同一次 PIE 的三段录像展示巡逻、发现、开火、后撤和恢复巡逻。在 944.6 cm 捕获目标，约 546 cm 开火，5 发 5 中。脱离后清空目标并停火。未测得丢失目标的精确瞬间，未另测遮挡和伤害系统。
+在同一次 PIE 中，敌人在 944.6 cm 处发现玩家，约 546 cm 时开火，5 发全部命中。近距离时敌人后撤，玩家脱离后清空目标、停火并恢复巡逻。未测得丢失目标的精确时刻，未另测遮挡和伤害系统。

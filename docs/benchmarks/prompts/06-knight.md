@@ -2,7 +2,7 @@
 
 # 06 · Playable knight / 骑士移动与连击
 
-[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Output / 成品](#output)
+[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Test findings / 实测说明](#output)
 
 **Enhanced Input · Animation** — Build a playable Paladin with locomotion, sprint, jump, foot IK and buffered input. Use the supplied idle and slash clips. Demonstrate the normal three-hit sequence, two spinning strikes and recovery to movement through Enhanced Input.
 
@@ -124,17 +124,13 @@ Notify、缓存时长、IK解算方式、Enhanced Input资产名称与具体键�
 
 <a id="output"></a>
 
-## Actual result / 实际成品
+## Test findings / 实测说明
 
-**U264 · 00:33** · UE capture / 实录 · [MP4](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**Continuous run U264 / 连续测试 U264**
 
-[![Knight movement and combat](../media/06-knight.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+The checks covered movement, a three-hit combo, a spin attack, buffered input and recovery after jumping interrupted an attack. At the last slope sample, the feet were at 52.91 and 38.22 cm and the pelvis offset was −10.26 cm. The character component provided the armor material because the mesh slots were empty.
 
-[Movement](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-stride.mp4) · [Combo](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-chain.mp4) · [Slope](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/06-knight-slope.mp4)
-
-The clips show movement, the three-part attack and slope IK. The run also checked the spin, input buffering and recovery after a jump interrupted an attack. In the last slope sample the feet were at 52.91 and 38.22 cm, with −10.26 cm of pelvis offset. The mesh had empty material slots, so the component supplies the armor material.
-
-片段展示移动、三段普通攻击和坡面 IK。另验证了旋转攻击、预输入、跳跃中断及恢复。坡面末次采样左右脚高度为 52.91 和 38.22 cm，骨盆补偿 −10.26 cm。原网格材质槽为空，钢甲材质由组件提供。
+验证了移动、三段连击、旋转攻击、预输入，以及跳跃打断攻击后的恢复。坡面 IK 最后一次采样的两脚高度为 52.91 和 38.22 cm，骨盆补偿为 −10.26 cm。原网格材质槽为空，钢甲材质由角色组件提供。
 
 独立 / 连续两种口径下，UAI 的平均用量分别为 3,185,217.5 / 6,620,682 Token。相对官方 MCP 分别为 −37.98% / −31.71%。
 

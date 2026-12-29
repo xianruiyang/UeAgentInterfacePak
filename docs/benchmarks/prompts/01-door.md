@@ -2,7 +2,7 @@
 
 # 01 · Automatic double door / 自动双开门
 
-[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Output / 成品](#output)
+[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Test findings / 实测说明](#output)
 
 **Blueprint · State transitions** — Put one reusable two-leaf door on the player’s route. Make each leaf turn on its outside hinge. Approach from each side, leave, then turn back before it fully opens. The leaves must reverse immediately from their current angles.
 
@@ -88,17 +88,13 @@ The following text preserves the task requirements, acceptance criteria and desi
 
 <a id="output"></a>
 
-## Actual result / 实际成品
+## Test findings / 实测说明
 
-**U264 · 00:00** · UE capture / 实录 · [MP4](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**Continuous run U264 / 连续测试 U264**
 
-[![Automatic double door](../media/01-door.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+Both leaves opened for approaches from either side, reached −90° and +90°, then returned to 0° after the player left. During a quick reversal, one leaf went from −84.2° back to −76.0° without first completing the swing. These angles come from editor state because that recording missed 11 samples.
 
-[Two-way passage](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/01-door-both.mp4)
-
-The actor opens from either side and swings shut after the player leaves. The two leaves reached −90° and +90° and returned to 0°. In a separate reversal check the measured angle changed directly from −84.2° to −76.0°. The clip here shows the two-way traversal. The reversal recording missed 11 planned samples, so those angles come from state readback.
-
-玩家从两侧通过后门都自动关闭，左右门扇分别开至 −90° 和 +90°，再回到 0°。展示的是双向通行。另一次快速折返的录制漏采 11 个时点，角度读回显示门扇从 −84.2° 直接转回 −76.0°。
+玩家从任一侧靠近都能触发开门。两扇门分别开至 −90° 和 +90°，玩家离开后回到 0°。快速折返时，一侧门扇从 −84.2° 直接回转到 −76.0°。该次录制漏采 11 个时点，角度取自编辑器状态读回。
 
 独立 / 连续两种口径下，UAI 的平均用量分别为 977,090 / 683,102 Token。相对官方 MCP 分别为 −19.26% / −55.73%。
 

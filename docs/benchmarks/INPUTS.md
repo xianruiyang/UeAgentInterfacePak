@@ -34,11 +34,11 @@ Provide the same basic workspace rules. Learn the interface before revealing the
 | UAI | Read the applicable workspace rules, [the UAI skill](../../skills/ue-agent-interface/SKILL.md), the introduction and discovery section of [CLI](../../skills/ue-agent-interface/references/cli.md), and the environment and result sections of [SDK](../../skills/ue-agent-interface/references/sdk-and-runners.md). Explain how to look up parameters, verify results and recover from a timeout. Do not connect to UE during this step. |
 | UE 5.9 MCP | Initialize the official protocol, confirm the isolated connection and list available tools. Do not inspect the task or build content during this step. |
 
-Disclose the task in the next message. Supply the brief and any reference image with your own project path. Keep the example outputs for the reviewer.
+Disclose the task in the next message. Supply the brief and any reference image with your own project path. Keep the results and measurements out of the prompt.
 
 ## Task inputs and briefs
 
-See the [report](README.md) for output captures. The three images below were inputs.
+The three images below are task inputs. The [report](README.md) describes the checks and findings for each task.
 
 | Brief and dispatch | Inputs and constraints |
 |---|---|

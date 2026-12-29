@@ -34,11 +34,11 @@
 | UAI | 阅读工作区适用规则、[UAI skill 全文](../../skills/ue-agent-interface/SKILL.md)、[CLI](../../skills/ue-agent-interface/references/cli.md) 的引言和「发现与调用」，以及 [SDK](../../skills/ue-agent-interface/references/sdk-and-runners.md) 的「连续 SDK 操作与环境」「Result 与文件产物」。说明如何查参数、核对结果和应对超时。此时不连接 UE。 |
 | UE 5.9 MCP | 初始化官方协议，确认隔离实例的连接，列出可用工具。此时不看题，不开始制作。 |
 
-下一条消息才揭题。使用自己的工程路径，只交付题面和输入，将成品留给验收人。
+下一条消息才揭题。使用自己的工程路径，仅提供题面和输入素材，不向被测代理透露结果和用量。
 
 ## 每题素材与要求
 
-校验截图与动图见[测试报告](README.zh-CN.md)。下方三张图片均为输入。
+下方三张图片均为题目输入。每题的验收方法和实测结果见[测试报告](README.zh-CN.md)。
 
 | 题目与提示词 | 另需准备或注意 |
 |---|---|

@@ -2,7 +2,7 @@
 
 # 07 · Fortress stairway / 城堡阶梯白盒
 
-[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Output / 成品](#output)
+[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Test findings / 实测说明](#output)
 
 **Level · Spatial layout** — Block out the fortress from the high camera in the reference. Connect the main stairs, two short flights, L-shaped landing, wall and lower courtyard. Keep the existing knight. Only save and inspect normal editor views. Do not run play, traversal, collision or reload tests.
 
@@ -98,17 +98,13 @@ The following text preserves the task requirements, acceptance criteria and desi
 
 <a id="output"></a>
 
-## Actual result / 实际成品
+## Test findings / 实测说明
 
-**U264 · 00:43** · Screenshots in sequence / 截图轮播 · [MP4](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**Continuous run U264 / 连续测试 U264**
 
-[![Fortress stairway](../media/07-whitebox.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+The level reused the knight from task 06. Editor inspection covered the main stair, rubble landing, two short flights, thick walls and recessed gate. The scene was brighter than the reference and the foreground wall obscured a different amount of the scene. The brief limited verification to editor views and saving.
 
-[Main view](../media/07-whitebox-main-view.png) · [Overview](../media/07-whitebox-overview.png) · [Lower court](../media/07-whitebox-lower-court.png)
-
-The main camera, overview and lower courtyard show the main stair, rubble landing, two short flights, thick wall and recessed gate. The level reused the knight built in task 06. The scene is brighter than the reference and the wall overlap differs. The brief restricted verification to normal editor views and saving.
-
-主视角、俯视和下层庭院可以看清主梯、碎石平台、两处短梯、厚墙和凹入的城门。场景复用第 06 题制作的骑士。整体比参考图亮，前景墙遮挡比例有差异。按题意只做编辑器观察和保存。
+场景复用第 06 题的骑士。按题意在编辑器内查看主梯、碎石平台、两处短梯、厚墙和凹入的城门，并保存关卡。整体亮度高于参考图，前景墙的遮挡比例也有差异。
 
 独立 / 连续两种口径下，UAI 的平均用量分别为 1,096,345 / 4,097,947.5 Token。相对官方 MCP 分别为 +0.97% / −10.30%。
 

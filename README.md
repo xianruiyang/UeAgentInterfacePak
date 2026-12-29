@@ -4,18 +4,14 @@
 
 Give an assistant a small set of operations it can reuse across Blueprints, materials, effects and levels. UAI exposes editable content as local HJSON drafts. The assistant can search, edit, submit a batch and inspect the result in the running Unreal Editor.
 
-**[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-29.md) · [Watch the 80-second reel](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-29.md)
 
 **UE 5.9.0 · Windows x64 · Plugin 0.8.0 · Python SDK 0.9.0**
 The ZIP includes the plugin source, SDK, CLI and two Codex skills. Build the plugin locally. GitHub’s automatic Source code archives omit the submodules.
 
-## Eight tasks, one continuous session
+## Token use across eight UE tasks
 
-| [Niagara · Orb hitting a wall](docs/benchmarks/README.md#case-04) | [UMG · Skill tree selections](docs/benchmarks/README.md#case-03) |
-|---|---|
-| [![Lightning orb recording](docs/benchmarks/media/04-niagara.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4) | [![Three skill tree screenshots in sequence](docs/benchmarks/media/03-ui.gif)](docs/benchmarks/README.md#case-03) |
-
-We picked one task each for interaction, materials, UI, effects, procedural generation, character animation, level layout and AI. Both previews come from the same session. The left shows an editor recording. The right cycles through three screenshots.
+We chose one task for each of eight workflows. They cover Blueprint interactions, procedural materials, UI, Niagara effects, PCG, character animation, level blockouts and AI. We measured each task in isolation and then measured one agent completing all eight in sequence.
 
 | All cached input included | UAI mean tokens | Official UE 5.9 MCP tokens | Fewer with UAI |
 |---|---:|---:|---:|
@@ -24,7 +20,7 @@ We picked one task each for interaction, materials, UI, effects, procedural gene
 
 Same model, measured from task disclosure. We averaged two accepted UAI runs per mode and measured MCP once per mode. Both UAI time totals were higher. The standalone blockout used 0.97% more tokens. Most of the difference was cached input, so billing savings can differ.
 
-[Briefs, outputs and measurements](docs/benchmarks/README.md) · [Starting assets and references](docs/benchmarks/INPUTS.md) · [Per-run CSV](docs/benchmarks/runs.csv)
+[Tasks, checks and measurements](docs/benchmarks/README.md) · [Starting assets and references](docs/benchmarks/INPUTS.md) · [Per-run CSV](docs/benchmarks/runs.csv)
 
 ## A small set of operations
 
@@ -32,7 +28,7 @@ Same model, measured from task disclosure. We averaged two accepted UAI runs per
 2. **Edit.** Use `asset.open` to get a local HJSON draft. Query the rules for an unfamiliar field as needed. Script repeated changes in a batch.
 3. **Apply and inspect.** Submit through `asset.apply`. Resolve any issues at the reported locations. Read back the saved result and inspect the scene, preview or recording.
 
-The [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.29) works without MCP setup.
+The [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/main) works without MCP setup.
 
 ## First session
 

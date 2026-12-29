@@ -2,7 +2,7 @@
 
 # 08 · Ranged enemy / 行为树远程敌人
 
-[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Output / 成品](#output)
+[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Test findings / 实测说明](#output)
 
 **AI · Behavior Tree** — Make a Behavior Tree patrol, acquire the player, close distance, attack from range, back away when crowded and resume patrol on target loss. Verify transitions during play and show that the tree owns those decisions.
 
@@ -104,17 +104,13 @@ The following text preserves the task requirements, acceptance criteria and desi
 
 <a id="output"></a>
 
-## Actual result / 实际成品
+## Test findings / 实测说明
 
-**U264 · 00:51** · UE capture / 实录 · [MP4](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**Continuous run U264 / 连续测试 U264**
 
-[![Ranged enemy](../media/08-enemy.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+In one play session, the enemy detected the player at 944.6 cm, fired near 546 cm and hit with all five shots. It retreated at close range, then cleared the target, stopped firing and resumed patrol after separation. The test did not measure the exact loss instant or cover occlusion and damage handling.
 
-[Acquire](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-discover.mp4) · [Retreat](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-evade.mp4) · [Return](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/08-enemy-depart.mp4)
-
-Three takes in one play session show patrol, acquisition, fire, retreat and return to patrol. The target was acquired at 944.6 cm and firing began near 546 cm. Five shots hit. The enemy cleared its target and stopped firing after separation. The precise loss instant, occlusion and damage handling were outside the measured evidence.
-
-同一次 PIE 的三段录像展示巡逻、发现、开火、后撤和恢复巡逻。在 944.6 cm 捕获目标，约 546 cm 开火，5 发 5 中。脱离后清空目标并停火。未测得丢失目标的精确瞬间，未另测遮挡和伤害系统。
+在同一次 PIE 中，敌人在 944.6 cm 处发现玩家，约 546 cm 时开火，5 发全部命中。近距离时敌人后撤，玩家脱离后清空目标、停火并恢复巡逻。未测得丢失目标的精确时刻，未另测遮挡和伤害系统。
 
 独立 / 连续两种口径下，UAI 的平均用量分别为 2,450,303 / 4,091,805 Token。相对官方 MCP 分别为 −30.60% / −46.32%。
 

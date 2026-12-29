@@ -2,7 +2,7 @@
 
 # 04 · Lightning orb / Niagara 雷电电球
 
-[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Output / 成品](#output)
+[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Test findings / 实测说明](#output)
 
 **Niagara · Event timing** — Charge a magic circle and launch an electric orb. Trigger the burst at the actual collision, with lightning and fragments that move under physical forces. Verify that contact triggers the burst and a timer alone cannot fire it.
 
@@ -104,17 +104,13 @@ Renderer、事件、碰撞 owner、参数接口和触发载体由后续模型设
 
 <a id="output"></a>
 
-## Actual result / 实际成品
+## Test findings / 实测说明
 
-**U264 · 00:18** · UE capture / 实录 · [MP4](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**Continuous run U264 / 连续测试 U264**
 
-[![Lightning orb](../media/04-niagara.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+The orb charged, flew, discharged on impact and scattered sparks. With an 18 cm sweep radius, its last sampled center was near X = 732 cm. The discharge started at the wall contact near X = 750 cm. One camera missed 18 samples and the second captured the full sequence.
 
-[Impact view](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/04-niagara-second.mp4)
-
-The second camera captured the charge, flight, wall impact and falling sparks without missed samples. With an 18 cm sweep radius the last sampled center was near X = 732 cm and the discharge was at the wall near X = 750 cm. The impact uses the hit location. The other camera missed 18 planned samples.
-
-第二机位完整拍到蓄力、飞行、撞墙放电和火花落地。球体扫掠半径 18 cm，球心最后一次读数约为 X = 732 cm，放电使用墙上约 X = 750 cm 的命中点。另一机位漏采 18 个预定时点。
+电球完成蓄力、飞行、撞墙放电和火花落地。扫掠半径为 18 cm，最后一次采样的球心约在 X = 732 cm，放电从 X ≈ 750 cm 的墙面命中点开始。一个机位漏采 18 个时点，另一机位覆盖了全过程。
 
 独立 / 连续两种口径下，UAI 的平均用量分别为 1,751,954 / 2,194,999 Token。相对官方 MCP 分别为 −28.92% / −54.83%。
 

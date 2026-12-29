@@ -2,7 +2,7 @@
 
 # 02 · Animated Taiji / 动态太极材质
 
-[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Output / 成品](#output)
+[Run the task / 复测提示词](#prompt) · [Task and acceptance criteria / 题目与验收正文](#brief) · [Test findings / 实测说明](#output)
 
 **Material · Procedural motion** — Recreate the two lobes and their contrasting dots from the reference with material math. Rotate the complete pattern about a fixed center inside the material. Check a full turn, reduced size, oblique view and a live parameter change. No sampled image, stored frames or rotating mesh.
 
@@ -102,17 +102,13 @@ Mode。图中棋盘格视为图片查看器对透明区域的表示，不是待�
 
 <a id="output"></a>
 
-## Actual result / 实际成品
+## Test findings / 实测说明
 
-**U264 · 00:04** · UE capture / 实录 · [MP4](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+**Continuous run U264 / 连续测试 U264**
 
-[![Animated Taiji](../media/02-material.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
+The material generated the pattern and completed one turn in about four seconds. Changing its parameters enlarged the dots and reversed rotation. The checks also covered smaller sizes and oblique views.
 
-[Normal loop](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/02-material-near.mp4) · [Reversed](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.29/docs/benchmarks/media/02-material-reverse.mp4)
-
-The pattern is generated inside the material. At about four seconds it returns to its original phase. A second capture shows larger dots and the opposite direction of rotation. Smaller and oblique views were also inspected.
-
-材质内部生成图案，约 4 秒转回起始相位。第二段调大圆点并反转方向。另检查了缩小与斜视画面。
+材质自行生成图案，约 4 秒旋转一周。调整参数后，圆点变大，旋转方向反转。另检查了缩小和斜视时的图案。
 
 独立 / 连续两种口径下，UAI 的平均用量分别为 632,543.5 / 600,391.5 Token。相对官方 MCP 分别为 −28.78% / −18.54%。
 
