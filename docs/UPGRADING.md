@@ -1,16 +1,18 @@
 **English** · [简体中文](UPGRADING.zh-CN.md)
 
-# Choose a UAI version
+# Getting the UE 5.9 release
 
-Use the package for your project's engine. Both downloads include matching plugin and SDK sources, the CLI installer and two Codex skills. Build locally on Windows.
+The main branch targets UE 5.9.0 on Windows. [Download the complete ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) and [install](INSTALL.md) plugin 0.8.0 and Python SDK 0.9.0 together.
 
-| Engine | Plugin | SDK | Get started |
-| --- | --- | --- | --- |
-| UE 5.9.0 | 0.7.0 | 0.8.0 | [Download](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) · [Install](INSTALL.md) |
-| UE 5.6.1 | 0.5.0 | 0.6.0 | [Download](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [Install with engine patches](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.md) |
+For a pinned Git checkout, keep the two submodule commits selected by this package. Run `git submodule update --init --recursive` from the repository root. GitHub’s automatic source archives omit those components.
 
-[main](https://github.com/xianruiyang/UeAgentInterfacePak/tree/main) tracks UE 5.9. The [ue5.6 branch](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) can accept independent fixes. The original [v2026.12.23 release](https://github.com/xianruiyang/UeAgentInterfacePak/releases/tag/v2026.12.23) is still available.
+[Home](../README.md)
 
-For a reproducible Git checkout, keep the component commits selected by the package. Run `git submodule update --init --recursive` from the checkout root. GitHub's generated source archives omit these components.
+<details>
+<summary>Older projects on UE 5.6.1</summary>
 
-[Back to the package](../README.md)
+[Installation guide](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.md) · [Matching source ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [Maintenance branch](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) · [Required engine patches](https://github.com/xianruiyang/UeAgentInterface/blob/ue5.6/EnginePatches/README.md)
+
+Build the required engine patches first. Use the plugin and SDK paired in that ZIP. This branch can receive fixes independently.
+
+</details>

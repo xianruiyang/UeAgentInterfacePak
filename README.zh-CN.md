@@ -2,20 +2,37 @@
 
 # UAI · 用 AI 和 Python 编辑 Unreal Engine 项目
 
-UAI 让 AI 助手在你打开的 Unreal Editor 里工作。它可以查找蓝图节点、修改材质和 Niagara 参数、搭建关卡、制作骨骼动画，再从编辑器读回结果或录制视频。
+让助手用少量通用操作处理蓝图、材质、特效和关卡。UAI 把当前可编辑的内容写成 HJSON 草稿，助手可以查找、修改、批量提交，再回到 Unreal Editor 看实际效果。
 
-**[下载 UE 5.9 源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip)**　·　[安装指南](docs/INSTALL.zh-CN.md)　·　[本版更新](docs/releases/2026-12-28.zh-CN.md)　·　[UE 5.6.1 使用说明](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.zh-CN.md)
+**[下载 UE 5.9 源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[安装指南](docs/INSTALL.zh-CN.md) · [本版改动](docs/releases/2026-12-29.zh-CN.md) · [80 秒成品合集](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
 
-**八题实测**　计入缓存输入后，UAI 独立制作的总 Token 比早期开发基线降低 **14.11%**，连续制作降低 **4.64%**。与本次 UE 5.9 官方 MCP 实测相比，UAI 分别少用 **11.94%** 和 **29.65%**。部分单题用量上升。[逐题结果、测试方法和局限](docs/benchmarks/2026-12-28.zh-CN.md)
+**UE 5.9.0 · Windows x64 · 插件 0.8.0 · Python SDK 0.9.0**
+源码包包含插件、SDK、CLI 和两套 Codex skill。插件需要在本地编译。GitHub 自动生成的 Source code 压缩包缺少子模块。
 
-## 选择你的引擎
+## 同一个代理连续完成八道题
 
-| Windows 版本 | 下载 | 插件 / Python SDK | 使用条件 |
-| --- | --- | --- | --- |
-| **UE 5.9.0** · `main` | [源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) | 0.7.0 / 0.8.0 | 原装引擎可编译主插件。[部分功能另需补丁](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.28/EnginePatches/README.zh-CN.md) |
-| **UE 5.6.1** · [ue5.6](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) | [源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) | 0.5.0 / 0.6.0 | 先编译[配套引擎补丁](https://github.com/xianruiyang/UeAgentInterface/blob/ue5.6/EnginePatches/README.zh-CN.md) |
+| [Niagara · 电球触墙放电](docs/benchmarks/README.zh-CN.md#case-04) | [UMG · 技能树选中状态](docs/benchmarks/README.zh-CN.md#case-03) |
+|---|---|
+| [![电球实录](docs/benchmarks/media/04-niagara.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4) | [![技能树三个状态的截图轮播](docs/benchmarks/media/03-ui.gif)](docs/benchmarks/README.zh-CN.md#case-03) |
 
-两个 ZIP 都带插件源码、Python SDK、命令行工具和两项常用 Codex skill。需在本机编译。GitHub 自动生成的 `Source code` 压缩包不含子模块，请用表中的下载链接。
+这组题分别检查交互、材质、界面、特效、程序化生成、角色动画、空间布局和敌人决策。上图取自同一轮连续制作。左侧为 UE 实录，右侧为三张实际操作截图轮播。
+
+| 含全部缓存输入 | UAI 平均 Token | UE 5.9 官方 MCP Token | UAI 少用 |
+|---|---:|---:|---:|
+| 分别从新工程开始 | 13,791,598 | 20,354,130 | **32.24%** |
+| 同一工程连续八题 | 24,898,434 | 38,687,204 | **35.64%** |
+
+同一模型，揭题后计量，UAI 各取两次通过的均值，MCP 各测一次。UAI 两组总耗时均略长，独立白盒题多用 0.97% Token。主要差额来自缓存输入，不能直接折算为费用降幅。
+
+[八题原文与成品](docs/benchmarks/README.zh-CN.md) · [基础资源与三张参考图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次测量 CSV](docs/benchmarks/runs.csv)
+
+## 为什么只需要少量操作
+
+1. **定位**　用 `asset.find` 查对象或当前可添加的内容，保留 UE 返回的标识与候选。
+2. **编辑**　用 `asset.open` 打开草稿，在本地修改 HJSON。遇到陌生字段再查该位置的规则。重复工作可交给脚本批量完成。
+3. **应用与检查**　用 `asset.apply` 提交，按返回的位置修正问题。读回保存结果，按任务需要查看场景、预览或运行录像。
+
+可直接使用 [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.29/README.zh-CN.md)，无需配置 MCP。
 
 ## 第一次使用
 
@@ -26,8 +43,6 @@ UAI 让 AI 助手在你打开的 Unreal Editor 里工作。它可以查找蓝图
 可以先给助手一个只读任务。
 
 > 在当前关卡找出所有点光源，按亮度从高到低列出名称、位置和强度。先不要修改场景。
-
-编辑资产时，UAI 把选中的内容导出为可读的 HJSON 草稿。助手查到字段后可以直接改草稿，提交时由 UE 检查并应用。用同一套 [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.28/README.zh-CN.md) 就能完成查询、编辑和结果检查，不需要配置 MCP。
 
 ## 效果一览
 
@@ -59,4 +74,4 @@ https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
 
 ## 相关文档
 
-[UE 插件与编译](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.28/README.zh-CN.md) · [Python SDK 和 CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.28/docs/PYTHON_SDK_AND_CLI.md) · [选择分支和固定版本](docs/UPGRADING.zh-CN.md) · [历次发行](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [许可证](LICENSE)
+[UE 插件与编译](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.29/README.zh-CN.md) · [Python SDK 和 CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.29/docs/PYTHON_SDK_AND_CLI.md) · [其他版本](docs/UPGRADING.zh-CN.md) · [历次发行](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [许可证](LICENSE)

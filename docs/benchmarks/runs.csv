@@ -1,0 +1,49 @@
+mode,seq,task,interface,run,build,cached_input_tokens,uncached_input,output_tokens,total_tokens,turn_calls,model_steps,seconds,compactions,compaction_tokens,brief
+independent,1,door,UAI,U236,158,906906,36023,7062,949991,20,21,322.589,0,0,prompts/01-door.md
+independent,1,door,UAI,U237,158,960905,36611,6673,1004189,21,22,367.52,0,0,prompts/01-door.md
+independent,1,door,UE 5.9 MCP,M03,,1173954,29904,6258,1210116,29,30,254.223,0,0,prompts/01-door.md
+independent,2,material,UAI,U242,158,421274,26229,4320,451823,10,11,209.333,0,0,prompts/02-material.md
+independent,2,material,UAI,U243,158,770081,37482,5701,813264,16,17,328.995,0,0,prompts/02-material.md
+independent,2,material,UE 5.9 MCP,M04,,861449,22008,4636,888093,25,26,207.592,0,0,prompts/02-material.md
+independent,3,ui,UAI,U240,158,1375533,57858,12219,1445610,26,27,520.988,0,0,prompts/03-ui.md
+independent,3,ui,UAI,U241,158,2194395,60688,12627,2267710,40,41,619.747,0,0,prompts/03-ui.md
+independent,3,ui,UE 5.9 MCP,M05,,3086841,51365,13262,3151468,59,60,552.516,0,0,prompts/03-ui.md
+independent,4,niagara,UAI,U246,158,1593739,59974,10939,1664652,28,29,465.801,0,0,prompts/04-niagara.md
+independent,4,niagara,UAI,U247,158,1764841,63944,10471,1839256,29,30,473.307,0,0,prompts/04-niagara.md
+independent,4,niagara,UE 5.9 MCP,M06,,2401287,52261,11098,2464646,52,54,516.881,0,0,prompts/04-niagara.md
+independent,5,pcg,UAI,U248,158,2241629,52167,8824,2302620,38,39,429.784,0,0,prompts/05-pcg.md
+independent,5,pcg,UAI,U249,158,1335372,38102,6876,1380350,30,31,338.645,0,0,prompts/05-pcg.md
+independent,5,pcg,UE 5.9 MCP,M07,,2839877,38224,9341,2887442,71,72,456.933,0,0,prompts/05-pcg.md
+independent,6,knight,UAI,U255,160,2764821,73055,14156,2852032,41,42,687.61,0,0,prompts/06-knight.md
+independent,6,knight,UAI,U256,160,3424414,78804,15185,3518403,48,49,741.627,0,0,prompts/06-knight.md
+independent,6,knight,UE 5.9 MCP,M08,,5047127,71711,17250,5136088,89,90,707.697,0,0,prompts/06-knight.md
+independent,7,whitebox,UAI,U232,158,982123,39050,12285,1033458,23,24,501.714,0,0,prompts/07-whitebox.md
+independent,7,whitebox,UAI,U235,158,1105172,41039,13021,1159232,25,26,531.517,0,0,prompts/07-whitebox.md
+independent,7,whitebox,UE 5.9 MCP,M09,,1053077,24974,7730,1085781,32,33,330.964,0,0,prompts/07-whitebox.md
+independent,8,enemy,UAI,U258,163,2378166,66936,12655,2457757,43,44,668.825,0,0,prompts/08-enemy.md
+independent,8,enemy,UAI,U259,163,2350318,79500,13031,2442849,38,39,640.171,0,0,prompts/08-enemy.md
+independent,8,enemy,UE 5.9 MCP,M10,,3471902,47038,11556,3530496,71,72,503.152,0,0,prompts/08-enemy.md
+continuous,1,door,UAI,U263,163,720345,26531,5551,752427,19,20,275.944,0,0,prompts/01-door.md
+continuous,1,door,UAI,U264,163,584405,24896,4476,613777,16,17,192.364,0,0,prompts/01-door.md
+continuous,1,door,UE 5.9 MCP,M11,,1504048,32842,6238,1543128,35,36,256.584,0,0,prompts/01-door.md
+continuous,2,material,UAI,U263,163,709127,14981,3467,727575,12,13,205.513,0,0,prompts/02-material.md
+continuous,2,material,UAI,U264,163,459238,11341,2629,473208,8,9,120.293,0,0,prompts/02-material.md
+continuous,2,material,UE 5.9 MCP,M11,,725384,8844,2819,737047,12,13,123.965,0,0,prompts/02-material.md
+continuous,3,ui,UAI,U263,163,2036585,28094,10163,2074842,26,27,557.983,0,0,prompts/03-ui.md
+continuous,3,ui,UAI,U264,163,1894936,33194,9241,1937371,26,27,456.762,0,0,prompts/03-ui.md
+continuous,3,ui,UE 5.9 MCP,M11,,2751282,26665,9557,2787504,37,38,342.716,0,0,prompts/03-ui.md
+continuous,4,niagara,UAI,U263,163,1941850,30277,8747,1980874,18,19,436.019,0,0,prompts/04-niagara.md
+continuous,4,niagara,UAI,U264,163,2368317,31267,9540,2409124,22,23,369.891,0,0,prompts/04-niagara.md
+continuous,4,niagara,UE 5.9 MCP,M11,,4815564,33252,10560,4859376,46,48,465.055,0,0,prompts/04-niagara.md
+continuous,5,pcg,UAI,U263,163,5394398,34579,9692,5438669,39,40,487.619,0,0,prompts/05-pcg.md
+continuous,5,pcg,UAI,U264,163,3728890,32050,7192,3768132,27,28,388.608,0,0,prompts/05-pcg.md
+continuous,5,pcg,UE 5.9 MCP,M11,,6833083,30825,9552,6873460,52,53,469.077,0,0,prompts/05-pcg.md
+continuous,6,knight,UAI,U263,163,6243432,46475,14288,6304195,35,36,696.404,0,0,prompts/06-knight.md
+continuous,6,knight,UAI,U264,163,6873397,50736,13036,6937169,39,40,619.153,0,0,prompts/06-knight.md
+continuous,6,knight,UE 5.9 MCP,M11,,9633200,44859,17566,9695625,57,58,654.868,0,0,prompts/06-knight.md
+continuous,7,whitebox,UAI,U263,163,4127873,29222,11609,4168704,19,20,371.911,0,0,prompts/07-whitebox.md
+continuous,7,whitebox,UAI,U264,163,3987852,29059,10280,4027191,18,19,395.432,0,0,prompts/07-whitebox.md
+continuous,7,whitebox,UE 5.9 MCP,M11,,4531458,26738,10396,4568592,22,23,313.395,0,0,prompts/07-whitebox.md
+continuous,8,enemy,UAI,U263,163,4184743,42630,11386,4238759,24,26,443.863,1,246242,prompts/08-enemy.md
+continuous,8,enemy,UAI,U264,163,3894210,39863,10778,3944851,20,22,407.944,1,246111,prompts/08-enemy.md
+continuous,8,enemy,UE 5.9 MCP,M11,,7586469,24875,11128,7622472,33,34,426.905,0,0,prompts/08-enemy.md

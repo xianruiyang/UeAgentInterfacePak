@@ -2,20 +2,20 @@
 
 # 在 Windows 上安装 UAI · UE 5.9.0
 
-[下载完整源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) · [选择其他引擎版本](UPGRADING.zh-CN.md) · [返回首页](../README.zh-CN.md)
+[下载完整源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) · [返回首页](../README.zh-CN.md)
 
-本指南使用 **插件 0.7.0** 和 **SDK 0.8.0**。请准备 Win64 开发环境、Python 3.10 或更高版本，以及当前引擎要求的 Visual Studio C++ 工具和 Windows SDK。复制和编译插件前先关闭目标项目的编辑器。
+本指南使用 **插件 0.8.0** 和 **SDK 0.9.0**。请准备 Win64 开发环境、Python 3.10 或更高版本，以及当前引擎要求的 Visual Studio C++ 工具和 Windows SDK。复制和编译插件前先关闭目标项目的编辑器。
 
 ## 1. 取得配套文件
 
-把 [UAI 压缩包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) 解压到项目以外的固定目录。打开 PowerShell，进入能同时看到 `UeAgentInterface`、`UeAgentInterfaceCMD`、`docs` 和 `skills` 的目录。GitHub 自动生成的源码压缩包缺少插件和 SDK。使用 Git 时执行下面两行即可取得完整内容。
+把 [UAI 压缩包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) 解压到项目以外的固定目录。打开 PowerShell，进入能同时看到 `UeAgentInterface`、`UeAgentInterfaceCMD`、`docs` 和 `skills` 的目录。GitHub 自动生成的源码压缩包缺少插件和 SDK。使用 Git 时执行下面两行即可取得完整内容。
 
 ```powershell
-git clone --recurse-submodules --branch v2026.12.28 https://github.com/xianruiyang/UeAgentInterfacePak.git UAI-5.9
+git clone --recurse-submodules --branch v2026.12.29 https://github.com/xianruiyang/UeAgentInterfacePak.git UAI-5.9
 Set-Location UAI-5.9
 ```
 
-**首次编译直接用原版 UE 5.9.0。** 只有需要特定编辑器行为时才查看[可选引擎补丁](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.28/EnginePatches/README.zh-CN.md)。
+**首次编译直接用原版 UE 5.9.0。** 只有需要特定编辑器行为时才查看[可选引擎补丁](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.29/EnginePatches/README.zh-CN.md)。
 
 ## 2. 复制插件并配置项目
 
@@ -75,7 +75,7 @@ python.exe $SDK cli -- --project "$Project" exec project.summary
 ## 5. 开始使用
 
 - **AI 助手**　[安装两个 Codex skill](../skills/README.zh-CN.md)，然后用 Codex 打开项目目录。
-- **Python**　参阅 [SDK 示例](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.28/README.zh-CN.md)。在源码包目录使用 `python.exe $SDK run -- script.py` 运行脚本。
+- **Python**　参阅 [SDK 示例](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.29/README.zh-CN.md)。在源码包目录使用 `python.exe $SDK run -- script.py` 运行脚本。
 - **可选依赖**　`python.exe $SDK install --with-animation` 可安装 NumPy 和 SciPy。录制 MP4 时，把支持 libx264 和 AAC 的 FFmpeg 以及 FFprobe 加入 PATH。
 
 ## 首次连接排查
@@ -88,3 +88,12 @@ python.exe $SDK cli -- --project "$Project" exec project.summary
 | 找不到 CLI 命令 | 直接使用第 4 步的 `cli --` 命令，或新开终端。 |
 
 卸载本套 SDK 环境和启动器时，在源码包目录执行 `python.exe $SDK uninstall`。
+
+<details>
+<summary>旧工程使用 UE 5.6.1</summary>
+
+[旧版安装说明](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.zh-CN.md) · [下载对应源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [维护分支](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) · [必需的引擎补丁](https://github.com/xianruiyang/UeAgentInterface/blob/ue5.6/EnginePatches/README.md)
+
+请按旧版指南先构建所需的引擎补丁，再使用包内配套的插件与 SDK。该分支可以独立维护。
+
+</details>

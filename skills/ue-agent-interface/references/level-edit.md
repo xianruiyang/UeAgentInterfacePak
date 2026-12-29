@@ -2,37 +2,58 @@
 
 ## 地图与摆放
 
-当前地图取 `c.world.summary().raise_for_error().payload["worlds"]` 中编辑器世界的 `object_path.split(".")[0]`，多项先确认。打开当前地图省略切换。仅在新建或切换时先处理已有改动，再执行 `session`。
+已有网格、基础体、蓝图类、灯光、相机共用这条路径。需新几何才查[独立建模](scene-modeling.md#基础体)。
+
+当前地图取 `w.check(c.world.summary())["worlds"]` 中编辑器 `object_path.split(".")[0]`。仅新建或切换才在处理已有改动后执行：
 
 ```python
-# 仅新建或切换时运行这两行
-# policy = "policy:world-context:create-blank/v1"  # 切换已有地图用 policy:world-context:set-current/v1
-# r = c.editor.session("world_context", "world:"+地图包, policy, {"save_existing_map":False}).raise_for_error()
-# if r.operation: r.operation.finish().raise_for_error()
-o = c.asset.open(at=地图包, profile_id="scene_editing").raise_for_error()
+r = c.editor.session("world_context","world:"+package,
+    "policy:world-context:create-blank/v1", {"save_existing_map":False})  # 切换用 policy:world-context:set-current/v1
+w.check(r)
+if r.operation: w.check(r.operation.finish())
 ```
 
-先按所需字段选一次 profile。精简草稿含挂接、网格、材质覆盖、灯光亮度和衰减、后处理体 Settings。需配相机参数、其他灯光属性、碰撞、物理、PCG 或建模配方时，直接省略 profile 用完整草稿。
+### 批量摆放
 
-新增用该层首个分片，按类查一次并复用模板。给实际实例命名，保存草稿即可查规则。各 profile 独立，切换后沿用已提交的那份修改，勿把另一稿的同名新增再提交。遇冲突查[提交与恢复](hjson-recovery.md#提交与恢复)。
+批量摆放直接传整份有意维护的清单，不必另查类、不用自己算新旧差异。位置世界厘米，旋转 pitch/yaw/roll 度，缩放倍率。类名、唯一属性直写，SDK 按类查模板与组件。
 
 ```python
-[level] = [v for v in c.draft(o).root["levels"].values() if v["package"] == 地图包]
-f = level["actor_files"][0]
-d = c.draft(o, f)
-at = dict(root=o, file=f, key=["actors"])
-classes = list(dict.fromkeys(类名列表))
-rows = c.asset.find(at=at, want="addable", where={"names":classes}).raise_for_error().payload["items"]
-catalog = dict(zip(classes, rows, strict=True))  # 有歧义先按候选消歧
-for cls, name, xyz in zip(类名列表, 实例名列表, 位置列表, strict=True):
-    actor = d.add(catalog[cls], name)
-    actor["state"] = {"transform":{"translation":{"components":xyz}}}
-d.save()
+o = w.open(package)
+actors = {
+    "Panel": dict(type="StaticMeshActor", translation=[0,0,80], rotation=[0,30,0], scale=[2,.1,1.6],
+                  properties={"StaticMesh":"/Engine/BasicShapes/Cube.Cube", "OverrideMaterials":[material_path]}),
+    "Key": dict(type="PointLight", translation=[40,-60,200], properties={"Intensity":1800})
+}
+paths = w.place(o, actors, update="merge")
+if paths: print(uai.brief(w.check(c.asset.apply([o]))))  # 成功后在这里接取景
 ```
 
-- **默认组件**　用 `c.asset.find(at=dict(at,key=["actors",name]),want="rules")`，`payload["rule"]` 有 `default_components` 和 `root_component`。直接写 `components.<名称>.properties.<组>.<字段>.value`，原生组件可省 class。另加组件在 `["actors",name,"components"]` 查 [addable](hjson-create.md#新建与定位)。改完再保存分片，一起 `c.asset.apply([o])`。
-- **摆放**　Actor 的 `state.transform` 用世界空间。组件的 `state.attachment.transform` 用父空间，只改变换时保留挂接。按需给 translation、rotation、scale 各自的 components，位置 XYZ 厘米，旋转按 pitch、yaw、roll 度。可逐层查 rules，已有值看 value，缺项看 example。
-- **已有**　`c.asset.find(at=o,text=名称)` 或 `where={"kind":"actor"}`，从 `c.draft(o,hit).value` 看实际挂接和绝对轴。按命中的分片批改。静态、动态网格用 `Rendering.OverrideMaterials` 按槽填对象路径数组。只要颜色时可批建[材质实例](hjson-graphs.md#材质实例)。按任务范围核对读回与实图。
+内置 Cube 边长 100 cm。原色省 OverrideMaterials，调色见[材质实例](hjson-create.md#材质实例)。未知路径按目录 `c.asset.find(at={"folder":目录},text=词)` 或 `w.check(c.asset.registry_record(target=包名))["assets"]` 取 object_path。
+
+### 调整已有实例
+
+只新增省 update，返回本地文档。只改已有用 `update=True` 并省 type。`"merge"` 按当前键修改，缺项带 type 才新增，不换类。两者自动找分片，返回本次改动路径。省略保留，删除显式写 `{"$delete":True}`。多层同名指定 file。重开沿用读回键。仅有其他草稿改动或此前未提交时也需显式 apply。
+
+### 看场景
+
+```python
+view = dict(location_cm=机位, look_at_cm=焦点, fov_degrees=水平视角)
+shot = uai.video.capture(c,"tmp/shot.png",view=view,parameters=dict(render_width=960,render_height=540))
+print(shot["path"])
+```
+
+构图迭代先用宽 640–960 的等比例图，细节存疑与最终验收再看足尺寸。静态构图可加 `temporal_check="off"` 到 parameters。每次用项目相对新路径，临时取景自动恢复。固定角度把 look_at_cm 换成 `rotation_degrees=[pitch,yaw,roll]`。显示异常查[视口](scene-view.md#形成目标画面)。
+
+## 直接编辑分片
+
+- 同名属性可用 `("组件名","字段")`，Actor 用 `("","字段")`。多层取 `file=c.draft(o).root["levels"][层名]["actor_files"][0]`。只改变换、网格、材质、挂接、灯光强度、颜色、衰减半径或后处理 Settings，open 可加 `profile_id="scene_editing"`，其他配置用完整草稿，二者独立。持久机位用 CameraActor，地图设置看 `c.draft(o).root["properties"]`，改放置类后核对[脏资源](hjson-recovery.md#提交与恢复)。
+- 需确认碰撞面时用 `h=w.check(c.world.ray_trace(input=dict(start=dict(components=xyz,frame_id="ue.world",unit="centimeter"),direction=dict(components=单位方向,frame_id="ue.world"),distance_cm=长度)))`，看 hit、target_ref 和 `list(map(float,h["impact_point"]["components"]))`。碰撞面和可见表面分别核实。
+
+单个已有对象用 `c.asset.find(at=o,text=名称)`、`d=c.draft(o,hit)` 改 `d.value`。重开分片可变，批量按层遍历 `actor_files`。省略键保留 UE 对象，删除写 `{"$delete":True}`。
+
+- 保留挂接与绝对轴。Actor 世界变换在 `state.transform`，组件父空间变换在 `state.attachment.transform`。
+- 自选模板用 `w.addable(o,"actors",类名列表)`。多层才需选 `file=f`。按返回行 `d=c.draft(o,row); d.add(row,业务键); d.save()`。用 `f=row["into"]["file"]` 查 `w.rules(o,["actors",name],file=f)["rule"]` 的 `default_components/root_component`，组件属性写 `components.<名称>.properties.<组>.<字段>.value`。按需[加组件](hjson-create.md#新建与定位)。
+- 同分片共用 d，核对实际命中的键后一起提交。核对[读回](hjson-recovery.md#提交与恢复)与[实图](#看场景)。
 
 <a id="level-hjson-第二步检测"></a>
 
@@ -41,7 +62,7 @@ d.save()
 对当前地图已保存的本地草稿做检查。省略 `regions` 时覆盖改动影响的旧、新位置与邻域，也可指定世界坐标区域。
 
 ```python
-r = c.world.scene_context(input={"workspace_root":o.payload["draft"], "surface_overlap":"fragments"}).raise_for_error()
+r = c.world.scene_context(input={"workspace_root":o, "surface_overlap":"fragments"}).raise_for_error()
 surface = r.payload["analysis"]["surface_overlap"]
 ```
 

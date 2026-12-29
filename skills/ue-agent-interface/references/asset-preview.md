@@ -4,40 +4,49 @@
 
 ## 打开与收尾
 
-`asset_path` 用完整对象路径。将同资产的预览和取证合并，准备好机位再一次采集，最后按窗口归属收尾。
+`w=c.work()`。`w.preview` 管理一个资产窗口，传完整对象路径。仅拍当前画面可直接 `v.capture("tmp/check.png")`。多个机位用同一会话，`apply` 只提交预览，截图和录制都不提交草稿。下面是材质平面取景示例。
 
 ```python
-with c.operation.named("asset-preview"):
-    h = c.editor.session("asset_editor", "asset:"+asset_path,
-        "policy:asset-editor:open/v1", {"ownership":"managed"}).raise_for_error().operation
-try:
-    active = lambda r: r.payload.get("latest_signal",{}).get("payload",{}).get("phase")=="active"
-    ready = h.wait(until=active, timeout=45).raise_for_error()
-    if ready.payload.get("terminal") or not active(ready):
-        raise RuntimeError(ready.payload)
-    o = c.asset.open(at=package).raise_for_error()
-    # 改配置时按组读，改已有字段后保存各组，最后合并提交。只观察可跳过。
-    # v = c.draft(o, preview="view")  # 多目标加 target=索引名
-    # v.root["Location"]["value"]["components"] = [x,y,z]
-    # v.save()
-    # c.asset.apply([o],scope="preview").raise_for_error()
-    subject = "capture-subject:asset:"+asset_path
-    # uai.video.capture(c, "tmp/view.mp4", subject_ref=subject)
-finally:
-    closed = h.close(timeout=45).raise_for_error()
-    print(closed.payload.get("cleanup_complete"), closed.diagnostics)
+with w.preview(object_path) as v:
+    v.apply(subject=dict(Shape="Plane"),
+            view=dict(OrbitCamera=False, Location=[150,0,0], Rotation=[0,180,0]),
+            capture=dict(FrameCount=60, IntervalSeconds=0.05,
+                         RenderWidth=512, RenderHeight=512))
+    shot = v.capture("tmp/view.mp4")
+print(v.closed["cleanup_complete"], shot)
 ```
 
-`managed` 接续 UAI 隐式打开或重载的窗口，最后持有者负责关闭。用户窗口只借用。只有明确获准关闭已有窗口才选 `adopt`。释放截图或动作不自动关窗。核对负责的窗口已从 `c.editor.open_assets()` 消失，借用的仍打开。
+同一预览会话串行录各机位，各用新路径。能一起做的提交、读回、录制、收尾放同一脚本。看实测时刻、最大空档与缺帧，文件取 `shot["path"]`，无需轮询目录。
 
-关闭不代存或丢弃修改。`cleanup_pending` 或超时先核实状态，按诊断处理后用 `c.operation.recover("asset-preview").close(timeout=45)` 继续，勿重放开启。
+**一次录完并看成片。** 在 Codex 用同一次 `functions.exec`，首行 `// @exec: {"yield_time_ms":120000}`。用[已有执行循环](sdk-and-runners.md#连续-sdk-操作与环境)等脚本退出，成功后直接看这批新片。短间隔提前返回、单独等每段会重复计入上下文。多个独立短片可 `await Promise.all(片单.map(view))`。宿主支持视频理解且允许传文件时可用下例，Python 端无需解码。
+
+```js
+async function view({path, fps, resolution, start=0, end}) {
+  const k="clip/"+path, api="mcp__codex_apps__video_understanding_"
+  let source_ref=load(k)
+  if(!source_ref){
+    const m=await tools[api+"get_metadata"]({path})
+    source_ref=m.structuredContent?.source_ref
+    if(!source_ref) return text(m.content)
+    store(k,source_ref)
+  }
+  const v=await tools[api+"video_view"]({source_ref,modalities:["frames"],start,end,fps,resolution})
+  text(path)
+  for(const a of v.content) if(a.type==="image") image(a)
+    else if(a.type==="text") text(a.text)
+}
+```
+
+用原速成片判断运动，按变化选帧率和画幅。上例用于无声短片，path 取绝对路径。疑点用同一引用看更密的局部，分页按 next_cursor 续看，涉及声音还要听[同期音轨](video.md#录制-mp4-和同步对照)。需要数值先取 UE 读值，确需测像素或离线查看见[专节](video.md#离线查看与测量)。
+
+窗口按 `managed` 接续，最后持有者负责关闭，用户窗口只借用。超时或清理异常用 `v.handle.recovery_name` 和[长任务恢复](sdk-operations.md)核实，勿重放。核对 `c.editor.open_assets()`。关窗不保存或丢弃内容修改。
 
 ## 编辑预览配置
 
-`c.draft(o,preview=组名)` 和 `draft_file` 按 `o.payload["preview"]` 索引定位。单目标自动选，多目标用 `target=名`。查看可选项用 `c.draft(o,o.payload["preview"]).root`。部分组须窗口就绪后重新 `open`。仅同时提交内容才用 `scope="both"`。按需读[类型差异](preview-types.md)。
+`v.apply(组名={字段:值},target=可选目标名)` 按实际 `literal/selected/path/components` 包装单值，复合项传完整 value 字典。它会合并提交当前预览草稿，留意已有改动，配置按原生范围生效。仅需手动编辑时，`c.draft(o,preview=组名)` 和 `draft_file` 按 `o.payload["preview"]` 索引定位。单目标自动选，多目标用 `target=名`。查看可选项用 `c.draft(o,o.payload["preview"]).root`。部分组须窗口就绪后重新 `open`。仅同时提交内容才用 `scope="both"`。按需读[类型差异](preview-types.md)。
 
 - `view` 相机，`display` 显示，`subject` 载体，`environment/post_process` 场景和后处理，`playback/simulation` 播放及模拟配置。只改已导出且需要变的字段。如改 `Shape` 不回填旧 `Mesh`。配置不启动播放或 PIE。
-- `capture` 组的 `FrameCount`、`IntervalSeconds`、`RenderWidth/RenderHeight` 按实际字段改 `["value"]["literal"]`。尺寸为零时复用视口，必要时临时初始化。一次脚本循环多个机位，每组配置合并提交后录制。`uai.video.capture` 等到收尾并返回实测时刻和最大间隔。可传 `on_frame=函数` 在内存分析 `(秒, 原图字节)`，不用展开原帧目录。只需 MP4 读到这里即可。要单图或原始收据见[截图](preview-capture.md)，音画或对照见[视频](video.md)。
+- `capture` 组的 `FrameCount`、`IntervalSeconds`、`RenderWidth/RenderHeight` 按实际字段改 `["value"]["literal"]`。尺寸为零时复用视口，必要时临时初始化。每个机位合并提交配置后录制。按上节直接看原速 MP4。另需查原始收据见[采集](preview-capture.md)，音画或同屏见[视频](video.md#录制-mp4-和同步对照)。
 - 普通相机用 `OrbitCamera=false` 设置世界位置与角度，环绕模式相对观察中心。固定轴正交方向看 `Projection`。平面看法线，UE 5.9 材质默认 `Shape=Plane` 正面可用位置 `[d,0,0]`（d 为正）、旋转 `[0,180,0]`，沿 Y 轴只见薄边。
 - `viewport` 仅当前预览，`shared_profile` 影响共用配置的其他预览，Texture 的 `viewport_and_user_defaults` 还涉及用户默认值。导入不额外执行 SaveConfig，UE 关闭窗口可能持久化设置。
 

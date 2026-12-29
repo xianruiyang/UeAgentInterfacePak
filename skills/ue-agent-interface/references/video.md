@@ -1,12 +1,12 @@
 # 录制与同屏对照
 
-- 对比前后保持取景、曝光和播放条件可比。先按原速看、听原始片段，按可辨事件一次对齐参考与结果。需要复刻时覆盖所要求的完整时段和交接，快速过程或遮挡再按实际时间密看、放大或换角度。帧表用于找位置，不能代替播放或原图细节。
-- 支持直接音视频读取时复用同一媒体引用。先确定时长、音轨与实际帧时刻，按问题选择时段和模态，长片分段保留交界。概览采样不能证明没有短暂异常。没有相应能力或材料不能上传时，使用本地解码的带时刻图像和声音片段，说明实际覆盖。字幕、教学文字和转写可校对口令与术语，不能证明动作或听感。
-
 ## 录制 MP4 和同步对照
 
-项目 SDK 的 `uai.video` 用 FFmpeg、FFprobe，输出用新项目相对路径。`capture` 录视口或资产预览，`encode` 复用多帧收据或 [PIE 截图集](pie.md#截图与结果)。两者可传 `on_frame=函数`，按实际时刻调用 `函数(秒,原图字节)`，变速和重复不重复取帧。`compare`、`probe` 可离线读绝对路径。
-分析像素时用现有 FFmpeg 一次解码全段，`ffmpeg -v error -i 输入 -fps_mode passthrough -f rawvideo -pix_fmt rgb24 -` 每帧连续读取宽×高×3 字节，按实际时刻对齐。需额外库时先在同一脚本用 `importlib.util.find_spec` 查可用性，SDK 不依赖 OpenCV 或 Pillow。
+**先看原速成片。** 静态细节取 PNG。动态用宿主视频理解工具，允许使用本地文件时对成片绝对路径调用一次 `get_metadata`，将返回的 `source_ref` 交给 `video_view`。已有媒体引用就复用。覆盖要求的时段和交接，长片分段保留交界。按变化速度选帧率，快速、遮挡或疑点再加密、放大或换机位。涉及声音时听同期音轨。说明实际覆盖，稀疏概览不能排除短暂异常。
+
+同屏对照保持取景和曝光可比，按同一可辨事件对齐。无需重写播放器。限离线、工具不可用或需精测时见[离线查看与测量](#离线查看与测量)。
+
+SDK 的 `uai.video` 用 FFmpeg、FFprobe，输出用新项目相对路径。`capture` 录视口或资产预览，`encode` 复用多帧收据或 [PIE 截图集](pie.md#截图与结果)。`compare`、`probe` 可读绝对路径。
 
 ```python
 import uai
@@ -42,3 +42,11 @@ pair = uai.video.compare([reference_path, shot["path"]], output_path,
 单角色动画可以直接按[逐骨动作的短路径](motion-review.md#读回与成片)调用 `motion.movies`。它在同一 policy 用 `saved_animation` 指向已有绑定和已保存 AnimSequence，用 `view` 传入机位与匀速跟拍，检查回执中的动画和相机来源。多角度分别采集，同一角度的多个速度复用一次采集。该功能不会提交动作草稿。
 
 要取资产逐帧图或核实播放时刻，见[采集](preview-capture.md#触发采集)。
+
+## 离线查看与测量
+
+本地文件交给宿主 `get_metadata` 可能上传。要求离线、材料不能上传或宿主无法查看时，按实际时间检查对应画面和需要的声音。说明缺少的模态。帧表、转写和数字只能辅助定位，脚本按帧等待再批量发图无法复现播放节奏。
+
+- 确需图像细节时用 `r=uai.video.review(shot,"tmp/check.png")`。按显示顺序看 `r["pages"]` 和影片秒 `r["times"]`。已有本地显示端可用 `on_frame=show` 接收 `(影片秒, JPEG字节)`。两者都支持 `crop=(左,上,宽,高)` 后缩到指定 `width`。
+- 像素测量用 `uai.video.review(shot,on_rgb=collect)`，接收 `(影片秒, 原尺寸 RGB 数组)`。用 NumPy 即可，区域统计可用 `scipy.ndimage`。两者属[可选依赖](sdk-environment.md)，SDK 不要求或附带 OpenCV、Pillow。脚本只返回所需摘要和异常时刻。可用 MP4 路径替代 `shot`。
+- 要核对原采样，查录制回执。`capture` 和 `encode` 的 `on_frame` 提供 `(原采集秒, 原图字节)`，早于变速和重复。不要把影片秒当作游戏秒。

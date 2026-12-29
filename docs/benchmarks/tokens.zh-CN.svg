@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 582" width="1120" height="582" role="img" aria-labelledby="title description">
+<title id="title">八项 UE 编辑任务的 Token 用量</title>
+<desc id="description">按独立单题和连续任务分别比较 UAI 与 UE 5.9 官方 MCP。两栏分别标尺，精确数字见下表。</desc>
+<rect width="1120" height="582" rx="16" fill="#0f1924"/>
+<g font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif">
+<text x="26" y="38" fill="#fff" font-size="23" font-weight="700">八项任务  /  输入与输出合计</text>
+<rect x="819" y="24" width="24.00" height="12" rx="3" fill="#46d9bd"/>
+<text x="853" y="35" fill="#f6f8fb" font-size="16" >UAI</text>
+<rect x="924" y="24" width="24.00" height="12" rx="3" fill="#96adcc"/>
+<text x="958" y="35" fill="#f6f8fb" font-size="16" >UE 5.9 MCP</text>
+<text x="26" y="66" fill="#bdcadd" font-size="15" >单位为百万 Token，含全部缓存输入。两栏均从零起算。</text>
+<text x="24" y="153" fill="#bdcadd" font-size="15" >01</text>
+<text x="59" y="153" fill="#f5f7fb" font-size="16" >自动双开门</text>
+<text x="24" y="204" fill="#bdcadd" font-size="15" >02</text>
+<text x="59" y="204" fill="#f5f7fb" font-size="16" >动态太极材质</text>
+<text x="24" y="255" fill="#bdcadd" font-size="15" >03</text>
+<text x="59" y="255" fill="#f5f7fb" font-size="16" >暗色技能树</text>
+<text x="24" y="306" fill="#bdcadd" font-size="15" >04</text>
+<text x="59" y="306" fill="#f5f7fb" font-size="16" >雷电电球</text>
+<text x="24" y="357" fill="#bdcadd" font-size="15" >05</text>
+<text x="59" y="357" fill="#f5f7fb" font-size="16" >样条栅栏</text>
+<text x="24" y="408" fill="#bdcadd" font-size="15" >06</text>
+<text x="59" y="408" fill="#f5f7fb" font-size="16" >骑士移动与连击</text>
+<text x="24" y="459" fill="#bdcadd" font-size="15" >07</text>
+<text x="59" y="459" fill="#f5f7fb" font-size="16" >城堡阶梯白盒</text>
+<text x="24" y="510" fill="#bdcadd" font-size="15" >08</text>
+<text x="59" y="510" fill="#f5f7fb" font-size="16" >远程敌人</text>
+<text x="224" y="106" fill="#bdcadd" font-size="17" font-weight="600">独立单题    0 – 6M</text>
+<text x="637" y="106" fill="#46d9bd" font-size="20" text-anchor="end" font-weight="700">−32.24%</text>
+<rect x="224" y="133" width="54.88" height="10" rx="3" fill="#46d9bd"/>
+<text x="285.8798883333333" y="143" fill="#46d9bd" font-size="13" >0.98</text>
+<rect x="224" y="149" width="67.97" height="10" rx="3" fill="#96adcc"/>
+<text x="298.968182" y="159" fill="#96adcc" font-size="13" >1.21</text>
+<rect x="224" y="184" width="35.53" height="10" rx="3" fill="#46d9bd"/>
+<text x="266.52785991666667" y="194" fill="#46d9bd" font-size="13" >0.63</text>
+<rect x="224" y="200" width="49.88" height="10" rx="3" fill="#96adcc"/>
+<text x="280.88122350000003" y="210" fill="#96adcc" font-size="13" >0.89</text>
+<rect x="224" y="235" width="104.28" height="10" rx="3" fill="#46d9bd"/>
+<text x="335.2824033333333" y="245" fill="#46d9bd" font-size="13" >1.86</text>
+<rect x="224" y="251" width="177.01" height="10" rx="3" fill="#96adcc"/>
+<text x="408.0074526666666" y="261" fill="#96adcc" font-size="13" >3.15</text>
+<rect x="224" y="286" width="98.40" height="10" rx="3" fill="#46d9bd"/>
+<text x="329.4014163333333" y="296" fill="#46d9bd" font-size="13" >1.75</text>
+<rect x="224" y="302" width="138.43" height="10" rx="3" fill="#96adcc"/>
+<text x="369.4309503333334" y="312" fill="#96adcc" font-size="13" >2.46</text>
+<rect x="224" y="337" width="103.43" height="10" rx="3" fill="#46d9bd"/>
+<text x="334.43007416666666" y="347" fill="#46d9bd" font-size="13" >1.84</text>
+<rect x="224" y="353" width="162.18" height="10" rx="3" fill="#96adcc"/>
+<text x="393.17799233333335" y="363" fill="#96adcc" font-size="13" >2.89</text>
+<rect x="224" y="388" width="178.90" height="10" rx="3" fill="#46d9bd"/>
+<text x="409.9030495833333" y="398" fill="#46d9bd" font-size="13" >3.19</text>
+<rect x="224" y="404" width="288.48" height="10" rx="3" fill="#96adcc"/>
+<text x="519.4769426666667" y="414" fill="#96adcc" font-size="13" >5.14</text>
+<rect x="224" y="439" width="61.58" height="10" rx="3" fill="#46d9bd"/>
+<text x="292.57804416666664" y="449" fill="#46d9bd" font-size="13" >1.10</text>
+<rect x="224" y="455" width="60.98" height="10" rx="3" fill="#96adcc"/>
+<text x="291.98469950000003" y="465" fill="#96adcc" font-size="13" >1.09</text>
+<rect x="224" y="490" width="137.63" height="10" rx="3" fill="#46d9bd"/>
+<text x="368.6253518333333" y="500" fill="#46d9bd" font-size="13" >2.45</text>
+<rect x="224" y="506" width="198.30" height="10" rx="3" fill="#96adcc"/>
+<text x="429.296192" y="516" fill="#96adcc" font-size="13" >3.53</text>
+<text x="671" y="106" fill="#bdcadd" font-size="17" font-weight="600">连续八题    0 – 10M</text>
+<text x="1084" y="106" fill="#46d9bd" font-size="20" text-anchor="end" font-weight="700">−35.64%</text>
+<rect x="671" y="133" width="23.02" height="10" rx="3" fill="#46d9bd"/>
+<text x="701.0205374" y="143" fill="#46d9bd" font-size="13" >0.68</text>
+<rect x="671" y="149" width="52.00" height="10" rx="3" fill="#96adcc"/>
+<text x="730.0034136" y="159" fill="#96adcc" font-size="13" >1.54</text>
+<rect x="671" y="184" width="20.23" height="10" rx="3" fill="#46d9bd"/>
+<text x="698.23319355" y="194" fill="#46d9bd" font-size="13" >0.60</text>
+<rect x="671" y="200" width="24.84" height="10" rx="3" fill="#96adcc"/>
+<text x="702.8384839" y="210" fill="#96adcc" font-size="13" >0.74</text>
+<rect x="671" y="235" width="67.61" height="10" rx="3" fill="#46d9bd"/>
+<text x="745.60578905" y="245" fill="#46d9bd" font-size="13" >2.01</text>
+<rect x="671" y="251" width="93.94" height="10" rx="3" fill="#96adcc"/>
+<text x="771.9388848" y="261" fill="#96adcc" font-size="13" >2.79</text>
+<rect x="671" y="286" width="73.97" height="10" rx="3" fill="#46d9bd"/>
+<text x="751.9714663" y="296" fill="#46d9bd" font-size="13" >2.19</text>
+<rect x="671" y="302" width="163.76" height="10" rx="3" fill="#96adcc"/>
+<text x="841.7609712" y="312" fill="#96adcc" font-size="13" >4.86</text>
+<rect x="671" y="337" width="155.13" height="10" rx="3" fill="#46d9bd"/>
+<text x="833.13459685" y="347" fill="#46d9bd" font-size="13" >4.60</text>
+<rect x="671" y="353" width="231.64" height="10" rx="3" fill="#96adcc"/>
+<text x="909.635602" y="363" fill="#96adcc" font-size="13" >6.87</text>
+<rect x="671" y="388" width="223.12" height="10" rx="3" fill="#46d9bd"/>
+<text x="901.1169834" y="398" fill="#46d9bd" font-size="13" >6.62</text>
+<rect x="671" y="404" width="326.74" height="10" rx="3" fill="#96adcc"/>
+<text x="1004.7425625" y="414" fill="#96adcc" font-size="13" >9.70</text>
+<rect x="671" y="439" width="138.10" height="10" rx="3" fill="#46d9bd"/>
+<text x="816.10083075" y="449" fill="#46d9bd" font-size="13" >4.10</text>
+<rect x="671" y="455" width="153.96" height="10" rx="3" fill="#96adcc"/>
+<text x="831.9615504" y="465" fill="#96adcc" font-size="13" >4.57</text>
+<rect x="671" y="490" width="137.89" height="10" rx="3" fill="#46d9bd"/>
+<text x="815.8938284999999" y="500" fill="#46d9bd" font-size="13" >4.09</text>
+<rect x="671" y="506" width="256.88" height="10" rx="3" fill="#96adcc"/>
+<text x="934.8773064" y="516" fill="#96adcc" font-size="13" >7.62</text>
+<path d="M24 535H1096" stroke="#334860"/>
+<text x="26" y="562" fill="#bdcadd" font-size="15" >UAI 取两次均值，MCP 取一次实测。百分比按各自八题合计计算。</text>
+</g></svg>

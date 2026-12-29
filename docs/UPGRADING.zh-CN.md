@@ -1,16 +1,18 @@
 [English](UPGRADING.md) · **简体中文**
 
-# 选择 UAI 版本
+# UE 5.9 版本选择
 
-按项目使用的引擎选择源码包。两个版本都包含配套的插件源码、SDK、CLI 安装工具和两项 Codex skill，下载后在 Windows 本地编译。
+主线面向 Windows 上的 UE 5.9.0。[下载完整源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)后，按[安装指南](INSTALL.zh-CN.md)一起安装插件 0.8.0 和 Python SDK 0.9.0。
 
-| 引擎 | 插件 | SDK | 下载与安装 |
-| --- | --- | --- | --- |
-| UE 5.9.0 | 0.7.0 | 0.8.0 | [下载](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) · [安装](INSTALL.zh-CN.md) |
-| UE 5.6.1 | 0.5.0 | 0.6.0 | [下载](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [安装与引擎补丁](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.zh-CN.md) |
-
-[main](https://github.com/xianruiyang/UeAgentInterfacePak/tree/main) 维护 UE 5.9。[ue5.6 分支](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6)可单独修复问题。[v2026.12.23 原始发行版](https://github.com/xianruiyang/UeAgentInterfacePak/releases/tag/v2026.12.23)继续保留。
-
-通过 Git 获取时，沿用发行仓库固定的组件提交。在仓库根目录运行 `git submodule update --init --recursive` 取得配套版本。GitHub 自动生成的源码压缩包缺少子模块。
+用 Git 获取指定版本时，保留分发仓库记录的子模块提交。在仓库根目录运行 `git submodule update --init --recursive`。GitHub 自动生成的源码压缩包缺少这两个子模块。
 
 [返回首页](../README.zh-CN.md)
+
+<details>
+<summary>旧工程使用 UE 5.6.1</summary>
+
+[旧版安装说明](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.zh-CN.md) · [下载对应源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [维护分支](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) · [必需的引擎补丁](https://github.com/xianruiyang/UeAgentInterface/blob/ue5.6/EnginePatches/README.md)
+
+请按旧版指南先构建所需的引擎补丁，再使用包内配套的插件与 SDK。该分支可以独立维护。
+
+</details>

@@ -2,20 +2,37 @@
 
 # UAI · Edit Unreal Engine projects with AI and Python
 
-UAI connects an AI assistant or a Python script to your running Unreal Editor. Find a node in a Blueprint, adjust a Niagara effect, build a level, or author a skeletal animation. Read the result back from Unreal and record it for review.
+Give an assistant a small set of operations it can reuse across Blueprints, materials, effects and levels. UAI exposes editable content as local HJSON drafts. The assistant can search, edit, submit a batch and inspect the result in the running Unreal Editor.
 
-**[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip)** · [Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-28.md) · [UE 5.6.1 setup](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.md)
+**[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-29.md) · [Watch the 80-second reel](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4)
 
-**Eight-task benchmark** · Including cached input, UAI used **14.11% fewer tokens** on independent tasks and **4.64% fewer** in one continuous session versus earlier development runs. Against UE 5.9’s official MCP in this test, UAI used **11.94%** and **29.65%** fewer tokens, respectively. Some tasks cost more. [Results, method and limitations](docs/benchmarks/2026-12-28.md)
+**UE 5.9.0 · Windows x64 · Plugin 0.8.0 · Python SDK 0.9.0**
+The ZIP includes the plugin source, SDK, CLI and two Codex skills. Build the plugin locally. GitHub’s automatic Source code archives omit the submodules.
 
-## Choose your engine
+## Eight tasks, one continuous session
 
-| Windows build | Source package | Plugin / Python SDK | Engine requirements |
-| --- | --- | --- | --- |
-| **UE 5.9.0** · `main` | [Download ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) | 0.7.0 / 0.8.0 | Builds against stock UE. [Some features need a patch](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.28/EnginePatches/README.md). |
-| **UE 5.6.1** · [ue5.6](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) | [Download ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) | 0.5.0 / 0.6.0 | Build the [required engine patches](https://github.com/xianruiyang/UeAgentInterface/blob/ue5.6/EnginePatches/README.md) first. |
+| [Niagara · Orb hitting a wall](docs/benchmarks/README.md#case-04) | [UMG · Skill tree selections](docs/benchmarks/README.md#case-03) |
+|---|---|
+| [![Lightning orb recording](docs/benchmarks/media/04-niagara.gif)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9-Eight-Tasks.mp4) | [![Three skill tree screenshots in sequence](docs/benchmarks/media/03-ui.gif)](docs/benchmarks/README.md#case-03) |
 
-Both ZIPs include the plugin source, Python SDK, CLI and two Codex skills. You compile the plugin locally. Use the downloads above. GitHub's automatic **Source code** archives omit the submodules.
+We picked one task each for interaction, materials, UI, effects, procedural generation, character animation, level layout and AI. Both previews come from the same session. The left shows an editor recording. The right cycles through three screenshots.
+
+| All cached input included | UAI mean tokens | Official UE 5.9 MCP tokens | Fewer with UAI |
+|---|---:|---:|---:|
+| Fresh project per task | 13,791,598 | 20,354,130 | **32.24%** |
+| All eight in sequence | 24,898,434 | 38,687,204 | **35.64%** |
+
+Same model, measured from task disclosure. We averaged two accepted UAI runs per mode and measured MCP once per mode. Both UAI time totals were higher. The standalone blockout used 0.97% more tokens. Most of the difference was cached input, so billing savings can differ.
+
+[Briefs, outputs and measurements](docs/benchmarks/README.md) · [Starting assets and references](docs/benchmarks/INPUTS.md) · [Per-run CSV](docs/benchmarks/runs.csv)
+
+## A small set of operations
+
+1. **Find.** Use `asset.find` to identify an object or an action available in its current context. Keep the identifiers returned by Unreal.
+2. **Edit.** Use `asset.open` to get a local HJSON draft. Query the rules for an unfamiliar field as needed. Script repeated changes in a batch.
+3. **Apply and inspect.** Submit through `asset.apply`. Resolve any issues at the reported locations. Read back the saved result and inspect the scene, preview or recording.
+
+The [Python SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.29) works without MCP setup.
 
 ## First session
 
@@ -26,8 +43,6 @@ Both ZIPs include the plugin source, Python SDK, CLI and two Codex skills. You c
 Try a read-only request first.
 
 > List the point lights in the open level, sorted by intensity. Include the name, position and intensity of each light. Leave the level unchanged.
-
-For edits, UAI exports the selected content to a local HJSON draft. The assistant can find a field and edit the file directly. Unreal validates and applies the submitted changes. The same [SDK](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.28) handles discovery, edits and readback. No MCP setup is required.
 
 <a id="效果一览"></a>
 
@@ -61,4 +76,4 @@ These demo numbers identify earlier videos. The source packages do not include t
 
 ## Documentation
 
-[Plugin and build](https://github.com/xianruiyang/UeAgentInterface/tree/v2026.12.28) · [Python SDK and CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.28) · [Branches and pinned versions](docs/UPGRADING.md) · [Releases](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [License](LICENSE)
+[Plugin and build](https://github.com/xianruiyang/UeAgentInterface/tree/v2026.12.29) · [Python SDK and CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.29) · [Other versions](docs/UPGRADING.md) · [Releases](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [License](LICENSE)

@@ -43,7 +43,7 @@ solid("edit_solid", source, expected_revision=current["recipe_revision"], change
 
 ## 结果与另存
 
-用 `read_solid` 联读配方、几何和碰撞；按所属关卡或外部 Actor 包定向保存。明确要放弃配方且保留原 Actor 上的最终网格时用 `solid("bake_solid", source)`。需要留源另存独立 StaticMesh 时，使用 `client.mesh.modeling_session("create_static_mesh_asset", target=source, input={"destination_ref": "/Game/Blockout/SM_CourtyardWall"})`，读取 `result.payload["observation"]["created_asset_path"]`。放置新资产时沿用源组件世界变换，避免在同一位置让源与副本重复绘制或阻挡。参数与返回实例见项目 `UeAgentInterfaceCMD/docs/active/t38_modeling_geometry_operation.md`。
+用 `read_solid` 联读配方、几何和碰撞；按所属关卡或外部 Actor 包定向保存。明确要放弃配方且保留原 Actor 上的最终网格时用 `solid("bake_solid", source)`。需要留源另存独立 StaticMesh 见[基础体](scene-modeling.md#基础体)。参数与返回实例见项目 `UeAgentInterfaceCMD/docs/active/t38_modeling_geometry_operation.md`。
 
 **核最终结果的碰撞。** 配方的 `collision` 默认 `preview`，仅展示。带通道、踏面或凹口的静止场景件用 `walkable`，凸形静物可用 `convex`，可动件用 `movable` 并检查实际生成的简单凸碰撞。让 Pawn 胶囊在角色使用的通道内通过落面、洞口及其两侧，同时从脚下和应当挡人的实体侧壁取得命中；单次无阻挡也可能是组件根本没有碰撞。运动件核关键姿态的进出。按[空间查询](scene-spatial.md#有需要时使用空间查询)读取目标组件、通道和实际覆盖的几何表示，区分体积布尔与跨件同向重面。
 

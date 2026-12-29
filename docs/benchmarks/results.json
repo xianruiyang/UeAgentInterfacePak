@@ -1,0 +1,1231 @@
+{
+  "release": "v2026.12.29",
+  "engine": "UE 5.9.0 Win64",
+  "model": "GPT-6.3 Astra medium",
+  "note": "All input including cached tokens plus output, after task disclosure. Reasoning and compaction are already included. turn_calls counts host tool calls. See README for scope, sample selection and warm-up.",
+  "independent": {
+    "tasks": [
+      {
+        "seq": 1,
+        "task": "door",
+        "title": "Automatic double door",
+        "title_zh": "自动双开门",
+        "brief": "prompts/01-door.md",
+        "initial_content_files": 142,
+        "uai": [
+          {
+            "run": "U236",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 103973,
+              "cached_input_tokens": 96783,
+              "model_steps": 5,
+              "turn_calls": 4,
+              "seconds": 32.123
+            },
+            "cached_input_tokens": 906906,
+            "uncached_input": 36023,
+            "output_tokens": 7062,
+            "total_tokens": 949991,
+            "turn_calls": 20,
+            "model_steps": 21,
+            "seconds": 322.589,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U237",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 84538,
+              "cached_input_tokens": 77840,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 25.453
+            },
+            "cached_input_tokens": 960905,
+            "uncached_input": 36611,
+            "output_tokens": 6673,
+            "total_tokens": 1004189,
+            "turn_calls": 21,
+            "model_steps": 22,
+            "seconds": 367.52,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 933905.5,
+          "uncached_input": 36317,
+          "output_tokens": 6867.5,
+          "total_tokens": 977090,
+          "turn_calls": 20.5,
+          "model_steps": 21.5,
+          "seconds": 345.0545,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M03",
+          "warmup": {
+            "total_tokens": 40460,
+            "cached_input_tokens": 39069,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 10.291
+          },
+          "cached_input_tokens": 1173954,
+          "uncached_input": 29904,
+          "output_tokens": 6258,
+          "total_tokens": 1210116,
+          "turn_calls": 29,
+          "model_steps": 30,
+          "seconds": 254.223,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 19.2565
+      },
+      {
+        "seq": 2,
+        "task": "material",
+        "title": "Animated Taiji",
+        "title_zh": "动态太极材质",
+        "brief": "prompts/02-material.md",
+        "initial_content_files": 142,
+        "uai": [
+          {
+            "run": "U242",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 84787,
+              "cached_input_tokens": 79214,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 25.322
+            },
+            "cached_input_tokens": 421274,
+            "uncached_input": 26229,
+            "output_tokens": 4320,
+            "total_tokens": 451823,
+            "turn_calls": 10,
+            "model_steps": 11,
+            "seconds": 209.333,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U243",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 104299,
+              "cached_input_tokens": 97269,
+              "model_steps": 5,
+              "turn_calls": 4,
+              "seconds": 30.773
+            },
+            "cached_input_tokens": 770081,
+            "uncached_input": 37482,
+            "output_tokens": 5701,
+            "total_tokens": 813264,
+            "turn_calls": 16,
+            "model_steps": 17,
+            "seconds": 328.995,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 595677.5,
+          "uncached_input": 31855.5,
+          "output_tokens": 5010.5,
+          "total_tokens": 632543.5,
+          "turn_calls": 13,
+          "model_steps": 14,
+          "seconds": 269.164,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M04",
+          "warmup": {
+            "total_tokens": 40208,
+            "cached_input_tokens": 39296,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 10.164
+          },
+          "cached_input_tokens": 861449,
+          "uncached_input": 22008,
+          "output_tokens": 4636,
+          "total_tokens": 888093,
+          "turn_calls": 25,
+          "model_steps": 26,
+          "seconds": 207.592,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 28.7751
+      },
+      {
+        "seq": 3,
+        "task": "ui",
+        "title": "Dark skill tree",
+        "title_zh": "暗色技能树",
+        "brief": "prompts/03-ui.md",
+        "initial_content_files": 142,
+        "uai": [
+          {
+            "run": "U240",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 103098,
+              "cached_input_tokens": 97124,
+              "model_steps": 5,
+              "turn_calls": 4,
+              "seconds": 30.296
+            },
+            "cached_input_tokens": 1375533,
+            "uncached_input": 57858,
+            "output_tokens": 12219,
+            "total_tokens": 1445610,
+            "turn_calls": 26,
+            "model_steps": 27,
+            "seconds": 520.988,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U241",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 104881,
+              "cached_input_tokens": 97362,
+              "model_steps": 5,
+              "turn_calls": 4,
+              "seconds": 31.256
+            },
+            "cached_input_tokens": 2194395,
+            "uncached_input": 60688,
+            "output_tokens": 12627,
+            "total_tokens": 2267710,
+            "turn_calls": 40,
+            "model_steps": 41,
+            "seconds": 619.747,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 1784964,
+          "uncached_input": 59273,
+          "output_tokens": 12423,
+          "total_tokens": 1856660,
+          "turn_calls": 33,
+          "model_steps": 34,
+          "seconds": 570.3675,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M05",
+          "warmup": {
+            "total_tokens": 40417,
+            "cached_input_tokens": 33728,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 11.118
+          },
+          "cached_input_tokens": 3086841,
+          "uncached_input": 51365,
+          "output_tokens": 13262,
+          "total_tokens": 3151468,
+          "turn_calls": 59,
+          "model_steps": 60,
+          "seconds": 552.516,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 41.0859
+      },
+      {
+        "seq": 4,
+        "task": "niagara",
+        "title": "Lightning orb",
+        "title_zh": "Niagara 雷电电球",
+        "brief": "prompts/04-niagara.md",
+        "initial_content_files": 142,
+        "uai": [
+          {
+            "run": "U246",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 84778,
+              "cached_input_tokens": 79212,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 23.984
+            },
+            "cached_input_tokens": 1593739,
+            "uncached_input": 59974,
+            "output_tokens": 10939,
+            "total_tokens": 1664652,
+            "turn_calls": 28,
+            "model_steps": 29,
+            "seconds": 465.801,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U247",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 84565,
+              "cached_input_tokens": 77850,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 25.513
+            },
+            "cached_input_tokens": 1764841,
+            "uncached_input": 63944,
+            "output_tokens": 10471,
+            "total_tokens": 1839256,
+            "turn_calls": 29,
+            "model_steps": 30,
+            "seconds": 473.307,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 1679290,
+          "uncached_input": 61959,
+          "output_tokens": 10705,
+          "total_tokens": 1751954,
+          "turn_calls": 28.5,
+          "model_steps": 29.5,
+          "seconds": 469.554,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M06",
+          "warmup": {
+            "total_tokens": 40762,
+            "cached_input_tokens": 39296,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 10.399
+          },
+          "cached_input_tokens": 2401287,
+          "uncached_input": 52261,
+          "output_tokens": 11098,
+          "total_tokens": 2464646,
+          "turn_calls": 52,
+          "model_steps": 54,
+          "seconds": 516.881,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 28.9166
+      },
+      {
+        "seq": 5,
+        "task": "pcg",
+        "title": "Spline fence",
+        "title_zh": "PCG 样条栅栏",
+        "brief": "prompts/05-pcg.md",
+        "initial_content_files": 142,
+        "uai": [
+          {
+            "run": "U248",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 174397,
+              "cached_input_tokens": 164186,
+              "model_steps": 8,
+              "turn_calls": 6,
+              "seconds": 43.222
+            },
+            "cached_input_tokens": 2241629,
+            "uncached_input": 52167,
+            "output_tokens": 8824,
+            "total_tokens": 2302620,
+            "turn_calls": 38,
+            "model_steps": 39,
+            "seconds": 429.784,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U249",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 83157,
+              "cached_input_tokens": 77738,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 24.909
+            },
+            "cached_input_tokens": 1335372,
+            "uncached_input": 38102,
+            "output_tokens": 6876,
+            "total_tokens": 1380350,
+            "turn_calls": 30,
+            "model_steps": 31,
+            "seconds": 338.645,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 1788500.5,
+          "uncached_input": 45134.5,
+          "output_tokens": 7850,
+          "total_tokens": 1841485,
+          "turn_calls": 34,
+          "model_steps": 35,
+          "seconds": 384.2145,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M07",
+          "warmup": {
+            "total_tokens": 40377,
+            "cached_input_tokens": 39296,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 10.243
+          },
+          "cached_input_tokens": 2839877,
+          "uncached_input": 38224,
+          "output_tokens": 9341,
+          "total_tokens": 2887442,
+          "turn_calls": 71,
+          "model_steps": 72,
+          "seconds": 456.933,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 36.2243
+      },
+      {
+        "seq": 6,
+        "task": "knight",
+        "title": "Knight movement and combat",
+        "title_zh": "骑士移动与连击",
+        "brief": "prompts/06-knight.md",
+        "initial_content_files": 195,
+        "uai": [
+          {
+            "run": "U255",
+            "build": 160,
+            "warmup": {
+              "total_tokens": 153773,
+              "cached_input_tokens": 135816,
+              "model_steps": 7,
+              "turn_calls": 5,
+              "seconds": 37.074
+            },
+            "cached_input_tokens": 2764821,
+            "uncached_input": 73055,
+            "output_tokens": 14156,
+            "total_tokens": 2852032,
+            "turn_calls": 41,
+            "model_steps": 42,
+            "seconds": 687.61,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U256",
+            "build": 160,
+            "warmup": {
+              "total_tokens": 243406,
+              "cached_input_tokens": 231427,
+              "model_steps": 11,
+              "turn_calls": 9,
+              "seconds": 58.11
+            },
+            "cached_input_tokens": 3424414,
+            "uncached_input": 78804,
+            "output_tokens": 15185,
+            "total_tokens": 3518403,
+            "turn_calls": 48,
+            "model_steps": 49,
+            "seconds": 741.627,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 3094617.5,
+          "uncached_input": 75929.5,
+          "output_tokens": 14670.5,
+          "total_tokens": 3185217.5,
+          "turn_calls": 44.5,
+          "model_steps": 45.5,
+          "seconds": 714.6185,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M08",
+          "warmup": {
+            "total_tokens": 40340,
+            "cached_input_tokens": 39296,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 9.7
+          },
+          "cached_input_tokens": 5047127,
+          "uncached_input": 71711,
+          "output_tokens": 17250,
+          "total_tokens": 5136088,
+          "turn_calls": 89,
+          "model_steps": 90,
+          "seconds": 707.697,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 37.9836
+      },
+      {
+        "seq": 7,
+        "task": "whitebox",
+        "title": "Fortress stairway",
+        "title_zh": "城堡阶梯白盒",
+        "brief": "prompts/07-whitebox.md",
+        "initial_content_files": 215,
+        "uai": [
+          {
+            "run": "U232",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 89019,
+              "cached_input_tokens": 83509,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 23.791
+            },
+            "cached_input_tokens": 982123,
+            "uncached_input": 39050,
+            "output_tokens": 12285,
+            "total_tokens": 1033458,
+            "turn_calls": 23,
+            "model_steps": 24,
+            "seconds": 501.714,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U235",
+            "build": 158,
+            "warmup": {
+              "total_tokens": 84920,
+              "cached_input_tokens": 59329,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 26.969
+            },
+            "cached_input_tokens": 1105172,
+            "uncached_input": 41039,
+            "output_tokens": 13021,
+            "total_tokens": 1159232,
+            "turn_calls": 25,
+            "model_steps": 26,
+            "seconds": 531.517,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 1043647.5,
+          "uncached_input": 40044.5,
+          "output_tokens": 12653,
+          "total_tokens": 1096345,
+          "turn_calls": 24,
+          "model_steps": 25,
+          "seconds": 516.6155,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M09",
+          "warmup": {
+            "total_tokens": 40660,
+            "cached_input_tokens": 39226,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 10.943
+          },
+          "cached_input_tokens": 1053077,
+          "uncached_input": 24974,
+          "output_tokens": 7730,
+          "total_tokens": 1085781,
+          "turn_calls": 32,
+          "model_steps": 33,
+          "seconds": 330.964,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": -0.9729
+      },
+      {
+        "seq": 8,
+        "task": "enemy",
+        "title": "Ranged enemy",
+        "title_zh": "行为树远程敌人",
+        "brief": "prompts/08-enemy.md",
+        "initial_content_files": 142,
+        "uai": [
+          {
+            "run": "U258",
+            "build": 163,
+            "warmup": {
+              "total_tokens": 104037,
+              "cached_input_tokens": 96802,
+              "model_steps": 5,
+              "turn_calls": 4,
+              "seconds": 32.096
+            },
+            "cached_input_tokens": 2378166,
+            "uncached_input": 66936,
+            "output_tokens": 12655,
+            "total_tokens": 2457757,
+            "turn_calls": 43,
+            "model_steps": 44,
+            "seconds": 668.825,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U259",
+            "build": 163,
+            "warmup": {
+              "total_tokens": 84800,
+              "cached_input_tokens": 60621,
+              "model_steps": 4,
+              "turn_calls": 3,
+              "seconds": 25.104
+            },
+            "cached_input_tokens": 2350318,
+            "uncached_input": 79500,
+            "output_tokens": 13031,
+            "total_tokens": 2442849,
+            "turn_calls": 38,
+            "model_steps": 39,
+            "seconds": 640.171,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 2364242,
+          "uncached_input": 73218,
+          "output_tokens": 12843,
+          "total_tokens": 2450303,
+          "turn_calls": 40.5,
+          "model_steps": 41.5,
+          "seconds": 654.498,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M10",
+          "warmup": {
+            "total_tokens": 40390,
+            "cached_input_tokens": 39296,
+            "model_steps": 2,
+            "turn_calls": 1,
+            "seconds": 10.23
+          },
+          "cached_input_tokens": 3471902,
+          "uncached_input": 47038,
+          "output_tokens": 11556,
+          "total_tokens": 3530496,
+          "turn_calls": 71,
+          "model_steps": 72,
+          "seconds": 503.152,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 30.5961
+      }
+    ],
+    "total": {
+      "uai_mean": {
+        "cached_input_tokens": 13284844.5,
+        "uncached_input": 423731.0,
+        "output_tokens": 83022.5,
+        "total_tokens": 13791598.0,
+        "turn_calls": 238.0,
+        "model_steps": 246.0,
+        "seconds": 3924.0865,
+        "compactions": 0,
+        "compaction_tokens": 0
+      },
+      "mcp": {
+        "cached_input_tokens": 19935514,
+        "uncached_input": 337485,
+        "output_tokens": 81131,
+        "total_tokens": 20354130,
+        "turn_calls": 428,
+        "model_steps": 437,
+        "seconds": 3529.958,
+        "compactions": 0,
+        "compaction_tokens": 0
+      },
+      "token_saving_pct": 32.2418
+    }
+  },
+  "continuous": {
+    "warmup": {
+      "U263": {
+        "total_tokens": 102376,
+        "cached_input_tokens": 78896,
+        "model_steps": 5,
+        "turn_calls": 4,
+        "seconds": 29.031
+      },
+      "U264": {
+        "total_tokens": 101431,
+        "cached_input_tokens": 88909,
+        "model_steps": 5,
+        "turn_calls": 4,
+        "seconds": 25.508
+      },
+      "M11": {
+        "total_tokens": 40495,
+        "cached_input_tokens": 39296,
+        "model_steps": 2,
+        "turn_calls": 1,
+        "seconds": 22.477
+      }
+    },
+    "tasks": [
+      {
+        "seq": 1,
+        "task": "door",
+        "title": "Automatic double door",
+        "title_zh": "自动双开门",
+        "brief": "prompts/01-door.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 720345,
+            "uncached_input": 26531,
+            "output_tokens": 5551,
+            "total_tokens": 752427,
+            "turn_calls": 19,
+            "model_steps": 20,
+            "seconds": 275.944,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 584405,
+            "uncached_input": 24896,
+            "output_tokens": 4476,
+            "total_tokens": 613777,
+            "turn_calls": 16,
+            "model_steps": 17,
+            "seconds": 192.364,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 652375,
+          "uncached_input": 25713.5,
+          "output_tokens": 5013.5,
+          "total_tokens": 683102,
+          "turn_calls": 17.5,
+          "model_steps": 18.5,
+          "seconds": 234.154,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 1504048,
+          "uncached_input": 32842,
+          "output_tokens": 6238,
+          "total_tokens": 1543128,
+          "turn_calls": 35,
+          "model_steps": 36,
+          "seconds": 256.584,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 55.7326
+      },
+      {
+        "seq": 2,
+        "task": "material",
+        "title": "Animated Taiji",
+        "title_zh": "动态太极材质",
+        "brief": "prompts/02-material.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 709127,
+            "uncached_input": 14981,
+            "output_tokens": 3467,
+            "total_tokens": 727575,
+            "turn_calls": 12,
+            "model_steps": 13,
+            "seconds": 205.513,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 459238,
+            "uncached_input": 11341,
+            "output_tokens": 2629,
+            "total_tokens": 473208,
+            "turn_calls": 8,
+            "model_steps": 9,
+            "seconds": 120.293,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 584182.5,
+          "uncached_input": 13161,
+          "output_tokens": 3048,
+          "total_tokens": 600391.5,
+          "turn_calls": 10,
+          "model_steps": 11,
+          "seconds": 162.903,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 725384,
+          "uncached_input": 8844,
+          "output_tokens": 2819,
+          "total_tokens": 737047,
+          "turn_calls": 12,
+          "model_steps": 13,
+          "seconds": 123.965,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 18.5409
+      },
+      {
+        "seq": 3,
+        "task": "ui",
+        "title": "Dark skill tree",
+        "title_zh": "暗色技能树",
+        "brief": "prompts/03-ui.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 2036585,
+            "uncached_input": 28094,
+            "output_tokens": 10163,
+            "total_tokens": 2074842,
+            "turn_calls": 26,
+            "model_steps": 27,
+            "seconds": 557.983,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 1894936,
+            "uncached_input": 33194,
+            "output_tokens": 9241,
+            "total_tokens": 1937371,
+            "turn_calls": 26,
+            "model_steps": 27,
+            "seconds": 456.762,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 1965760.5,
+          "uncached_input": 30644,
+          "output_tokens": 9702,
+          "total_tokens": 2006106.5,
+          "turn_calls": 26,
+          "model_steps": 27,
+          "seconds": 507.3725,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 2751282,
+          "uncached_input": 26665,
+          "output_tokens": 9557,
+          "total_tokens": 2787504,
+          "turn_calls": 37,
+          "model_steps": 38,
+          "seconds": 342.716,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 28.0322
+      },
+      {
+        "seq": 4,
+        "task": "niagara",
+        "title": "Lightning orb",
+        "title_zh": "Niagara 雷电电球",
+        "brief": "prompts/04-niagara.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 1941850,
+            "uncached_input": 30277,
+            "output_tokens": 8747,
+            "total_tokens": 1980874,
+            "turn_calls": 18,
+            "model_steps": 19,
+            "seconds": 436.019,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 2368317,
+            "uncached_input": 31267,
+            "output_tokens": 9540,
+            "total_tokens": 2409124,
+            "turn_calls": 22,
+            "model_steps": 23,
+            "seconds": 369.891,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 2155083.5,
+          "uncached_input": 30772,
+          "output_tokens": 9143.5,
+          "total_tokens": 2194999,
+          "turn_calls": 20,
+          "model_steps": 21,
+          "seconds": 402.955,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 4815564,
+          "uncached_input": 33252,
+          "output_tokens": 10560,
+          "total_tokens": 4859376,
+          "turn_calls": 46,
+          "model_steps": 48,
+          "seconds": 465.055,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 54.8296
+      },
+      {
+        "seq": 5,
+        "task": "pcg",
+        "title": "Spline fence",
+        "title_zh": "PCG 样条栅栏",
+        "brief": "prompts/05-pcg.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 5394398,
+            "uncached_input": 34579,
+            "output_tokens": 9692,
+            "total_tokens": 5438669,
+            "turn_calls": 39,
+            "model_steps": 40,
+            "seconds": 487.619,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 3728890,
+            "uncached_input": 32050,
+            "output_tokens": 7192,
+            "total_tokens": 3768132,
+            "turn_calls": 27,
+            "model_steps": 28,
+            "seconds": 388.608,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 4561644,
+          "uncached_input": 33314.5,
+          "output_tokens": 8442,
+          "total_tokens": 4603400.5,
+          "turn_calls": 33,
+          "model_steps": 34,
+          "seconds": 438.1135,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 6833083,
+          "uncached_input": 30825,
+          "output_tokens": 9552,
+          "total_tokens": 6873460,
+          "turn_calls": 52,
+          "model_steps": 53,
+          "seconds": 469.077,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 33.0264
+      },
+      {
+        "seq": 6,
+        "task": "knight",
+        "title": "Knight movement and combat",
+        "title_zh": "骑士移动与连击",
+        "brief": "prompts/06-knight.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 6243432,
+            "uncached_input": 46475,
+            "output_tokens": 14288,
+            "total_tokens": 6304195,
+            "turn_calls": 35,
+            "model_steps": 36,
+            "seconds": 696.404,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 6873397,
+            "uncached_input": 50736,
+            "output_tokens": 13036,
+            "total_tokens": 6937169,
+            "turn_calls": 39,
+            "model_steps": 40,
+            "seconds": 619.153,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 6558414.5,
+          "uncached_input": 48605.5,
+          "output_tokens": 13662,
+          "total_tokens": 6620682,
+          "turn_calls": 37,
+          "model_steps": 38,
+          "seconds": 657.7785,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 9633200,
+          "uncached_input": 44859,
+          "output_tokens": 17566,
+          "total_tokens": 9695625,
+          "turn_calls": 57,
+          "model_steps": 58,
+          "seconds": 654.868,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 31.7147
+      },
+      {
+        "seq": 7,
+        "task": "whitebox",
+        "title": "Fortress stairway",
+        "title_zh": "城堡阶梯白盒",
+        "brief": "prompts/07-whitebox.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 4127873,
+            "uncached_input": 29222,
+            "output_tokens": 11609,
+            "total_tokens": 4168704,
+            "turn_calls": 19,
+            "model_steps": 20,
+            "seconds": 371.911,
+            "compactions": 0,
+            "compaction_tokens": 0
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 3987852,
+            "uncached_input": 29059,
+            "output_tokens": 10280,
+            "total_tokens": 4027191,
+            "turn_calls": 18,
+            "model_steps": 19,
+            "seconds": 395.432,
+            "compactions": 0,
+            "compaction_tokens": 0
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 4057862.5,
+          "uncached_input": 29140.5,
+          "output_tokens": 10944.5,
+          "total_tokens": 4097947.5,
+          "turn_calls": 18.5,
+          "model_steps": 19.5,
+          "seconds": 383.6715,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 4531458,
+          "uncached_input": 26738,
+          "output_tokens": 10396,
+          "total_tokens": 4568592,
+          "turn_calls": 22,
+          "model_steps": 23,
+          "seconds": 313.395,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 10.3017
+      },
+      {
+        "seq": 8,
+        "task": "enemy",
+        "title": "Ranged enemy",
+        "title_zh": "行为树远程敌人",
+        "brief": "prompts/08-enemy.md",
+        "uai": [
+          {
+            "run": "U263",
+            "build": 163,
+            "cached_input_tokens": 4184743,
+            "uncached_input": 42630,
+            "output_tokens": 11386,
+            "total_tokens": 4238759,
+            "turn_calls": 24,
+            "model_steps": 26,
+            "seconds": 443.863,
+            "compactions": 1,
+            "compaction_tokens": 246242
+          },
+          {
+            "run": "U264",
+            "build": 163,
+            "cached_input_tokens": 3894210,
+            "uncached_input": 39863,
+            "output_tokens": 10778,
+            "total_tokens": 3944851,
+            "turn_calls": 20,
+            "model_steps": 22,
+            "seconds": 407.944,
+            "compactions": 1,
+            "compaction_tokens": 246111
+          }
+        ],
+        "uai_mean": {
+          "cached_input_tokens": 4039476.5,
+          "uncached_input": 41246.5,
+          "output_tokens": 11082,
+          "total_tokens": 4091805,
+          "turn_calls": 22,
+          "model_steps": 24,
+          "seconds": 425.9035,
+          "compactions": 1,
+          "compaction_tokens": 246176.5
+        },
+        "mcp": {
+          "run": "M11",
+          "cached_input_tokens": 7586469,
+          "uncached_input": 24875,
+          "output_tokens": 11128,
+          "total_tokens": 7622472,
+          "turn_calls": 33,
+          "model_steps": 34,
+          "seconds": 426.905,
+          "compactions": 0,
+          "compaction_tokens": 0
+        },
+        "token_saving_pct": 46.3192
+      }
+    ],
+    "total": {
+      "uai_mean": {
+        "cached_input_tokens": 24574799.0,
+        "uncached_input": 252597.5,
+        "output_tokens": 71037.5,
+        "total_tokens": 24898434.0,
+        "turn_calls": 184.0,
+        "model_steps": 193.0,
+        "seconds": 3212.8515,
+        "compactions": 1,
+        "compaction_tokens": 246176.5
+      },
+      "mcp": {
+        "cached_input_tokens": 38380488,
+        "uncached_input": 228900,
+        "output_tokens": 77816,
+        "total_tokens": 38687204,
+        "turn_calls": 294,
+        "model_steps": 303,
+        "seconds": 3052.565,
+        "compactions": 0,
+        "compaction_tokens": 0
+      },
+      "token_saving_pct": 35.6417
+    },
+    "totals_by_session": {
+      "U263": {
+        "cached_input_tokens": 25358353,
+        "uncached_input": 252789,
+        "output_tokens": 74903,
+        "total_tokens": 25686045,
+        "turn_calls": 192,
+        "model_steps": 201,
+        "seconds": 3475.256,
+        "compactions": 1,
+        "compaction_tokens": 246242
+      },
+      "U264": {
+        "cached_input_tokens": 23791245,
+        "uncached_input": 252406,
+        "output_tokens": 67172,
+        "total_tokens": 24110823,
+        "turn_calls": 176,
+        "model_steps": 185,
+        "seconds": 2950.447,
+        "compactions": 1,
+        "compaction_tokens": 246111
+      }
+    }
+  }
+}

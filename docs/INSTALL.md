@@ -2,20 +2,20 @@
 
 # Install UAI on Windows · UE 5.9.0
 
-[Download the complete package](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) · [Other engine versions](UPGRADING.md) · [Home](../README.md)
+[Download the complete package](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) · [Home](../README.md)
 
-This guide pairs **plugin 0.7.0** with **SDK 0.8.0**. Use a Win64 development machine with Python 3.10+, Visual Studio C++ tools and the Windows SDK required by your Unreal build. Close the target editor before copying or building the plugin.
+This guide pairs **plugin 0.8.0** with **SDK 0.9.0**. Use a Win64 development machine with Python 3.10+, Visual Studio C++ tools and the Windows SDK required by your Unreal build. Close the target editor before copying or building the plugin.
 
 ## 1. Get the matching files
 
-Extract the [UAI ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.28/UAI-UE5.9.0-Win64-Source.zip) to a permanent folder outside your project. Open PowerShell where you see `UeAgentInterface`, `UeAgentInterfaceCMD`, `docs` and `skills`. The automatic GitHub source archives omit the plugin and SDK. If you prefer Git, use this checkout instead.
+Extract the [UAI ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) to a permanent folder outside your project. Open PowerShell where you see `UeAgentInterface`, `UeAgentInterfaceCMD`, `docs` and `skills`. The automatic GitHub source archives omit the plugin and SDK. If you prefer Git, use this checkout instead.
 
 ```powershell
-git clone --recurse-submodules --branch v2026.12.28 https://github.com/xianruiyang/UeAgentInterfacePak.git UAI-5.9
+git clone --recurse-submodules --branch v2026.12.29 https://github.com/xianruiyang/UeAgentInterfacePak.git UAI-5.9
 Set-Location UAI-5.9
 ```
 
-**Stock UE 5.9.0 is sufficient for the first build.** Check [feature-specific engine patches](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.28/EnginePatches/README.md) only if you need the listed editor behavior.
+**Stock UE 5.9.0 is sufficient for the first build.** Check [feature-specific engine patches](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.29/EnginePatches/README.md) only if you need the listed editor behavior.
 
 ## 2. Add the plugin and project configuration
 
@@ -75,7 +75,7 @@ Look for `ready` in the status report and `ok: true` in the summary. The default
 ## 5. Start working
 
 - **AI assistant** — [Install the two Codex skills](../skills/README.md) and open the project folder in Codex.
-- **Python** — See the [SDK example](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.28/README.md). Run your script with `python.exe $SDK run -- script.py` from the package folder.
+- **Python** — See the [SDK example](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.29/README.md). Run your script with `python.exe $SDK run -- script.py` from the package folder.
 - **Optional tools** — `python.exe $SDK install --with-animation` adds NumPy and SciPy. For MP4 recording put FFmpeg with libx264 and AAC, plus FFprobe, on PATH.
 
 ## If the first request fails
@@ -88,3 +88,12 @@ Look for `ready` in the status report and `ok: true` in the summary. The default
 | CLI command missing | Run the `cli --` command from step 4 or open a new terminal. |
 
 To remove this SDK environment and its launcher, run `python.exe $SDK uninstall` from the package directory.
+
+<details>
+<summary>Older projects on UE 5.6.1</summary>
+
+[Installation guide](https://github.com/xianruiyang/UeAgentInterfacePak/blob/ue5.6/docs/INSTALL.md) · [Matching source ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.25/UAI-UE5.6.1-Win64-Source.zip) · [Maintenance branch](https://github.com/xianruiyang/UeAgentInterfacePak/tree/ue5.6) · [Required engine patches](https://github.com/xianruiyang/UeAgentInterface/blob/ue5.6/EnginePatches/README.md)
+
+Build the required engine patches first. Use the plugin and SDK paired in that ZIP. This branch can receive fixes independently.
+
+</details>

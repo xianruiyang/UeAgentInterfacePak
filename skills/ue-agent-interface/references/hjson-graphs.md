@@ -4,27 +4,58 @@
 
 ## 材质图连线
 
-- 保留 `entry` 的 `candidate`。`d.add(properties=…)` 直接给字段值，手改草稿写到 `properties.<组>.<字段>.value`。本地保存后以 `at={"root":o,"file":"graph.hjson","key":["nodes",节点键]}` 查 `want="rules"` 一次取属性和引脚。动态口先写声明再查 `inputs`、`outputs`，新增输出可能改变主输出名。
-- 连线同蓝图，用 `d.add(row,key,links={"输入名":("源节点键","输出名")})`。已有节点含材质根填 `inputs.<输入名>.from={node:源键,pin:输出名}`，只接一条，`null` 断开。Custom 同时写 `custom_inputs`（不重名的字符串数组）、代码和接线。Custom 局部标识符用自定前缀，避开 HLSL 修饰符和内置名。编译出错直接改已有节点，按[逐包状态](hjson-recovery.md#提交与恢复)重交。
-材质 `inherited` 表示沿用父级资源。材质函数的 `not_applicable` 不能证明使用方编译。
+新建 `o=w.open(包名,"Material")`，入口 `m=c.draft(o)`。已有的根节点和属性按草稿原键改，改属性填 `m.root["properties"][组][字段]["value"]`。新节点与连线一次提交。布局可省，需排布时直接给节点填 `x,y` 整数。
+
+```python
+f = "graph.hjson"
+d = c.draft(o, f)
+rows = w.addable(o, "nodes", names, file=f)
+# entry 用于写入。看行上的 inputs 和 outputs 选择初始端口。
+print(uai.brief(rows))
+node = d.add(rows[i], key, properties={group:{field:value}}, links={pin:(src,out)})
+d.root["nodes"]["Material"]["inputs"][output]["from"] = {"node":key,"pin":port}
+d.save()
+m.save()
+print(uai.brief(w.check(c.asset.apply([o]))))
+```
+
+- 输入只接一条，`null` 断开。输出取该节点返回的名字，单输出也可能有专名。Custom 用 `node["custom_inputs"]` 声明不重名的字符串列表，名字与 Code、输入连线一致。局部标识符避开 HLSL 内置名。函数、缺少引脚提示或改过动态口时查草稿规则。
+- 不清楚组名、默认值或引脚时先 `d.save()`，同批按节点取 `uai.brief(w.rules(o,["nodes",key],file=f))`。保留 candidate。编译看 `readback[].result.compile_status`，重开按实际键核对，`inherited` 沿用父资源，函数 `not_applicable` 不能证明使用方编译。错误时改原稿[续交](hjson-recovery.md#提交与恢复)。
+- 成品用[单资产预览](asset-preview.md#打开与收尾)直接拍摄。多机位共用一个会话，无需为此另建场景。
 
 ## 材质实例
 
-同一着色只改参数，复用父材质。填线性 RGBA；参数和类型以草稿为准。多件各存草稿，再一起提交。
+[批量改色和调参](hjson-create.md#材质实例)
 
-```python
-parent = "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"  # UE 基础纯色
-o = c.asset.open(at=实例包, create={"type":"材质实例","inputs":{"parent":parent}}).raise_for_error()
-d = c.draft(o)
-d.root["parameters"]["Color"].update(value=rgba, authored_override=True)
-d.save()
-```
+## Niagara 选材与返修
+
+已知目标和改法时直接看[发射器与模块](#niagara-发射器与模块)或[材质实例](hjson-create.md#材质实例)。选表现方式或找课程示例时看[知识来源](verification-and-knowledge.md#知识来源)。查当前项目时按问题选入口。
+
+- **能借哪部分**　用 `c.asset.find` 在相关目录找候选，[缩略图](asset-browser.md)筛外形。可用 `c.asset.relations(对象路径, input={"direction":"both","relation_kinds":["hard","soft"]})` 缩小范围，再从调用方组件、System 实例、Renderer 绑定和材质槽查实际用途。按证据指出能借的部分、可调项和未核实的依赖。只改当前效果时，核对[复制](project-and-import.md#特殊创建)后仍共享的依赖。缺合适素材可自制所需网格或通道图，再用[外部导入](project-and-import.md#项目设置与外部来源)。
+- **改了没反应**　从实际 Renderer 的 `bindings` 反查属性。在模块行或具体绑定的 `at` 用 `c.asset.find(at=位置,want="relations")`，按 `items[].via` 的 `reads`、`writes` 和实例键追读写。保留 `unexamined`，静态关系只提示可能路径。结合阶段顺序和[当前生效分支](hjson-recovery.md#核实字段)，查后写覆盖、组件传参、材质实例与最终接线。只查到草稿时不要断言运行值。
+- **改了但观感不对**　单资产看[预览](asset-preview.md)，沿途事件用适用的 [Continuous](preview-capture.md#选择时间推进方式) 并核对实际模拟年龄。依赖游戏输入时遵守 [PIE 边界](../SKILL.md#共用边界)。复用已有原帧[同步对照](video.md#录制-mp4-和同步对照)，看差异出现前后和需要保留的部分。关掉驱动发射器可能连带改变下游，不能据此把画面差异全归给它的绘制。
 
 ## Niagara 发射器与模块
 
-- 用 `c.asset.find(at={"folder":"/Niagara"},where={"kind":"NiagaraEmitter"})` 找发射器，按需换目录。`effect.hjson` 的 `emitters` 按实例名填 `{source: 已保存发射器路径, enabled: true}`。提交重开后，`stages` 和各阶段的 `modules` 都按键取值，遍历用 `.items()`。在 `["stages",阶段键,"modules"]` 用 `w.addable`，再用 `m=d.add(row)`，脚本路径自动带入。按需填 `m["index"]` 和 `m["inputs"]`。
-- 模块的 `inputs` 查 `want="rules"`，按 `payload["items"]` 中的 `name` 取行。有 `entry` 才套模板，枚举看 `candidates`。草稿保存后能预查新增模块，`preview` 仅为预览。提交后用 `source="ue"` 读一组 `effective` 和 `source`，范围大用 `text`。模板、`stored`、`unverified` 都不能证明生效。删项用 `$delete: true`。渲染器条目提供 `type` 和 `bindings`，绑定写 `bindings.<绑定名>.from`，查 `rule.bindings`。
-- 编译看系统提交回执的 `result.compile_status`，独立发射器的 `not_applicable` 不代表使用方。要验 Stack 时直接看 `uai.brief(c.content_graph.diagnostics(target=资产路径))` 的 `niagara_stack` 覆盖与诊断。只在缺证据时补查。
+- 新建 `o=w.open(包名,"NiagaraSystem")`。用 `w.check(c.asset.find(at={"folder":目录},where={"kind":"NiagaraEmitter"},text=词))` 从工程或 `/Niagara` 找源，取 `items[].at.root`。`d=c.draft(o,"effect.hjson")`，写 `d.root["emitters"][实例名]={"source":源路径,"enabled":True}`。保存、提交后重开。按实例、阶段和模块键定位，`stages`、`modules` 都是字典。
+- 同一文件复用 `d`。新增用 `k=["stages",阶段键,"modules"]`、`rows=w.addable(o,k,names,file="effect.hjson")`、`m=d.add(row)`。候选含目标路径，换实例或阶段要在新位置查。已有模块直接取 `m=d.root["stages"][阶段键]["modules"][模块键]`。改值只填所需输入，删除用 `$delete:true`。
+
+先从同一份 `d.root` 取所需阶段、模块与渲染器键，边查边组装一批。无依赖的包合并提交。结构确定后把同类输入的查询放进同一脚本，按返回键和可见条件写。无需逐层打印实例、逐个试名。
+
+```python
+# 在 d.save() 之后。targets 为实际 (阶段键, 模块键) 的非空列表，wanted 为所需名称集合，未知时用空集
+paths = [["stages", st, "modules", mod, "inputs"] for st, mod in targets]
+for pair, q in zip(targets, w.rules(o, paths, file="effect.hjson", all_pages=True)):
+    fields = {r["name"]:r for r in q["items"]}
+    selected = [r for n, r in fields.items() if n in wanted]
+    print(pair, uai.brief(selected) if selected else list(fields))
+```
+
+单条也可 `uai.brief(fields[n])`。原名含空格和命名空间。`entry` 给出填法，`visible` 或 `editable` 为 false 时按条件和 `candidates` 修改开关、保存草稿后再查。提交后对关键位置合查 `source="ue"`，读 `effective` 与 `source`。草稿、存值或未验证结果不能证明生效。
+
+渲染器在 `emitters/实例名/renderers/键`（独立发射器从 renderers 开始）。查该键下 `properties` 得 `rule["fields"]`，它是 **组名 → 原字段名列表**。用 `uai.brief(q)` 看组内字段。材质等资源槽新旧同写 `properties.<组>.<字段>.value`，核实材质用途。粒子属性走 `rule.bindings`，写 `bindings.<绑定名>.from`。
+
+系统编译看 `readback[].result.compile_status`，独立发射器的 `not_applicable` 不证明使用方。验 Stack 看 `uai.brief(c.content_graph.diagnostics(target=资产路径))` 中的 `niagara_stack`。按实际触发方式用[预览](asset-preview.md)或 [PIE](pie.md) 观察，定位不生效见[选材与返修](#niagara-选材与返修)。
 
 ## 行为树与 EQS
 
@@ -40,8 +71,11 @@ d.save()
 
 ## PCG 图与生成
 
-在 `graph.hjson` 的 `nodes` 查模板，`d.add(row,键)` 后 `d.save()`。对 `["nodes",键]` 查 `want="rules"`，一次取 `rule.fields` 和常用引脚 `rule.inputs`、`rule.outputs`。追加 `inputs` 或 `outputs` 查全名，再追加引脚名查 `allowed_types` 与多连能力。改设置后可重查，无需先提交空图。按 UE 编辑器直连，确认需要转换或过滤时 UAI 自动插入原生节点，重开按实际链路编辑。单连用 `links={输入名:(源键,输出名)}` 或 `inputs.<名>.from={node,pin}`，多连写 `from` 数组。结构沿 `value.fields` 或 `value.owned_object.properties` 填。生成组件与宿主根的 Mobility 要兼容。完整关卡里组件的 `rule.state.pcg` 是填写模板。绑定写 `state.pcg.graph.path`（图对象完整路径），现值读组件草稿。
-编辑宿主输入后，关卡提交会等待符合原生自动重生条件的组件。只在需要主动重生时用 `c.editor.session("pcg_generation","pcg-component:"+组件对象路径,"policy:pcg-generation:generate/v1",{})`。用 `c.pcg.generated_spatial_data_read(地图对象路径,{},{})` 查状态和图输出。生成组件范围用 `c.world.scene_context(input={"targets":[宿主对象路径]})`，形状看视口。修改源输入，不编辑托管结果。实例或样条网格优先用已启用相应用途的材质或自有副本，避免 UE 自动改动外部材质。保存前核对脏资源。
+同一脚本用 `w.addable(o,"nodes",names,file="graph.hjson")` 批查、`d.add(row,键)`、`d.save()`。每种节点选一个键，`q={k:w.rules(o,["nodes",k],file="graph.hjson") for k in keys}`，只打印 `uai.brief(q)` 看字段和端口。追加 `"properties",组名` 查原型，按需读原值。细查引脚追加 inputs/outputs、引脚名，改设置后可直接重查。
+
+- 结构沿 `value.fields` 或 `value.owned_object.properties`。单连用 `links={输入名:(源键,输出名)}` 或 `inputs.<名>.from={node,pin}`，多连用 from 数组。按编辑器直连，UAI 按需插入原生转换或过滤节点，重开核实实际链路。
+- [宿主](level-edit.md#直接编辑分片)的根与生成组件 Mobility 要兼容。完整关卡的组件 `rule.state.pcg` 给模板，绑定填 `state.pcg.graph.path` 图对象完整路径。实例或样条网格用启用对应用途的材质或自有副本，检查 dirty，避免改动外部材质。已有网格满足要求可直接引用。仅自建网格才查[生成独立网格](scene-modeling.md#基础体)。
+- 编辑输入，关卡提交会等符合条件的原生自动重生。仅需主动触发时用 `c.editor.session("pcg_generation","pcg-component:"+组件对象路径,"policy:pcg-generation:generate/v1",{})`。用 `c.pcg.generated_spatial_data_read(地图对象路径,{},{})` 查图输出。取该 `component_path.rsplit(".",1)[0]` 作宿主路径，用 `c.world.scene_context(input={"targets":[宿主路径]})` 查几何。逐种输入在同一循环留读回、取景、汇总数量和范围差，再合看。先验边界和常规输入，改动稳定后批量验收。分别统计采样点、实例与组件。只改输入。
 
 ## 动画蓝图
 

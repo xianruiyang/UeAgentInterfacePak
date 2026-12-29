@@ -2,50 +2,46 @@
 
 ## 连续 SDK 操作与环境
 
-项目根或子目录用 `py <脚本>`，缺少绑定查[环境](sdk-environment.md)。同一次制作共用简短入口，按任务切换目录。临时脚本宜用 `make_用途.py`，避免遮蔽 Python 模块。
+工程内脚本用 `py -P tmp/job.py`（3.11+，3.10 或同目录导入省 -P）。现场按需查 `c.world.summary()`、`c.editor.open_assets()`、`c.editor.dirty_resources()`。已有业务调用无需探活。外部制图脚本按其依赖选择环境，SDK 不自带 Pillow。
 
 ```python
 import uai
 with uai.connect_project() as c:
-    w = c.work("tmp/my_task")  # 不留回执可用 c.work()
-    o = w.open(target, save="asset")  # 已有资产，返回实际草稿目录
-    rows = w.addable(o, key, names, file=filename, save="parts")
-    pending = [r for r in rows if "entry" not in r or r.get("needs") or r.get("choose")]
-    if pending:
-        print(uai.brief(pending))
-    # 已确认的行在此继续 d.add、填值和连线。引脚未知时只看对应行的 uai.brief。
+    w = c.work("tmp/session")
+    o = w.open(package, save="asset")  # 新建传 package, 类名, 输入字典
+    d = c.draft(o)                    # 可再传文件名或命中行
+    # 编辑 d.root，同文件合并修改
+    d.save()                          # 仅本地
+    print(uai.brief(w.check(c.asset.apply([o]))))
 ```
 
-新建用 `o=w.open(新包名,类名或显示名,输入字典)`，无输入省略第三项。成员用 `w.addable(o,key,names)` 自动翻页，子文件加 `file=`。按[新建与定位](hjson-create.md#新建与定位)处理未决项。预览、特殊工厂和原始查询仍用 `c.asset`。
+**取结构直接 `print(uai.brief(d))`，不要先打印整份文件**。同处新增用 `rows=w.addable(o,集合,名称列表,file=文件名)`。按序核对 entry、needs、choose。用 `d=c.draft(o,row)`，同文件复用，`d.add(row,键,properties={组:{字段:值}},values={引脚:值},links={输入:(源键,输出)})`。唯一归属可省 file。字段不明只查 `w.rules(o,键路径或路径列表,file=文件名)`。候选和规则直接传 `uai.brief`。
 
-`p=w.check(result,save="名")` 返回公开 payload，失败抛原异常。`open/check/addable` 自动提示冲突、警告和未查范围，详见本次 `w.notices`。运行句柄与产物取原 Result。跨脚本或留证才传 `save`，同目录用 `w.read("asset")["draft"]`、`w.read("parts")`，其他 JSON 用 `w.save(名,值)`。遗忘时只定位当前目录的 `uai.<名>.json` 和入口脚本。验证看实际读回。
-
-先列这次要决定的值。需要几种新对象时，同一脚本循环 `w.open`，各取代表项和所需字段。已知组或字段名时直接查到该层。多个对象有相同定义时复用模板，各自核实目标、可编辑性和结果。不要在查到每一层键、每个对象或每条连线后都返回。修改后只重跑受影响步骤。仅验证连接用 `c.probe()`，`connection_state` 是本地状态。
-
-Codex 调用时，外层 cell 与里面的进程分别计时。复用下面的函数时，长任务每次调用首行都带同一 pragma。默认等待，已有独立工作才考虑提前返回。提前返回用一次长 `functions.wait`，完成前新写的 store 不可用。SDK 的 `io_timeout_seconds` 只控制通信。
+用 Codex 时将脚本执行和看图合在同次调用，长任务首行 `// @exec: {"yield_time_ms":120000}`。可复用以下函数，cmd 末步运行目标脚本，images 只给当次成功后要看的新文件绝对路径。
 
 ```js
-// @exec: {"yield_time_ms":120000}
-store('ueRun', `async cmd=>{
- let r=await tools.exec_command({cmd,yield_time_ms:30000})
- while(r.session_id){
-   text([r.session_id,r.output])
-   r=await tools.write_stdin({session_id:r.session_id,chars:'',yield_time_ms:90000})
- }
- text([r.exit_code,r.output])
-}`)
-await eval(load('ueRun'))(cmd)
+async function run(cmd, images=[]) {
+  let r=await tools.exec_command({cmd,yield_time_ms:30000})
+  while(r.session_id){
+    text([r.session_id,r.output])
+    r=await tools.write_stdin({session_id:r.session_id,chars:"",yield_time_ms:90000})
+  }
+  text([r.exit_code,r.output])
+  if(r.exit_code===0) for(const path of images) image((await tools.view_image({path})).image_url)
+}
 ```
-
-优先调 SDK 方法。`client.execute(name, params)` 用精确指令名，如 `query.command.search`。名称取自 `client.query.command_search(intent).raise_for_error().payload["commands"]`。
 
 ## Result 与文件产物
 
-消费 `result.ok/payload/error`；失败时保留具体诊断，停止依赖失败结果的步骤。
-`raise_for_error()` 只检查顶层 `ok`，不替代领域完成或清理判断。
-直接用 Result 时，`ok=True` 也看 `uai.brief(result)` 中的冲突和警告。
-警告不等于操作失败，不因此自动重试已经成功的写入。
-完整公开 payload 按需存任务文件，在执行脚本内一次输出下一判断需要的状态、诊断和产物路径。
-摘要已覆盖判断时直接消费；缺字段或出现异常再定向读原结果，不反复用全文搜索重建同一份摘要。
+`p=w.check(result,save="名")` 返回 payload，失败抛错。逐项看业务状态及 `w.notices`，原值在 Result 的 `ok/payload/error`。跨脚本用 `w.read("asset")["draft"]` 取目录，`w.save(名,值)` 存 JSON。按返回句柄[保存文件](sdk-artifacts.md)或[等待完成](sdk-operations.md)。超时、断连、报告落盘失败先查实际结果，复用回执恢复，勿重放写入。
 
-返回文件用[落盘](sdk-artifacts.md)，返回 `result.operation` 用[等待、关闭和恢复](sdk-operations.md)，需要项目机器收据才用[单命令 runner](sdk-environment.md#项目单命令-runner)。
+## 同次续读
+
+用[上面的调用方式](#连续-sdk-操作与环境)保存和复用 run。若外层提前返回，用 `functions.wait` 续读，进程返回 session_id 则由 run 在本次调用内等到退出。
+
+## 按需查阅
+
+- [环境与 runner](sdk-environment.md) · [Editor 启停](editor-lifecycle.md) · [验证与知识](verification-and-knowledge.md) · [冲突或部分提交](hjson-recovery.md)
+- [导入与设置](project-and-import.md) · [Fab](fab.md) · [缩略图](asset-browser.md) · [骨轨与换手](motion-hjson.md) · [穿插](motion-checks.md#骨骼动画网格自穿插)
+- [阶段切换](scene-creation.md#阶段隐藏停用与恢复) · [视口](scene-view.md#形成目标画面) · [模拟时间与原帧](preview-capture.md) · [多片对照与离线测量](video.md)
+- 多份原始结果或草稿可用 `uai.brief({"标签":r, "另一项":d})` 合看。摘要用于定位，实际检查用原结果。`c.probe()` 只返回 bool。`io_timeout_seconds` 控制通信等待。
