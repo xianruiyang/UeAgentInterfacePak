@@ -4,7 +4,7 @@
 
 与 UE 5.9 官方 MCP 相比，**独立八题合计节省 6,562,532 Token（32.24%），连续八题节省 13,788,770 Token（35.64%）**。两组都计入揭题后的全部缓存输入。
 
-[题目与成品](#tasks) · [用量与耗时](#costs) · [测试方法](#method)
+[各题降幅](#tasks) · [题目与成品](#demos) · [用量与耗时](#costs) · [测试方法](#method)
 
 [首页](../../README.zh-CN.md) · [基础资源](INPUTS.zh-CN.md) · [文件清单](inputs.txt) · [48 条测量记录](runs.csv) · [统计与预热](results.json)
 
@@ -18,7 +18,22 @@ UAI 组通过 SDK 打开、查询和提交 HJSON 草稿。模型可以在本地�
 
 ## 八道题的题目、素材与成品
 
-[01 自动双开门](#case-01) · [02 动态太极材质](#case-02) · [03 暗色技能树](#case-03) · [04 法阵、雷电球与碰撞放电](#case-04) · [05 样条栅栏](#case-05) · [06 可操控骑士与连击](#case-06) · [07 城堡阶梯白盒](#case-07) · [08 行为树远程敌人](#case-08)
+点题名跳到下方的题目和成品，点百分比看该题的用量、调用次数和耗时。
+
+| 题目 | 独立测试 | 连续测试 |
+|:---|:---:|:---:|
+| [**01 自动双开门**](#case-01) | [![](savings/01-independent.svg) **↓19.26%**](prompts/01-door.zh-CN.md#numbers) | [![](savings/01-continuous.svg) **↓55.73%**](prompts/01-door.zh-CN.md#numbers) |
+| [**02 动态太极材质**](#case-02) | [![](savings/02-independent.svg) **↓28.78%**](prompts/02-material.zh-CN.md#numbers) | [![](savings/02-continuous.svg) **↓18.54%**](prompts/02-material.zh-CN.md#numbers) |
+| [**03 技能树界面**](#case-03) | [![](savings/03-independent.svg) **↓41.09%**](prompts/03-ui.zh-CN.md#numbers) | [![](savings/03-continuous.svg) **↓28.03%**](prompts/03-ui.zh-CN.md#numbers) |
+| [**04 Niagara 雷电球**](#case-04) | [![](savings/04-independent.svg) **↓28.92%**](prompts/04-niagara.zh-CN.md#numbers) | [![](savings/04-continuous.svg) **↓54.83%**](prompts/04-niagara.zh-CN.md#numbers) |
+| [**05 PCG 样条栅栏**](#case-05) | [![](savings/05-independent.svg) **↓36.22%**](prompts/05-pcg.zh-CN.md#numbers) | [![](savings/05-continuous.svg) **↓33.03%**](prompts/05-pcg.zh-CN.md#numbers) |
+| [**06 骑士移动与连击**](#case-06) | [![](savings/06-independent.svg) **↓37.98%**](prompts/06-knight.zh-CN.md#numbers) | [![](savings/06-continuous.svg) **↓31.71%**](prompts/06-knight.zh-CN.md#numbers) |
+| [**07 城堡阶梯白盒**](#case-07) | [![](savings/07-independent.svg) **↑0.97%**](prompts/07-whitebox.zh-CN.md#numbers) | [![](savings/07-continuous.svg) **↓10.30%**](prompts/07-whitebox.zh-CN.md#numbers) |
+| [**08 行为树远程敌人**](#case-08) | [![](savings/08-independent.svg) **↓30.60%**](prompts/08-enemy.zh-CN.md#numbers) | [![](savings/08-continuous.svg) **↓46.32%**](prompts/08-enemy.zh-CN.md#numbers) |
+
+*↓ 比 UE 5.9 官方 MCP 少用，↑ 多用。灰条全长代表 60% 的变化。*
+
+<a id="demos"></a>
 
 下方展示 UAI 连续完成八题时的其中一轮成品，编号为 U264。只有太极材质、技能树、城堡白盒三题提供了原图，其余题从工程资源开始。后面的[统计表](#costs)汇总了多轮数据。
 
@@ -177,7 +192,7 @@ UAI 组通过 SDK 打开、查询和提交 HJSON 草稿。模型可以在本地�
 | [01 自动双开门](prompts/01-door.zh-CN.md) | 977,090 | 1,210,116 | −19.26% | 20.5 / 29 | 345.1 / 254.2 |
 | [02 动态太极材质](prompts/02-material.zh-CN.md) | 632,543.5 | 888,093 | −28.78% | 13 / 25 | 269.2 / 207.6 |
 | [03 暗色技能树](prompts/03-ui.zh-CN.md) | 1,856,660 | 3,151,468 | −41.09% | 33 / 59 | 570.4 / 552.5 |
-| [04 Niagara 雷电电球](prompts/04-niagara.zh-CN.md) | 1,751,954 | 2,464,646 | −28.92% | 28.5 / 52 | 469.6 / 516.9 |
+| [04 Niagara 雷电球](prompts/04-niagara.zh-CN.md) | 1,751,954 | 2,464,646 | −28.92% | 28.5 / 52 | 469.6 / 516.9 |
 | [05 PCG 样条栅栏](prompts/05-pcg.zh-CN.md) | 1,841,485 | 2,887,442 | −36.22% | 34 / 71 | 384.2 / 456.9 |
 | [06 骑士移动与连击](prompts/06-knight.zh-CN.md) | 3,185,217.5 | 5,136,088 | −37.98% | 44.5 / 89 | 714.6 / 707.7 |
 | [07 城堡阶梯白盒](prompts/07-whitebox.zh-CN.md) | 1,096,345 | 1,085,781 | +0.97% | 24 / 32 | 516.6 / 331.0 |
@@ -193,7 +208,7 @@ UAI 组通过 SDK 打开、查询和提交 HJSON 草稿。模型可以在本地�
 | [01 自动双开门](prompts/01-door.zh-CN.md) | 683,102 | 1,543,128 | −55.73% | 17.5 / 35 | 234.2 / 256.6 |
 | [02 动态太极材质](prompts/02-material.zh-CN.md) | 600,391.5 | 737,047 | −18.54% | 10 / 12 | 162.9 / 124.0 |
 | [03 暗色技能树](prompts/03-ui.zh-CN.md) | 2,006,106.5 | 2,787,504 | −28.03% | 26 / 37 | 507.4 / 342.7 |
-| [04 Niagara 雷电电球](prompts/04-niagara.zh-CN.md) | 2,194,999 | 4,859,376 | −54.83% | 20 / 46 | 403.0 / 465.1 |
+| [04 Niagara 雷电球](prompts/04-niagara.zh-CN.md) | 2,194,999 | 4,859,376 | −54.83% | 20 / 46 | 403.0 / 465.1 |
 | [05 PCG 样条栅栏](prompts/05-pcg.zh-CN.md) | 4,603,400.5 | 6,873,460 | −33.03% | 33 / 52 | 438.1 / 469.1 |
 | [06 骑士移动与连击](prompts/06-knight.zh-CN.md) | 6,620,682 | 9,695,625 | −31.71% | 37 / 57 | 657.8 / 654.9 |
 | [07 城堡阶梯白盒](prompts/07-whitebox.zh-CN.md) | 4,097,947.5 | 4,568,592 | −10.30% | 18.5 / 22 | 383.7 / 313.4 |

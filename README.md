@@ -3,12 +3,33 @@
 # ![UAI · HJSON for Unreal Engine](docs/images/uai.svg)
 
 <p align="center">
-  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>Download for UE&nbsp;5.9</strong></a>　<a href="docs/INSTALL.md">Install</a>　<a href="#showcase">Showcase</a>　<a href="docs/benchmarks/README.md">Benchmarks</a>　<a href="docs/releases/2026-12-29.md">Release&nbsp;notes</a>
+  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>Download for UE&nbsp;5.9</strong></a>　<a href="docs/INSTALL.md">Install</a>　<a href="#showcase">Showcase</a>　<a href="#by-task">8 tasks</a>　<a href="docs/releases/2026-12-29.md">Release&nbsp;notes</a>
 </p>
 
 AI agents use [one HJSON workflow](#workflow) to edit Blueprints, materials, Niagara effects and levels.
 
-[![UAI used 32.24% fewer tokens across eight independent tasks and 35.64% fewer in sequence than the official UE 5.9 MCP, including all cached input](docs/benchmarks/token-savings.svg)](docs/benchmarks/README.md#costs)
+[![UAI used 32.24% fewer tokens across eight independent tasks and 35.64% fewer in sequence than the official UE 5.9 MCP, including all cached input](docs/benchmarks/token-savings.svg)](docs/benchmarks/README.md#tasks)
+
+<a id="by-task"></a>
+
+## Token savings by task
+
+**[See all eight tasks and demos →](docs/benchmarks/README.md#demos)** · [Token counts and time](docs/benchmarks/README.md#costs) · [Test method](docs/benchmarks/README.md#method)
+
+Select a task to see its brief, inputs and result. Select a percentage for token counts, tool calls and time.
+
+| Task | Fresh start | In sequence |
+|:---|:---:|:---:|
+| [**01 Double door**](docs/benchmarks/prompts/01-door.md) | [![](docs/benchmarks/savings/01-independent.svg) **↓19.26%**](docs/benchmarks/prompts/01-door.md#numbers) | [![](docs/benchmarks/savings/01-continuous.svg) **↓55.73%**](docs/benchmarks/prompts/01-door.md#numbers) |
+| [**02 Taiji material**](docs/benchmarks/prompts/02-material.md) | [![](docs/benchmarks/savings/02-independent.svg) **↓28.78%**](docs/benchmarks/prompts/02-material.md#numbers) | [![](docs/benchmarks/savings/02-continuous.svg) **↓18.54%**](docs/benchmarks/prompts/02-material.md#numbers) |
+| [**03 Skill tree UI**](docs/benchmarks/prompts/03-ui.md) | [![](docs/benchmarks/savings/03-independent.svg) **↓41.09%**](docs/benchmarks/prompts/03-ui.md#numbers) | [![](docs/benchmarks/savings/03-continuous.svg) **↓28.03%**](docs/benchmarks/prompts/03-ui.md#numbers) |
+| [**04 Niagara orb**](docs/benchmarks/prompts/04-niagara.md) | [![](docs/benchmarks/savings/04-independent.svg) **↓28.92%**](docs/benchmarks/prompts/04-niagara.md#numbers) | [![](docs/benchmarks/savings/04-continuous.svg) **↓54.83%**](docs/benchmarks/prompts/04-niagara.md#numbers) |
+| [**05 PCG fence**](docs/benchmarks/prompts/05-pcg.md) | [![](docs/benchmarks/savings/05-independent.svg) **↓36.22%**](docs/benchmarks/prompts/05-pcg.md#numbers) | [![](docs/benchmarks/savings/05-continuous.svg) **↓33.03%**](docs/benchmarks/prompts/05-pcg.md#numbers) |
+| [**06 Knight combat**](docs/benchmarks/prompts/06-knight.md) | [![](docs/benchmarks/savings/06-independent.svg) **↓37.98%**](docs/benchmarks/prompts/06-knight.md#numbers) | [![](docs/benchmarks/savings/06-continuous.svg) **↓31.71%**](docs/benchmarks/prompts/06-knight.md#numbers) |
+| [**07 Level blockout**](docs/benchmarks/prompts/07-whitebox.md) | [![](docs/benchmarks/savings/07-independent.svg) **↑0.97%**](docs/benchmarks/prompts/07-whitebox.md#numbers) | [![](docs/benchmarks/savings/07-continuous.svg) **↓10.30%**](docs/benchmarks/prompts/07-whitebox.md#numbers) |
+| [**08 Ranged enemy**](docs/benchmarks/prompts/08-enemy.md) | [![](docs/benchmarks/savings/08-independent.svg) **↓30.60%**](docs/benchmarks/prompts/08-enemy.md#numbers) | [![](docs/benchmarks/savings/08-continuous.svg) **↓46.32%**](docs/benchmarks/prompts/08-enemy.md#numbers) |
+
+*↓ Fewer tokens than the official UE 5.9 MCP. ↑ More tokens. Each full track represents a 60% change.*
 
 <details>
 <summary>6.56 million and 13.79 million tokens saved. See the totals, sample sizes and elapsed time.</summary>
@@ -22,7 +43,7 @@ The eight tasks cover Blueprint interactions, procedural materials, UI, Niagara,
 
 Each row compares the mean of two accepted UAI runs with one MCP run after warm-up. UAI took longer in both modes. Most of the reduction came from cached input, so the percentages measure token volume and do not predict the bill.
 
-[Results by task](docs/benchmarks/README.md#costs) · [Test method](docs/benchmarks/README.md#method) · [Starting assets](docs/benchmarks/INPUTS.md) · [Run data](docs/benchmarks/runs.csv)
+[Starting assets](docs/benchmarks/INPUTS.md) · [All 48 measurements](docs/benchmarks/runs.csv)
 
 </details>
 

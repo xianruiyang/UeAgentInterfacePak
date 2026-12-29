@@ -3,12 +3,33 @@
 # ![UAI · 用 HJSON 编辑 Unreal Engine 资产](docs/images/uai.zh-CN.svg)
 
 <p align="center">
-  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>下载 UE 5.9 源码</strong></a>　<a href="docs/INSTALL.zh-CN.md">安装</a>　<a href="#showcase">作品</a>　<a href="docs/benchmarks/README.zh-CN.md">实测</a>　<a href="docs/releases/2026-12-29.zh-CN.md">更新</a>
+  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>下载 UE 5.9 源码</strong></a>　<a href="docs/INSTALL.zh-CN.md">安装</a>　<a href="#showcase">作品</a>　<a href="#by-task">八题实测</a>　<a href="docs/releases/2026-12-29.zh-CN.md">更新</a>
 </p>
 
 AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara 特效和关卡，按需读取，批量提交。
 
-[![与 UE 5.9 官方 MCP 相比，UAI 独立八题合计少用 32.24% Token，连续八题少用 35.64%，均含全部缓存输入](docs/benchmarks/token-savings.zh-CN.svg)](docs/benchmarks/README.zh-CN.md#costs)
+[![与 UE 5.9 官方 MCP 相比，UAI 独立八题合计少用 32.24% Token，连续八题少用 35.64%，均含全部缓存输入](docs/benchmarks/token-savings.zh-CN.svg)](docs/benchmarks/README.zh-CN.md#tasks)
+
+<a id="by-task"></a>
+
+## 八道题各省了多少 Token？
+
+**[查看八题素材与成品动图 →](docs/benchmarks/README.zh-CN.md#demos)** · [用量与耗时](docs/benchmarks/README.zh-CN.md#costs) · [测试方法](docs/benchmarks/README.zh-CN.md#method)
+
+点题名看要求、素材和成品，点百分比看该题的 Token 用量、调用次数和耗时。
+
+| 题目 | 独立测试 | 连续测试 |
+|:---|:---:|:---:|
+| [**01 自动双开门**](docs/benchmarks/prompts/01-door.zh-CN.md) | [![](docs/benchmarks/savings/01-independent.svg) **↓19.26%**](docs/benchmarks/prompts/01-door.zh-CN.md#numbers) | [![](docs/benchmarks/savings/01-continuous.svg) **↓55.73%**](docs/benchmarks/prompts/01-door.zh-CN.md#numbers) |
+| [**02 动态太极材质**](docs/benchmarks/prompts/02-material.zh-CN.md) | [![](docs/benchmarks/savings/02-independent.svg) **↓28.78%**](docs/benchmarks/prompts/02-material.zh-CN.md#numbers) | [![](docs/benchmarks/savings/02-continuous.svg) **↓18.54%**](docs/benchmarks/prompts/02-material.zh-CN.md#numbers) |
+| [**03 技能树界面**](docs/benchmarks/prompts/03-ui.zh-CN.md) | [![](docs/benchmarks/savings/03-independent.svg) **↓41.09%**](docs/benchmarks/prompts/03-ui.zh-CN.md#numbers) | [![](docs/benchmarks/savings/03-continuous.svg) **↓28.03%**](docs/benchmarks/prompts/03-ui.zh-CN.md#numbers) |
+| [**04 Niagara 雷电球**](docs/benchmarks/prompts/04-niagara.zh-CN.md) | [![](docs/benchmarks/savings/04-independent.svg) **↓28.92%**](docs/benchmarks/prompts/04-niagara.zh-CN.md#numbers) | [![](docs/benchmarks/savings/04-continuous.svg) **↓54.83%**](docs/benchmarks/prompts/04-niagara.zh-CN.md#numbers) |
+| [**05 PCG 样条栅栏**](docs/benchmarks/prompts/05-pcg.zh-CN.md) | [![](docs/benchmarks/savings/05-independent.svg) **↓36.22%**](docs/benchmarks/prompts/05-pcg.zh-CN.md#numbers) | [![](docs/benchmarks/savings/05-continuous.svg) **↓33.03%**](docs/benchmarks/prompts/05-pcg.zh-CN.md#numbers) |
+| [**06 骑士移动与连击**](docs/benchmarks/prompts/06-knight.zh-CN.md) | [![](docs/benchmarks/savings/06-independent.svg) **↓37.98%**](docs/benchmarks/prompts/06-knight.zh-CN.md#numbers) | [![](docs/benchmarks/savings/06-continuous.svg) **↓31.71%**](docs/benchmarks/prompts/06-knight.zh-CN.md#numbers) |
+| [**07 城堡阶梯白盒**](docs/benchmarks/prompts/07-whitebox.zh-CN.md) | [![](docs/benchmarks/savings/07-independent.svg) **↑0.97%**](docs/benchmarks/prompts/07-whitebox.zh-CN.md#numbers) | [![](docs/benchmarks/savings/07-continuous.svg) **↓10.30%**](docs/benchmarks/prompts/07-whitebox.zh-CN.md#numbers) |
+| [**08 行为树远程敌人**](docs/benchmarks/prompts/08-enemy.zh-CN.md) | [![](docs/benchmarks/savings/08-independent.svg) **↓30.60%**](docs/benchmarks/prompts/08-enemy.zh-CN.md#numbers) | [![](docs/benchmarks/savings/08-continuous.svg) **↓46.32%**](docs/benchmarks/prompts/08-enemy.zh-CN.md#numbers) |
+
+*↓ 比 UE 5.9 官方 MCP 少用，↑ 多用。灰条全长代表 60% 的变化。*
 
 <details>
 <summary>两组分别节省约 656 万和 1,379 万 Token。展开查看统计口径、样本和耗时。</summary>
@@ -22,7 +43,7 @@ AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara �
 
 预热后开始计量，每组用 UAI 两次通过的均值与官方 MCP 一次实测对比。UAI 两组总耗时均较长。节省的主要是缓存输入，实际费用降幅取决于计费方式。
 
-[逐题用量与耗时](docs/benchmarks/README.zh-CN.md#costs) · [测试方法](docs/benchmarks/README.zh-CN.md#method) · [基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次记录](docs/benchmarks/runs.csv)
+[基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [48 条测量记录](docs/benchmarks/runs.csv)
 
 </details>
 

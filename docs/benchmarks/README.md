@@ -4,7 +4,7 @@
 
 Compared with the official UE 5.9 MCP, **UAI saved 6,562,532 tokens (32.24%) across eight independent tasks and 13,788,770 tokens (35.64%) in the continuous test**. Both totals include all cached input after task disclosure.
 
-[Tasks and outcomes](#tasks) · [Token use and time](#costs) · [Method](#method)
+[Savings by task](#tasks) · [Tasks and demos](#demos) · [Token counts and time](#costs) · [Method](#method)
 
 [Home](../../README.md) · [Inputs](INPUTS.md) · [File inventory](inputs.txt) · [48 measurements](runs.csv) · [Results and warm-up](results.json)
 
@@ -18,7 +18,22 @@ Each mode compares the mean of two accepted UAI runs with one MCP run. UAI used 
 
 ## The eight tasks and their results
 
-[01 Automatic double door](#case-01) · [02 Animated Taiji material](#case-02) · [03 Interactive skill tree](#case-03) · [04 Lightning orb on impact](#case-04) · [05 Spline-driven fence](#case-05) · [06 Playable knight and attack chains](#case-06) · [07 Fortress stairway blockout](#case-07) · [08 Ranged enemy controlled by a Behavior Tree](#case-08)
+Select a task to jump to its demo below. Select a percentage for token counts, tool calls and time.
+
+| Task | Fresh start | In sequence |
+|:---|:---:|:---:|
+| [**01 Double door**](#case-01) | [![](savings/01-independent.svg) **↓19.26%**](prompts/01-door.md#numbers) | [![](savings/01-continuous.svg) **↓55.73%**](prompts/01-door.md#numbers) |
+| [**02 Taiji material**](#case-02) | [![](savings/02-independent.svg) **↓28.78%**](prompts/02-material.md#numbers) | [![](savings/02-continuous.svg) **↓18.54%**](prompts/02-material.md#numbers) |
+| [**03 Skill tree UI**](#case-03) | [![](savings/03-independent.svg) **↓41.09%**](prompts/03-ui.md#numbers) | [![](savings/03-continuous.svg) **↓28.03%**](prompts/03-ui.md#numbers) |
+| [**04 Niagara orb**](#case-04) | [![](savings/04-independent.svg) **↓28.92%**](prompts/04-niagara.md#numbers) | [![](savings/04-continuous.svg) **↓54.83%**](prompts/04-niagara.md#numbers) |
+| [**05 PCG fence**](#case-05) | [![](savings/05-independent.svg) **↓36.22%**](prompts/05-pcg.md#numbers) | [![](savings/05-continuous.svg) **↓33.03%**](prompts/05-pcg.md#numbers) |
+| [**06 Knight combat**](#case-06) | [![](savings/06-independent.svg) **↓37.98%**](prompts/06-knight.md#numbers) | [![](savings/06-continuous.svg) **↓31.71%**](prompts/06-knight.md#numbers) |
+| [**07 Level blockout**](#case-07) | [![](savings/07-independent.svg) **↑0.97%**](prompts/07-whitebox.md#numbers) | [![](savings/07-continuous.svg) **↓10.30%**](prompts/07-whitebox.md#numbers) |
+| [**08 Ranged enemy**](#case-08) | [![](savings/08-independent.svg) **↓30.60%**](prompts/08-enemy.md#numbers) | [![](savings/08-continuous.svg) **↓46.32%**](prompts/08-enemy.md#numbers) |
+
+*↓ Fewer tokens than the official UE 5.9 MCP. ↑ More tokens. Each full track represents a 60% change.*
+
+<a id="demos"></a>
 
 The examples below come from continuous run U264. Each one shows what the agent received and what the resulting project did. The three reference images were given to the agent. The remaining tasks started with project assets only. The [measurements](#costs) cover multiple runs.
 
