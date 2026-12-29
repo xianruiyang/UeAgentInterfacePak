@@ -1,14 +1,17 @@
 [English](README.md) · **简体中文**
 
-# UAI · 用 HJSON 编辑 Unreal Engine 资产
+# ![UAI · 用 HJSON 编辑 Unreal Engine 资产](docs/images/uai.zh-CN.svg)
 
-UAI 让 AI 助手用同一套方法编辑蓝图、材质、Niagara 特效和关卡。**打开资产，编辑本地 HJSON 文件，再交给 UE 校验并应用。** 改一个属性和批量修改一组对象，都沿用这套流程。
+<p align="center">
+  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>下载 UE 5.9 源码</strong></a>　<a href="docs/INSTALL.zh-CN.md">安装</a>　<a href="#showcase">作品</a>　<a href="docs/benchmarks/README.zh-CN.md">实测</a>　<a href="docs/releases/2026-12-29.zh-CN.md">更新</a>
+</p>
 
-> **与 UE 5.9 官方 MCP 相比，UAI 分开完成八题合计少用 32.24% Token，同一代理连续完成八题少用 35.64%。** 两组都计入全部缓存输入。[查看八道题、参考素材和成品动图](docs/benchmarks/README.zh-CN.md#tasks)
+AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara 特效和关卡，按需读取，批量提交。
 
-**[下载 UE 5.9 源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[安装指南](docs/INSTALL.zh-CN.md) · [本版改动](docs/releases/2026-12-29.zh-CN.md)
+[![与 UE 5.9 官方 MCP 相比，UAI 独立八题合计少用 32.24% Token，连续八题少用 35.64%，均含全部缓存输入](docs/benchmarks/token-savings.zh-CN.svg)](docs/benchmarks/README.zh-CN.md#costs)
 
-## 实测节省了多少 Token？
+<details>
+<summary>两组分别节省约 656 万和 1,379 万 Token。展开查看统计口径、样本和耗时。</summary>
 
 | UE 5.9 八题测试 | 官方 MCP | UAI | 节省的 Token | 降幅 |
 |---|---:|---:|---:|---:|
@@ -20,6 +23,55 @@ UAI 让 AI 助手用同一套方法编辑蓝图、材质、Niagara 特效和关�
 预热后开始计量，每组用 UAI 两次通过的均值与官方 MCP 一次实测对比。UAI 两组总耗时均较长。节省的主要是缓存输入，实际费用降幅取决于计费方式。
 
 [逐题用量与耗时](docs/benchmarks/README.zh-CN.md#costs) · [测试方法](docs/benchmarks/README.zh-CN.md#method) · [基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次记录](docs/benchmarks/runs.csv)
+
+</details>
+
+<a id="showcase"></a>
+
+<a id="效果一览"></a>
+
+## 阶段展示
+
+### V0.0.3　·　首次收录 2026-12-23
+
+**左轮逐颗装填**　·　制作模型 **GPT-6.3 Astra**
+
+| [外部视角](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [第一人称](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
+| --- | --- |
+| [![外部视角下逐颗装填](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [![第一人称下逐颗装填](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
+
+同一段 8 秒骨骼动画的两个机位。六发子弹逐颗装入，合上转轮后再拨转。点击画面查看原速视频。
+
+**高速双刀连段**　·　制作模型 **GPT-6.3 Astra**
+
+[![抽刀、连刺和交叉斩的原速同屏对照](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4)
+
+左侧为[参考视频](https://b23.tv/aFXBFlj)，右侧为 UE 中的双刀、角色和特效。[原速同屏视频](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4)连续播放三遍，方便对照。
+
+<details>
+<summary><strong>往期展示</strong>　·　V0.0.2 与 V0.0.1</summary>
+
+### V0.0.2　·　首次收录 2026-10-31
+
+**建筑内外漫游**　·　制作模型 **GPT-6.2 Sol**
+
+跟随镜头穿过入口，查看房间、过道与楼梯如何衔接。
+
+https://github.com/user-attachments/assets/491e91bc-ac50-4a95-aefd-33d6c977eb98
+
+### V0.0.1　·　首次收录 2026-10-31
+
+**灰盒关卡试玩**　·　制作模型 **GPT-6.2 Sol**
+
+角色在灰盒关卡中运行。[查看完整视频](https://www.bilibili.com/video/BV1RDxC67EXB)
+
+https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
+
+</details>
+
+编号记录 UAI 在各开发阶段的作品，日期为首次收录时间。源码包不含演示工程。
+
+<a id="workflow"></a>
 
 ## 模型实际怎么编辑 HJSON？
 
@@ -46,34 +98,6 @@ UAI 让 AI 助手用同一套方法编辑蓝图、材质、Niagara 特效和关�
 1. [把插件装进项目](docs/INSTALL.zh-CN.md)，编译后在 UE 的 **Window → UeAgentInterface** 下启动服务。
 2. 安装 SDK，在 `.uproject` 所在目录运行 `ueagentinterfacecmd exec project.summary`，确认返回 `ok: true` 和 `GeneralProjectSettings`。
 3. 使用 Codex 时，按[技能安装指南](skills/README.zh-CN.md) 配置操作指引。也可以直接通过 [Python SDK 或命令行](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/main/README.zh-CN.md) 调用，无需配置 MCP。
-
-## 效果一览
-
-### V0.0.3 · 骨骼动画
-
-**左轮逐颗装填**　同一段 8 秒动作，六颗子弹逐颗装入，再合回、旋转转轮。点击画面查看原速视频。
-
-| [外部视角](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [第一人称](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
-| --- | --- |
-| [![外部视角下逐颗装填](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [![第一人称下逐颗装填](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
-
-**高速双刀连段**　左侧为[参考视频](https://b23.tv/aFXBFlj)，右侧为 UE 中的双刀、角色和特效。[原速同屏视频](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4)连续播放三遍，方便对照。
-
-[![抽刀、连刺和交叉斩的原速同屏对照](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4)
-
-### V0.0.2 · 关卡搭建
-
-从室外走入建筑，查看室内空间和楼梯的衔接。
-
-https://github.com/user-attachments/assets/491e91bc-ac50-4a95-aefd-33d6c977eb98
-
-### V0.0.1 · 灰盒流程
-
-角色在灰盒关卡中运行。[查看完整视频](https://www.bilibili.com/video/BV1RDxC67EXB)
-
-https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
-
-以上编号是演示批次。这些视频保留自先前版本，下载包不含演示工程。
 
 ## 相关文档
 

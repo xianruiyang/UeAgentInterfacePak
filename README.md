@@ -1,14 +1,17 @@
 **English** · [简体中文](README.zh-CN.md)
 
-# UAI · Edit Unreal Engine assets with HJSON
+# ![UAI · HJSON for Unreal Engine](docs/images/uai.svg)
 
-UAI gives AI agents a common way to edit Blueprints, materials, Niagara effects and levels. **Open an asset as a local HJSON draft, edit the relevant entries, then apply the changes in Unreal Editor.** An agent can use the same workflow for a single property or a batch of related edits.
+<p align="center">
+  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>Download for UE&nbsp;5.9</strong></a>　<a href="docs/INSTALL.md">Install</a>　<a href="#showcase">Showcase</a>　<a href="docs/benchmarks/README.md">Benchmarks</a>　<a href="docs/releases/2026-12-29.md">Release&nbsp;notes</a>
+</p>
 
-> **UAI used 32.24% fewer tokens on eight independent tasks and 35.64% fewer in one continuous session** compared with the official UE 5.9 MCP. Both totals include all cached input. [See the tasks and results](docs/benchmarks/README.md#tasks)
+AI agents use [one HJSON workflow](#workflow) to edit Blueprints, materials, Niagara effects and levels.
 
-**[Download for UE 5.9](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)**　[Install](docs/INSTALL.md) · [Release notes](docs/releases/2026-12-29.md)
+[![UAI used 32.24% fewer tokens across eight independent tasks and 35.64% fewer in sequence than the official UE 5.9 MCP, including all cached input](docs/benchmarks/token-savings.svg)](docs/benchmarks/README.md#costs)
 
-## How many tokens did UAI save?
+<details>
+<summary>6.56 million and 13.79 million tokens saved. See the totals, sample sizes and elapsed time.</summary>
 
 | Eight tasks in UE 5.9 | Official MCP | UAI | Tokens saved | Reduction |
 |---|---:|---:|---:|---:|
@@ -20,6 +23,53 @@ The eight tasks cover Blueprint interactions, procedural materials, UI, Niagara,
 Each row compares the mean of two accepted UAI runs with one MCP run after warm-up. UAI took longer in both modes. Most of the reduction came from cached input, so the percentages measure token volume and do not predict the bill.
 
 [Results by task](docs/benchmarks/README.md#costs) · [Test method](docs/benchmarks/README.md#method) · [Starting assets](docs/benchmarks/INPUTS.md) · [Run data](docs/benchmarks/runs.csv)
+
+</details>
+
+<a id="效果一览"></a>
+
+## Showcase
+
+### V0.0.3　·　First featured Dec 23, 2026
+
+**Revolver reload**　·　Made with **GPT-6.3 Astra**
+
+| [Third person](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [First person](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
+| --- | --- |
+| [![Third-person reload](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [![First-person reload](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
+
+Two views of the same eight-second skeletal animation. Six rounds go in one at a time, then the cylinder closes and spins. Select either view for full-speed playback.
+
+**Dual blades**　·　Made with **GPT-6.3 Astra**
+
+[![Dual-blade animation next to the reference](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4)
+
+The [reference](https://b23.tv/aFXBFlj) plays on the left and the Unreal animation on the right. The [full-speed comparison](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4) repeats three times.
+
+<details>
+<summary><strong>Earlier showcases</strong>　·　V0.0.2 and V0.0.1</summary>
+
+### V0.0.2　·　First featured Oct 31, 2026
+
+**Architectural walkthrough**　·　Made with **GPT-6.2 Sol**
+
+Follow the camera through the entrance, between rooms and up the stairs.
+
+https://github.com/user-attachments/assets/491e91bc-ac50-4a95-aefd-33d6c977eb98
+
+### V0.0.1　·　First featured Oct 31, 2026
+
+**First playable blockout**　·　Made with **GPT-6.2 Sol**
+
+A character runs through a greybox level. [Watch the full demo on Bilibili](https://www.bilibili.com/video/BV1RDxC67EXB).
+
+https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
+
+</details>
+
+Each ID marks a stage in UAI’s development. Dates show when the demos first appeared in this repository. The source package excludes demo projects.
+
+<a id="workflow"></a>
 
 ## What the agent edits
 
@@ -46,36 +96,6 @@ Use the named source ZIP above. It includes the plugin, SDK, CLI and two Codex s
 1. [Install and build the plugin](docs/INSTALL.md). In the editor, start the server from **Window → UeAgentInterface**.
 2. Install the SDK and run `ueagentinterfacecmd exec project.summary` next to your `.uproject`. Look for `ok: true` and `GeneralProjectSettings`.
 3. [Set up the Codex skills](skills/README.md) to work with an assistant. You can also use the [Python SDK or CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/main/README.md) directly. No MCP setup is required.
-
-<a id="效果一览"></a>
-
-## Showcase
-
-### V0.0.3 · Skeletal animation
-
-**Revolver reload** · Watch the same eight seconds from two angles. The character loads six rounds one at a time, closes the cylinder, then spins it. Select a preview to play the full-speed video.
-
-| [Third person](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [First person](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
-| --- | --- |
-| [![Third-person reload](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six.mp4) | [![First-person reload](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/aurora-six-fp.mp4) |
-
-**Dual blades** · The [reference](https://b23.tv/aFXBFlj) plays on the left and the Unreal animation on the right. The [full-speed comparison](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4) repeats three times.
-
-[![Dual-blade animation next to the reference](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.webp)](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4)
-
-### V0.0.2 · Level building
-
-A walk from the exterior into the building, through its rooms and up the stairs.
-
-https://github.com/user-attachments/assets/491e91bc-ac50-4a95-aefd-33d6c977eb98
-
-### V0.0.1 · First playable blockout
-
-A character runs through a greybox level. [Watch the full demo on Bilibili](https://www.bilibili.com/video/BV1RDxC67EXB).
-
-https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
-
-These demo numbers identify earlier videos. The source packages do not include the demo projects.
 
 ## Documentation
 

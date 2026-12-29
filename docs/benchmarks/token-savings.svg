@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="368" viewBox="0 0 1200 368" role="img" aria-labelledby="name detail">
+  <title id="name">Token savings vs. the official UE 5.9 MCP</title>
+  <desc id="detail">All cached input included. Independent tasks used 13,791,598 tokens with UAI and 20,354,130 with MCP, saving 32.24%. One continuous session used 24,898,434 tokens with UAI and 38,687,204 with MCP, saving 35.64%.</desc>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      [stop-color="#e8f5f4"] { stop-color: #10293b }
+      [stop-color="#f0f6fa"] { stop-color: #0c1c2d }
+      [fill="#0a2132"] { fill: #eff8ff }
+      [fill="#435d72"] { fill: #b7ccdb }
+      [stroke="#c3d9df"] { stroke: #355469 }
+      [stroke="#007e69"] { stroke: #59f3cc }
+      [fill="#007e69"] { fill: #59f3cc }
+      [fill="#08b091"] { fill: #56e7c4 }
+      [fill="#95aabe"] { fill: #6987a6 }
+    }
+    #compact { display: none }
+    @media (max-width: 555px) {
+      #full { display: none }
+      #compact { display: inline }
+    }
+  </style>
+  <defs>
+    <linearGradient id="base" x2="1" y2=".6">
+      <stop stop-color="#e8f5f4"/><stop offset=".73" stop-color="#f0f6fa"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="366" rx="22" fill="url(#base)" stroke="#c3d9df" stroke-width="2"/>
+  <g id="full" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="46" y="49" fill="#0a2132" font-size="31" font-weight="700" letter-spacing="-.4">Tokens saved vs. the official UE 5.9 MCP</text>
+    <text x="1154" y="48" fill="#435d72" font-size="22" font-weight="600" text-anchor="end">All cached input included</text>
+    <path d="M46 71H1154M46 214H1154" stroke="#c3d9df" stroke-width="1.5"/>
+    <g transform="translate(0 71)">
+    <text x="46" y="40" textLength="300" lengthAdjust="spacingAndGlyphs" fill="#0a2132" font-size="27" font-weight="600">Eight independent tasks</text>
+    <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+      <path d="M66 70v43M48 96l18 18 18-18" fill="none" stroke="#007e69" stroke-linecap="round" stroke-width="8" stroke-linejoin="round"/>
+      <text x="100" y="117" textLength="252" lengthAdjust="spacingAndGlyphs" fill="#007e69" font-size="83" font-weight="700" letter-spacing="-2.8">32.24<tspan font-size="60" dx="4">%</tspan></text>
+      <text x="423" y="57" fill="#0a2132" font-size="24" font-weight="550">MCP</text>
+      <rect x="507" y="39" width="226.23" height="20" rx="4" fill="#95aabe"/>
+      <text x="1154" y="58" fill="#435d72" font-size="27" font-weight="500" text-anchor="end" style="font-variant-numeric:tabular-nums">20,354,130</text>
+      <text x="423" y="104" fill="#0a2132" font-size="24" font-weight="700">UAI</text>
+      <rect x="507" y="86" width="153.29" height="20" rx="4" fill="#08b091"/>
+      <text x="1154" y="105" fill="#0a2132" font-size="27" font-weight="700" text-anchor="end" style="font-variant-numeric:tabular-nums">13,791,598</text>
+    </g>
+  </g>
+    <g transform="translate(0 214)">
+    <text x="46" y="40" textLength="300" lengthAdjust="spacingAndGlyphs" fill="#0a2132" font-size="27" font-weight="600">All eight in one session</text>
+    <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+      <path d="M66 70v43M48 96l18 18 18-18" fill="none" stroke="#007e69" stroke-linecap="round" stroke-width="8" stroke-linejoin="round"/>
+      <text x="100" y="117" textLength="252" lengthAdjust="spacingAndGlyphs" fill="#007e69" font-size="83" font-weight="700" letter-spacing="-2.8">35.64<tspan font-size="60" dx="4">%</tspan></text>
+      <text x="423" y="57" fill="#0a2132" font-size="24" font-weight="550">MCP</text>
+      <rect x="507" y="39" width="430.00" height="20" rx="4" fill="#95aabe"/>
+      <text x="1154" y="58" fill="#435d72" font-size="27" font-weight="500" text-anchor="end" style="font-variant-numeric:tabular-nums">38,687,204</text>
+      <text x="423" y="104" fill="#0a2132" font-size="24" font-weight="700">UAI</text>
+      <rect x="507" y="86" width="276.74" height="20" rx="4" fill="#08b091"/>
+      <text x="1154" y="105" fill="#0a2132" font-size="27" font-weight="700" text-anchor="end" style="font-variant-numeric:tabular-nums">24,898,434</text>
+    </g>
+  </g>
+  </g>
+  <g id="compact" display="none" font-family="'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="69" fill="#0a2132" font-size="48" font-weight="700">Tokens saved vs. official UE 5.9 MCP</text>
+    <path d="M40 95H1160M600 135V320" stroke="#c3d9df" stroke-width="3"/>
+    <g transform="translate(300 0)">
+      <text y="164" fill="#435d72" font-weight="600" font-size="43">8 separate tasks</text>
+      <path d="M-224 224v77m-31-30 31 31 31-31" fill="none" stroke="#007e69" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="40" y="310" fill="#007e69" font-family="'Segoe UI', Arial, sans-serif" font-size="135" font-weight="700" textLength="434" lengthAdjust="spacingAndGlyphs">32.24<tspan font-size="98" dx="5">%</tspan></text>
+    </g>
+    <g transform="translate(900 0)">
+      <text y="164" fill="#435d72" font-weight="600" font-size="43">8 in one session</text>
+      <path d="M-224 224v77m-31-30 31 31 31-31" fill="none" stroke="#007e69" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="40" y="310" fill="#007e69" font-family="'Segoe UI', Arial, sans-serif" font-size="135" font-weight="700" textLength="434" lengthAdjust="spacingAndGlyphs">35.64<tspan font-size="98" dx="5">%</tspan></text>
+    </g>
+  </g>
+</svg>

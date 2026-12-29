@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="name">
+  <title id="name">UAI</title>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2=".7">
+      <stop stop-color="#112e46"/><stop offset=".45" stop-color="#091925"/><stop offset="1" stop-color="#0d2236"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".2" y1="0" x2="1" y2="1">
+      <stop stop-color="#adffeb"/><stop offset="1" stop-color="#46f2c1"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#3fbaff"/><stop offset="1" stop-color="#4387ff"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".9" y1="0" x2=".4" y2="1">
+      <stop stop-color="#30edc4"/><stop offset="1" stop-color="#00a8ab"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#night)"/>
+  <g transform="translate(8 8) scale(1.25)">
+    <g fill="none" stroke="#f2f9fc" stroke-width="12" stroke-linejoin="round">
+      <path d="M52 31H46Q31 31 31 46V75Q31 92 13 96Q31 100 31 117V146Q31 161 46 161H52"/>
+      <path d="M140 31H146Q161 31 161 46V75Q161 92 179 96Q161 100 161 117V146Q161 161 146 161H140"/>
+    </g>
+    <path fill="url(#top)" d="M96 39L142 65L96 91L50 65Z"/>
+    <path fill="url(#side)" d="M47 72L92 98V152L47 126Z"/>
+    <path fill="url(#face)" d="M145 72L100 98V152L145 126Z"/>
+  </g>
+</svg>

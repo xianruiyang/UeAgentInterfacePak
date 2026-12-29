@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" role="img" aria-labelledby="name details">
+  <title id="name">UAI · 用 HJSON 编辑 Unreal Engine 资产</title>
+  <desc id="details">打开草稿、编辑文件、提交更改</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2=".7">
+      <stop stop-color="#112e46"/><stop offset=".45" stop-color="#091925"/><stop offset="1" stop-color="#0d2236"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".2" y1="0" x2="1" y2="1">
+      <stop stop-color="#adffeb"/><stop offset="1" stop-color="#46f2c1"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#3fbaff"/><stop offset="1" stop-color="#4387ff"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".9" y1="0" x2=".4" y2="1">
+      <stop stop-color="#30edc4"/><stop offset="1" stop-color="#00a8ab"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="28.868" patternUnits="userSpaceOnUse">
+      <path d="M0 0L50 28.868M0 28.868L50 0M25 0V28.868M0 0V28.868" stroke="#68dcea" stroke-width=".8" fill="none"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity=".13"/><stop offset=".28" stop-color="white" stop-opacity=".015"/><stop offset=".7" stop-color="white" stop-opacity=".015"/><stop offset="1" stop-color="white" stop-opacity=".18"/>
+    </linearGradient>
+    <mask id="edge"><rect width="1200" height="232" fill="url(#fade)" rx="22"/></mask>
+  </defs>
+  <rect width="1200" height="232" rx="22" fill="url(#night)"/>
+  <rect width="1200" height="232" fill="url(#grid)" mask="url(#edge)"/>
+  <g transform="translate(35 20)">
+    <g fill="none" stroke="#f2f9fc" stroke-width="12" stroke-linejoin="round">
+      <path d="M52 31H46Q31 31 31 46V75Q31 92 13 96Q31 100 31 117V146Q31 161 46 161H52"/>
+      <path d="M140 31H146Q161 31 161 46V75Q161 92 179 96Q161 100 161 117V146Q161 161 146 161H140"/>
+    </g>
+    <path fill="url(#top)" d="M96 39L142 65L96 91L50 65Z"/>
+    <path fill="url(#side)" d="M47 72L92 98V152L47 126Z"/>
+    <path fill="url(#face)" d="M145 72L100 98V152L145 126Z"/>
+  </g>
+  <g transform="translate(257 63)">
+    <path fill="#f4faff" fill-rule="evenodd" d="M0 0H26V63Q26 83 49 83Q72 83 72 63V0H98V65Q98 107 49 107Q0 107 0 65Z
+      M101 105L144 0H176L219 105H190L182 84H137L129 105ZM145 63H174L159.5 24Z
+      M231 0H258V105H231Z"/>
+  </g>
+  <path d="M567 63V169" stroke="#3b5469" stroke-width="2"/>
+  <g font-family="HarmonyOS Sans SC, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Segoe UI, Arial, sans-serif">
+    <text x="620" y="105" textLength="508" lengthAdjust="spacingAndGlyphs" fill="#f7fbff" font-size="48" font-weight="700" letter-spacing="-1.4">用 <tspan fill="#60f5d2">HJSON</tspan> 编辑 UE 资产</text>
+    <g font-size="27" font-weight="600" fill="#c9dee9">
+      <text x="622" y="160" textLength="108" lengthAdjust="spacingAndGlyphs">打开草稿</text>
+      <text x="813" y="160" textLength="108" lengthAdjust="spacingAndGlyphs">编辑文件</text>
+      <text x="1003" y="160" textLength="128" lengthAdjust="spacingAndGlyphs">应用到 UE</text>
+    </g>
+    <path d="M751 152h31l-10 -10m10 10l-10 10M942 152h31l-10 -10m10 10l-10 10" stroke="#53dcbf" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
