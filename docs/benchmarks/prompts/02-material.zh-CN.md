@@ -2,7 +2,7 @@
 
 # 02 · 动态太极材质
 
-[程序化材质](../README.zh-CN.md#case-02) · [基础资源](../INPUTS.zh-CN.md) · [最终效果](#output) · [复测提示词](#prompt) · [用量与耗时](#numbers)
+[程序化材质](../README.zh-CN.md#case-02) · [基础资源](../INPUTS.zh-CN.md) · [最终效果](#output) · [复测提示词](#prompt) · [用量与耗时](#numbers) · [免责声明](#disclaimer)
 
 <a id="brief"></a>
 
@@ -115,6 +115,12 @@ Mode。图中棋盘格视为图片查看器对透明区域的表示，不是待�
 <a id="numbers"></a>
 
 ## 用量与耗时
+
+<a id="disclaimer"></a>
+
+> **免责声明**
+>
+> 本题数据只反映本次测试。换用其他项目、模型、版本或上下文，Token 用量、耗时和成品效果都可能不同。[测试范围与选样说明](../README.zh-CN.md#disclaimer)
 
 UAI 取两轮均值，官方 MCP 取一轮实测。两组都计入缓存输入。独立测试与连续测试的起始上下文不同。
 

@@ -4,21 +4,29 @@
 
 Compared with the official UE 5.9 MCP, **UAI saved 6,562,532 tokens (32.24%) across eight independent tasks and 13,788,770 tokens (35.64%) in the continuous test**. Both totals include all cached input after task disclosure.
 
-[Savings by task](#tasks) · [Tasks and demos](#demos) · [Token counts and time](#costs) · [Method](#method)
+[Savings by task](#tasks) · [Tasks and demos](#demos) · [Token counts and time](#costs) · [Method](#method) · [Disclaimer](#disclaimer)
 
 [Home](../../README.md) · [Inputs](INPUTS.md) · [File inventory](inputs.txt) · [48 measurements](runs.csv) · [Results and warm-up](results.json)
+
+<a id="disclaimer"></a>
+
+> **Disclaimer**
+>
+> These results cover eight tasks, one per domain, on Windows with UE 5.9.0 and GPT-6.3 Astra medium. Token use, elapsed time and output quality can change with the project, model, prompts, engine or tool versions, task order and prior context.
+>
+> Each mode compares the mean of two accepted UAI runs with one official MCP run. Independent UAI tasks also required two consecutive passes within a token budget. Warm-up, workflows and sample selection differed. These results do not predict savings in other environments or guarantee lower costs, faster completion or better work.
 
 The UAI agent used the SDK to open, query and submit HJSON drafts. It could edit several entries locally and read back selected results. The official MCP agent could also use Python. The measurements cover both workflows end to end and cannot isolate the contribution of the file format.
 
 The eight tasks target different skills. For example, changing direction mid-swing exercises Blueprint state changes. Turning a still image into a rotating material tests procedural shading. Making the enemy back away and resume patrol tests decisions over time. Each task has its own acceptance criteria.
 
-Each mode compares the mean of two accepted UAI runs with one MCP run. UAI used fewer tokens on 7 of 8 independent tasks and all 8 tasks in sequence. The isolated blockout used 0.97% more. UAI took longer in both modes.
+UAI used fewer tokens on seven independent tasks and all eight tasks in sequence. The independent blockout used 0.97% more. Most of the savings came from cached input. UAI took longer overall in both modes.
 
 <a id="tasks"></a>
 
 ## The eight tasks and their results
 
-Select a task to jump to its demo below. Select a percentage for token counts, tool calls and time.
+Select a task to jump to its demo below. Select a percentage for token counts, tool calls and time. [Disclaimer](#disclaimer)
 
 | Task | Fresh start | In sequence |
 |:---|:---:|:---:|
@@ -178,6 +186,8 @@ All tasks share two levels, third-person characters, player input and spawn poin
 ## Token use and elapsed time
 
 ![Token use in millions](tokens.svg)
+
+The left scale runs to 6 million tokens and the right to 10 million. Compare bar lengths within each panel. [Full-size chart](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/main/docs/benchmarks/tokens.svg) · [Disclaimer and scope](#disclaimer)
 
 ### How to read the numbers
 

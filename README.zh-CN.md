@@ -8,15 +8,17 @@
 
 AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara 特效和关卡，按需读取，批量提交。
 
-[![与 UE 5.9 官方 MCP 相比，UAI 独立八题合计少用 32.24% Token，连续八题少用 35.64%，均含全部缓存输入](docs/benchmarks/token-savings.zh-CN.svg)](docs/benchmarks/README.zh-CN.md#tasks)
-
 <a id="by-task"></a>
 
-## 八道题各省了多少 Token？
+## 与 UE 5.9 官方 MCP 相比，UAI 省了多少 Token？
 
-**[查看八题素材与成品动图 →](docs/benchmarks/README.zh-CN.md#demos)** · [用量与耗时](docs/benchmarks/README.zh-CN.md#costs) · [测试方法](docs/benchmarks/README.zh-CN.md#method)
+每题使用新代理和独立工程时，UAI 合计少用 **32.24%** 的 Token。同一代理在同一工程连续完成八题时，合计少用 **35.64%**。
 
-点题名看要求、素材和成品，点百分比看该题的 Token 用量、调用次数和耗时。
+**[查看八题素材与成品动图 →](docs/benchmarks/README.zh-CN.md#demos)** · [用量与耗时](docs/benchmarks/README.zh-CN.md#costs) · [查看大图](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/main/docs/benchmarks/tokens.zh-CN.svg) · [测试方法](docs/benchmarks/README.zh-CN.md#method) · [免责声明](docs/benchmarks/README.zh-CN.md#disclaimer)
+
+[![UAI 与 UE 5.9 官方 MCP 逐题 Token 用量，含缓存输入。独立八题少用 32.24%，连续八题少用 35.64%。](docs/benchmarks/tokens.zh-CN.svg)](docs/benchmarks/README.zh-CN.md#costs)
+
+下表中，点题名看要求、素材和成品，点百分比看该题的用量、调用次数和耗时。
 
 | 题目 | 独立测试 | 连续测试 |
 |:---|:---:|:---:|
@@ -29,7 +31,7 @@ AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara �
 | [**07 城堡阶梯白盒**](docs/benchmarks/prompts/07-whitebox.zh-CN.md) | [![](docs/benchmarks/savings/07-independent.svg) **↑0.97%**](docs/benchmarks/prompts/07-whitebox.zh-CN.md#numbers) | [![](docs/benchmarks/savings/07-continuous.svg) **↓10.30%**](docs/benchmarks/prompts/07-whitebox.zh-CN.md#numbers) |
 | [**08 行为树远程敌人**](docs/benchmarks/prompts/08-enemy.zh-CN.md) | [![](docs/benchmarks/savings/08-independent.svg) **↓30.60%**](docs/benchmarks/prompts/08-enemy.zh-CN.md#numbers) | [![](docs/benchmarks/savings/08-continuous.svg) **↓46.32%**](docs/benchmarks/prompts/08-enemy.zh-CN.md#numbers) |
 
-*↓ 比 UE 5.9 官方 MCP 少用，↑ 多用。灰条全长代表 60% 的变化。*
+*百分比相对官方 MCP 计算。↓ 少用，↑ 多用。表内灰条全长代表 60% 的变化。*
 
 <details>
 <summary>两组分别节省约 656 万和 1,379 万 Token。展开查看统计口径、样本和耗时。</summary>
@@ -43,7 +45,7 @@ AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara �
 
 预热后开始计量，每组用 UAI 两次通过的均值与官方 MCP 一次实测对比。UAI 两组总耗时均较长。节省的主要是缓存输入，实际费用降幅取决于计费方式。
 
-[基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [48 条测量记录](docs/benchmarks/runs.csv)
+[两种模式的合计图](docs/benchmarks/token-savings.zh-CN.svg) · [基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [48 条测量记录](docs/benchmarks/runs.csv)
 
 </details>
 

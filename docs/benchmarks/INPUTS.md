@@ -2,7 +2,7 @@
 
 # Inputs for the eight tasks
 
-[Benchmark](README.md) · [Inventory of all 215 content files by group](inputs.txt)
+[Benchmark](README.md) · [Inventory of all 215 content files by group](inputs.txt) · [Disclaimer](README.md#disclaimer)
 
 Each standalone task starts in a fresh UE 5.9 project. A continuous session uses one copy for all eight. Counts cover .uasset and .umap files under Content. Engine content, plugins, project configuration and the three external images are separate. This repo includes the actual reference images and a path inventory. Supply your own maps and licensed character assets. The project, solved assets and internal test harness are excluded.
 

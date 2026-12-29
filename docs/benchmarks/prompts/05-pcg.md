@@ -2,7 +2,7 @@
 
 # 05 · Spline-driven fence
 
-[PCG and spline editing](../README.md#case-05) · [Starting assets](../INPUTS.md) · [What happened](#output) · [Reusable prompt](#prompt) · [Measurements](#numbers)
+[PCG and spline editing](../README.md#case-05) · [Starting assets](../INPUTS.md) · [What happened](#output) · [Reusable prompt](#prompt) · [Measurements](#numbers) · [Disclaimer](#disclaimer)
 
 <a id="brief"></a>
 
@@ -60,6 +60,12 @@ After [warm-up](../INPUTS.md#warmup), supply the starting assets. Send the follo
 <a id="numbers"></a>
 
 ## Tokens, calls and time
+
+<a id="disclaimer"></a>
+
+> **Disclaimer**
+>
+> These measurements apply to this test only. Token use, elapsed time and output quality may differ with another project, model, version or context. [Scope and sample selection](../README.md#disclaimer)
 
 UAI values average two runs. Official MCP values come from a single run. Both count cached input. The two modes use different starting contexts.
 

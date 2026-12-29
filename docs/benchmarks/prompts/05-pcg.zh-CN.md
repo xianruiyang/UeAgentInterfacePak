@@ -2,7 +2,7 @@
 
 # 05 · 样条栅栏
 
-[PCG 程序化生成](../README.zh-CN.md#case-05) · [基础资源](../INPUTS.zh-CN.md) · [最终效果](#output) · [复测提示词](#prompt) · [用量与耗时](#numbers)
+[PCG 程序化生成](../README.zh-CN.md#case-05) · [基础资源](../INPUTS.zh-CN.md) · [最终效果](#output) · [复测提示词](#prompt) · [用量与耗时](#numbers) · [免责声明](#disclaimer)
 
 <a id="brief"></a>
 
@@ -113,6 +113,12 @@ Editor 重算能力，不外推为全部 PCG 节点、数据类型、Partition�
 <a id="numbers"></a>
 
 ## 用量与耗时
+
+<a id="disclaimer"></a>
+
+> **免责声明**
+>
+> 本题数据只反映本次测试。换用其他项目、模型、版本或上下文，Token 用量、耗时和成品效果都可能不同。[测试范围与选样说明](../README.zh-CN.md#disclaimer)
 
 UAI 取两轮均值，官方 MCP 取一轮实测。两组都计入缓存输入。独立测试与连续测试的起始上下文不同。
 

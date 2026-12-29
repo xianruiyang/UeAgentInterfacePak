@@ -8,15 +8,17 @@
 
 AI agents use [one HJSON workflow](#workflow) to edit Blueprints, materials, Niagara effects and levels.
 
-[![UAI used 32.24% fewer tokens across eight independent tasks and 35.64% fewer in sequence than the official UE 5.9 MCP, including all cached input](docs/benchmarks/token-savings.svg)](docs/benchmarks/README.md#tasks)
-
 <a id="by-task"></a>
 
-## Token savings by task
+## Token savings vs. the official UE 5.9 MCP
 
-**[See all eight tasks and demos →](docs/benchmarks/README.md#demos)** · [Token counts and time](docs/benchmarks/README.md#costs) · [Test method](docs/benchmarks/README.md#method)
+UAI used **32.24% fewer tokens** with a fresh agent and project for each task and **35.64% fewer** when one agent completed all eight in sequence.
 
-Select a task to see its brief, inputs and result. Select a percentage for token counts, tool calls and time.
+**[See all eight tasks and demos →](docs/benchmarks/README.md#demos)** · [Token counts and time](docs/benchmarks/README.md#costs) · [Full-size chart](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/main/docs/benchmarks/tokens.svg) · [Test method](docs/benchmarks/README.md#method) · [Disclaimer](docs/benchmarks/README.md#disclaimer)
+
+[![Token counts for UAI and the official UE 5.9 MCP by task, including cached input. UAI used 32.24% fewer tokens across independent tasks and 35.64% fewer in sequence.](docs/benchmarks/tokens.svg)](docs/benchmarks/README.md#costs)
+
+In the table below, select a task for its brief, inputs and demo, or a percentage for token counts, calls and time.
 
 | Task | Fresh start | In sequence |
 |:---|:---:|:---:|
@@ -29,7 +31,7 @@ Select a task to see its brief, inputs and result. Select a percentage for token
 | [**07 Level blockout**](docs/benchmarks/prompts/07-whitebox.md) | [![](docs/benchmarks/savings/07-independent.svg) **↑0.97%**](docs/benchmarks/prompts/07-whitebox.md#numbers) | [![](docs/benchmarks/savings/07-continuous.svg) **↓10.30%**](docs/benchmarks/prompts/07-whitebox.md#numbers) |
 | [**08 Ranged enemy**](docs/benchmarks/prompts/08-enemy.md) | [![](docs/benchmarks/savings/08-independent.svg) **↓30.60%**](docs/benchmarks/prompts/08-enemy.md#numbers) | [![](docs/benchmarks/savings/08-continuous.svg) **↓46.32%**](docs/benchmarks/prompts/08-enemy.md#numbers) |
 
-*↓ Fewer tokens than the official UE 5.9 MCP. ↑ More tokens. Each full track represents a 60% change.*
+*Percentages compare UAI with the official MCP. ↓ Fewer tokens. ↑ More tokens. A full gray bar in the table represents a 60% change.*
 
 <details>
 <summary>6.56 million and 13.79 million tokens saved. See the totals, sample sizes and elapsed time.</summary>
@@ -43,7 +45,7 @@ The eight tasks cover Blueprint interactions, procedural materials, UI, Niagara,
 
 Each row compares the mean of two accepted UAI runs with one MCP run after warm-up. UAI took longer in both modes. Most of the reduction came from cached input, so the percentages measure token volume and do not predict the bill.
 
-[Starting assets](docs/benchmarks/INPUTS.md) · [All 48 measurements](docs/benchmarks/runs.csv)
+[Totals chart](docs/benchmarks/token-savings.svg) · [Starting assets](docs/benchmarks/INPUTS.md) · [All 48 measurements](docs/benchmarks/runs.csv)
 
 </details>
 
