@@ -20,7 +20,7 @@ We chose one task for each of eight workflows. They cover Blueprint interactions
 
 Same model, measured from task disclosure. We averaged two accepted UAI runs per mode and measured MCP once per mode. Both UAI time totals were higher. The standalone blockout used 0.97% more tokens. Most of the difference was cached input, so billing savings can differ.
 
-[Tasks, checks and measurements](docs/benchmarks/README.md) · [Starting assets and references](docs/benchmarks/INPUTS.md) · [Per-run CSV](docs/benchmarks/runs.csv)
+[Task briefs, reference images and results](docs/benchmarks/README.md#tasks) · [Tokens, calls and time](docs/benchmarks/README.md#costs) · [Starting assets](docs/benchmarks/INPUTS.md) · [Run data](docs/benchmarks/runs.csv)
 
 ## A small set of operations
 

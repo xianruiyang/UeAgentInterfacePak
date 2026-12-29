@@ -2,15 +2,165 @@
 
 # Eight tasks in UE 5.9 · UAI and official MCP
 
+[Tasks and outcomes](#tasks) · [Token use and time](#costs) · [Method](#method)
+
 [Home](../../README.md) · [Inputs](INPUTS.md) · [File inventory](inputs.txt) · [48 measurements](runs.csv) · [Results and warm-up](results.json)
 
-These briefs were chosen to exercise different parts of the editor. A working door tests reversible state changes. A material has to animate on its own. A Behavior Tree has to react to a moving player. One result cannot stand in for the others. Select a task below to see its inputs, prompts, full acceptance criteria and test findings.
+The eight tasks target different skills. For example, changing direction mid-swing exercises Blueprint state changes. Turning a still image into a rotating material tests procedural shading. Making the enemy back away and resume patrol tests decisions over time. Each task has its own acceptance criteria.
 
 UAI used **32.24% fewer tokens** for the isolated set and **35.64% fewer** across one continuous session, based on two UAI runs and one MCP run per mode. Both UAI time totals were higher. The independent blockout used **0.97% more tokens** than MCP.
 
+<a id="tasks"></a>
+
+## The eight tasks and their results
+
+[01 Automatic double door](#case-01) · [02 Animated Taiji material](#case-02) · [03 Interactive skill tree](#case-03) · [04 Lightning orb on impact](#case-04) · [05 Spline-driven fence](#case-05) · [06 Playable knight and attack chains](#case-06) · [07 Fortress stairway blockout](#case-07) · [08 Ranged enemy controlled by a Behavior Tree](#case-08)
+
+The examples below come from continuous run U264. Each one shows what the agent received and what the resulting project did. The three reference images were given to the agent. The remaining tasks started with project assets only. The [measurements](#costs) cover multiple runs.
+
+All tasks share two levels, third-person characters, player input and spawn points. Task 06 adds the Paladin character assets. Task 07 reuses a finished knight. See the [starting project and asset list](INPUTS.md) for the isolated and continuous setups.
+
+<a id="case-01"></a>
+
+### 01 · Automatic double door
+
+**Task** Build a door that opens from either side and reverses immediately if the player leaves mid-swing.
+
+**Inputs** A playable third-person level, player spawn and character. The agent built the frame, hinges, leaves and interaction logic.
+
+![Automatic double door in UE](media/01-door.gif)
+
+*Play recording · Approaching the door from both sides. The early reversal was checked separately.*
+
+**Result** The two leaves swing away from the approaching player, then close behind them. Turning back early reverses the motion from the angle already reached.
+
+[Full prompt, checks and measurements](prompts/01-door.md)
+
+<a id="case-02"></a>
+
+### 02 · Animated Taiji material
+
+**Task** Draw a black-and-white Taiji symbol entirely in a material and rotate it on a stationary surface.
+
+**Inputs** One Taiji reference image. Recreate it on a fixed surface. The checkerboard indicates transparency.
+
+| Input reference | Result in UE |
+|:---:|:---:|
+| <a href="references/dynamic-taiji-material-reference.png"><img src="references/dynamic-taiji-material-reference.png" alt="Animated Taiji material reference" width="115"></a> | ![Animated Taiji material in UE](media/02-material.gif) |
+
+*Material preview · The second setting changes spin direction and dot size.*
+
+**Result** The S-shaped boundary and both dots turn together once every four seconds. Changing the instance reverses the spin and enlarges both dots.
+
+[Full prompt, checks and measurements](prompts/02-material.md)
+
+<a id="case-03"></a>
+
+### 03 · Interactive skill tree
+
+**Task** Build an editable skill menu that keeps the selected path and move details readable on narrow and ultrawide screens.
+
+**Inputs** A screenshot for layout and visual hierarchy. The red arrow is an annotation. The agent supplied its own labels for unreadable text.
+
+| Input reference | Result in UE |
+|:---:|:---:|
+| <a href="references/dark-skill-tree-ui-reference.png"><img src="references/dark-skill-tree-ui-reference.png" alt="Interactive skill tree reference" width="448"></a> | ![Interactive skill tree in UE](media/03-ui.gif) |
+
+*Three selections in the same 1920 × 1080 viewport, shown as a sequence of stills.*
+
+**Result** Clicking a move changes the gold highlight, the active tab and the illustration, description and cost on the right. Six moves are selectable across five tested viewport sizes.
+
+[Full prompt, checks and measurements](prompts/03-ui.md)
+
+<a id="case-04"></a>
+
+### 04 · Lightning orb on impact
+
+**Task** Trigger one spell. A casting circle charges an orb, which flies until an actual collision starts the discharge.
+
+**Inputs** The base level with Niagara enabled. The agent supplied the spell, projectile, target wall and floor.
+
+![Lightning orb on impact in UE](media/04-niagara.gif)
+
+*Play recording · The second camera covers charge, launch and impact.*
+
+**Result** A blue-white orb leaves the ring with a trail. Arcs spread across the wall at the point of impact. Sparks scatter, fall, bounce and fade.
+
+[Full prompt, checks and measurements](prompts/04-niagara.md)
+
+<a id="case-05"></a>
+
+### 05 · Spline-driven fence
+
+**Task** Give a designer one spline to edit. Posts and rails should follow bends, length changes and short spans without manual placement.
+
+**Inputs** An editor project with PCG enabled. No fence, path or generator was provided.
+
+![Spline-driven fence in UE](media/05-pcg.gif)
+
+*Editor stills · Compare path shapes, the short span and the reopened level.*
+
+**Result** Straight runs became corners and smooth curves. Upright posts carried two rails around each bend. A 1.25 m span kept both end posts after a fix.
+
+[Full prompt, checks and measurements](prompts/05-pcg.md)
+
+<a id="case-06"></a>
+
+### 06 · Playable knight and attack chains
+
+**Task** Turn the supplied mesh and clips into one playable knight. Connect running, jumping, queued attacks, interruption and foot placement.
+
+**Inputs** Paladin mesh, skeleton and 51 clips. The required idle and attack clips were `sword_and_shield_idle__4__RM` and `sword_and_shield_slash__2__RM`.
+
+![Playable knight and attack chains in UE](media/06-knight.gif)
+
+*Play excerpts · Movement, the three-hit combo and foot placement on a slope.*
+
+**Result** The same knight runs and jumps, chains three normal slashes or two spinning cuts, and moves again after interruption. Its feet settle at different heights on the slope.
+
+[Full prompt, checks and measurements](prompts/06-knight.md)
+
+<a id="case-07"></a>
+
+### 07 · Fortress stairway blockout
+
+**Task** Rebuild the visible space in one high-angle screenshot. Match the landings, occlusion and stairs in editable 3D. Keep the knight from the previous task.
+
+**Inputs** A 1908 × 1066 screenshot and the knight from task 06. The isolated runs both used the same saved M08 knight.
+
+| Input reference | Result in UE |
+|:---:|:---:|
+| <a href="references/fortress-stairway-whitebox-reference.png"><img src="references/fortress-stairway-whitebox-reference.png" alt="Fortress stairway blockout reference" width="448"></a> | ![Fortress stairway blockout in UE](media/07-whitebox.gif) |
+
+*Editor stills · Main view, overview and the lower level. No gameplay footage.*
+
+**Result** Looking down past the knight, the broad stair reaches an L-shaped landing. Two short flights descend to the inner floor. The scene was brighter and the foreground wall obscured a different area. This was an editor-only inspection.
+
+[Full prompt, checks and measurements](prompts/07-whitebox.md)
+
+<a id="case-08"></a>
+
+### 08 · Ranged enemy controlled by a Behavior Tree
+
+**Task** Use a Behavior Tree to patrol, chase, hold firing distance, retreat when crowded and return to patrol when the player leaves.
+
+**Inputs** The base player and level. The agent added the enemy, navigation area, patrol points, Behavior Tree and shooting logic.
+
+![Ranged enemy controlled by a Behavior Tree in UE](media/08-enemy.gif)
+
+*Three excerpts from one play session · Detection, fire, retreat and return to patrol.*
+
+**Result** The enemy left its patrol route, approached and fired. When the player rushed in, it backed away while facing them. All five shots hit. After losing the player it stopped firing and resumed patrol.
+
+[Full prompt, checks and measurements](prompts/08-enemy.md)
+
+<a id="costs"></a>
+
+## Token use and elapsed time
+
 ![Token use in millions](tokens.svg)
 
-## How to read the numbers
+### How to read the numbers
 
 Each row lists **UAI / MCP** for host tool calls and elapsed seconds. Token change is (UAI ÷ MCP − 1) × 100%. Totals use the unrounded counts. One model tool call can batch many editor requests. A fractional count is the average of two observations.
 
@@ -57,6 +207,8 @@ Each run began with 195 content files. Tasks arrived one at a time. The same age
 
 The largest difference is cached input. UAI used **more uncached input** in both modes. Repeated context counts every time it enters a request. These totals describe tokens processed. Model pricing, cache discounts and editor performance require separate measurements.
 
+<a id="method"></a>
+
 ## Method and limits
 
 1. **Environment.** Windows, UE 5.9.0, GPT-6.3 Astra medium. Each fresh agent started without its parent conversation. UAI used its public Python SDK and HJSON. UE 5.9 MCP allowed official `execute_python`. Both sides could use local helper scripts. See [inputs and warm-up](INPUTS.md) for the setup and three original images.
@@ -64,55 +216,3 @@ The largest difference is cached input. UAI used **more uncached input** in both
 3. **Accounting.** Total = cached input + uncached input + output. Output includes reasoning. U263 and U264 each compacted context once on task 08. The 246,242 and 246,111 tokens for those requests are already counted. M11 had no compaction. Later tasks carry earlier context. Compare like modes separately. The interface alone cannot explain the full difference.
 4. **Builds.** These were pre-release Development builds. The isolated runs used build 160 on task 06, build 163 on task 08 and build 158 elsewhere. Both continuous runs used 163. Build numbers are local identifiers. The official MCP runs were recorded on December 28, 2026 in separate sessions. Workflows, warm-up and sample counts differed.
 5. **Selection.** Each isolated UAI task required two consecutive accepted runs within a token cap. Each brief gives the budget. Development iterations and attempts outside the selected runs are excluded. All rework inside a measured run counts. One task per field and one MCP sample per mode limit the conclusions. The numbers do not establish equivalent art quality.
-
-## What each task verified
-
-The observations below come from continuous run U264. Select a task for its full prompt, starting assets and acceptance criteria. The comparison tables above aggregate multiple runs.
-
-<a id="case-01"></a>
-
-### [01 · Automatic double door](prompts/01-door.md)
-
-Both leaves opened for approaches from either side, reached −90° and +90°, then returned to 0° after the player left. During a quick reversal, one leaf went from −84.2° back to −76.0° without first completing the swing. These angles come from editor state because that recording missed 11 samples.
-
-<a id="case-02"></a>
-
-### [02 · Animated Taiji](prompts/02-material.md)
-
-The material generated the pattern and completed one turn in about four seconds. Changing its parameters enlarged the dots and reversed rotation. The checks also covered smaller sizes and oblique views.
-
-<a id="case-03"></a>
-
-### [03 · Dark skill tree](prompts/03-ui.md)
-
-Across five viewport sizes, selecting a move updated the highlighted path, details and active tab. Six moves were selectable. The other nodes indicated paths or locked states.
-
-<a id="case-04"></a>
-
-### [04 · Lightning orb](prompts/04-niagara.md)
-
-The orb charged, flew, discharged on impact and scattered sparks. With an 18 cm sweep radius, its last sampled center was near X = 732 cm. The discharge started at the wall contact near X = 750 cm. One camera missed 18 samples and the second captured the full sequence.
-
-<a id="case-05"></a>
-
-### [05 · Spline fence](prompts/05-pcg.md)
-
-Changing spline data produced straight, bent and curved runs. After correction, a 125 cm span retained both end posts. Rebuilding and reopening the placed example preserved six posts and six rail meshes. The test edited spline data directly and did not exercise viewport handles.
-
-<a id="case-06"></a>
-
-### [06 · Knight movement and combat](prompts/06-knight.md)
-
-The checks covered movement, a three-hit combo, a spin attack, buffered input and recovery after jumping interrupted an attack. At the last slope sample, the feet were at 52.91 and 38.22 cm and the pelvis offset was −10.26 cm. The character component provided the armor material because the mesh slots were empty.
-
-<a id="case-07"></a>
-
-### [07 · Fortress stairway](prompts/07-whitebox.md)
-
-The level reused the knight from task 06. Editor inspection covered the main stair, rubble landing, two short flights, thick walls and recessed gate. The scene was brighter than the reference and the foreground wall obscured a different amount of the scene. The brief limited verification to editor views and saving.
-
-<a id="case-08"></a>
-
-### [08 · Ranged enemy](prompts/08-enemy.md)
-
-In one play session, the enemy detected the player at 944.6 cm, fired near 546 cm and hit with all five shots. It retreated at close range, then cleared the target, stopped firing and resumed patrol after separation. The test did not measure the exact loss instant or cover occlusion and damage handling.

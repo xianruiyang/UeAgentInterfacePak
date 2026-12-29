@@ -20,7 +20,7 @@
 
 同一模型，揭题后计量，UAI 各取两次通过的均值，MCP 各测一次。UAI 两组总耗时均略长，独立白盒题多用 0.97% Token。主要差额来自缓存输入，不能直接折算为费用降幅。
 
-[八题原文、验收与结果](docs/benchmarks/README.zh-CN.md) · [基础资源与三张参考图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次测量 CSV](docs/benchmarks/runs.csv)
+[八题概述、素材与成品动图](docs/benchmarks/README.zh-CN.md#tasks) · [用量、调用与耗时](docs/benchmarks/README.zh-CN.md#costs) · [基础资源与三张原图](docs/benchmarks/INPUTS.zh-CN.md) · [逐次记录](docs/benchmarks/runs.csv)
 
 ## 为什么只需要少量操作
 

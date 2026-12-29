@@ -13,6 +13,8 @@
 - `/Game/ThirdPerson/Blueprints` 下有角色、GameMode、PlayerController 三个蓝图。`/Game/Input` 下有 9 个输入、映射和触屏相关文件。
 - **独立单题**　01、02、03、04、05、08 只使用这一组工程输入，02、03 另提供下表中的原图。打开任务所需的 UE 模块，例如 Niagara、PCG 和 Enhanced Input。
 
+<a id="knight"></a>
+
 ## 06 骑士 · 再加 53 个文件
 
 `/Game/Characters/PaladinRootMotion/Mesh` 包含 `Paladin_WProp_J_Nordstrom_RM` 与对应的 `_Skeleton`。同级 `Animations` 目录有 51 条动画。指定待机为 `sword_and_shield_idle__4__RM`，普通连击使用 `sword_and_shield_slash__2__RM`。需自行准备有使用权的源资产。替换角色或动画后只能做同类验证。
@@ -24,6 +26,8 @@
 ## 连续八题 · 从 195 个文件起步
 
 开始前使用 142 个公共文件和 53 个 Paladin 文件。初始没有解题资产。一个代理在同一工程逐题完成，保留当前上下文和前题成果。第 07 题用该代理在第 06 题创建的骑士，因此不导入 M08 的 20 个文件。
+
+<a id="warmup"></a>
 
 ## 揭题前怎么预热
 
@@ -38,17 +42,17 @@
 
 ## 每题素材与要求
 
-下方三张图片均为题目输入。每题的验收方法和实测结果见[测试报告](README.zh-CN.md)。
+下方三张图片分别是第 02、03、07 题的输入原图。[总报告](README.zh-CN.md#tasks)将原图与对应成品并排展示。
 
 | 题目与提示词 | 另需准备或注意 |
 |---|---|
-| [01 自动双开门](prompts/01-door.md) | 基础工程的玩家角色、可接近的出生点和场景。门体与交互逻辑从零创建。 |
-| [02 动态太极材质](prompts/02-material.md) | 图中棋盘格表示查看器的透明背景。只把图片用作构图参考，不能将它采样进材质。 [参考原图](references/dynamic-taiji-material-reference.png) |
-| [03 暗色技能树](prompts/03-ui.md) | 使用原图布局和状态层次。模糊文案和红箭头均不作为目标。 [参考原图](references/dark-skill-tree-ui-reference.png) |
-| [04 Niagara 雷电电球](prompts/04-niagara.md) | 没有指定成品特效、弹体或贴图。自行搭建引导、发射和碰撞场景。 |
-| [05 PCG 样条栅栏](prompts/05-pcg.md) | 没有指定成品栅栏或样条。自行制作可编辑生成器和示例路径。 |
-| [06 骑士移动与连击](prompts/06-knight.md) | 基础工程另加 Paladin 的网格、骨架和 51 条动画。指定待机和普通斩击见[素材清单](INPUTS.zh-CN.md)。 |
-| [07 城堡阶梯白盒](prompts/07-whitebox.md) | 按上方对应模式准备骑士。按图搭建空间，不制作截图中的 HUD。 [参考原图](references/fortress-stairway-whitebox-reference.png) |
-| [08 行为树远程敌人](prompts/08-enemy.md) | 基础工程的玩家和地图。自行建立敌人、行为树、巡逻路线和能验证距离变化的场景。 |
+| [01 自动双开门](prompts/01-door.zh-CN.md) | 基础工程的玩家角色、可接近的出生点和场景。门体与交互逻辑从零创建。 |
+| [02 动态太极材质](prompts/02-material.zh-CN.md) | 图中棋盘格表示查看器的透明背景。只把图片用作构图参考，不能将它采样进材质。 [参考原图](references/dynamic-taiji-material-reference.png) |
+| [03 暗色技能树](prompts/03-ui.zh-CN.md) | 使用原图布局和状态层次。模糊文案和红箭头均不作为目标。 [参考原图](references/dark-skill-tree-ui-reference.png) |
+| [04 Niagara 雷电电球](prompts/04-niagara.zh-CN.md) | 没有指定成品特效、弹体或贴图。自行搭建引导、发射和碰撞场景。 |
+| [05 PCG 样条栅栏](prompts/05-pcg.zh-CN.md) | 没有指定成品栅栏或样条。自行制作可编辑生成器和示例路径。 |
+| [06 骑士移动与连击](prompts/06-knight.zh-CN.md) | 基础工程另加 Paladin 的网格、骨架和 51 条动画。使用[指定的待机和普通斩击动画](#knight)。 |
+| [07 城堡阶梯白盒](prompts/07-whitebox.zh-CN.md) | 按上方对应模式准备骑士。按图搭建空间，不制作截图中的游戏界面。 [参考原图](references/fortress-stairway-whitebox-reference.png) |
+| [08 行为树远程敌人](prompts/08-enemy.zh-CN.md) | 基础工程的玩家和地图。自行建立敌人、行为树、巡逻路线和能验证距离变化的场景。 |
 
 <a href="references/dynamic-taiji-material-reference.png"><img src="references/dynamic-taiji-material-reference.png" width="240" alt="动态太极材质"></a> <a href="references/dark-skill-tree-ui-reference.png"><img src="references/dark-skill-tree-ui-reference.png" width="240" alt="暗色技能树"></a> <a href="references/fortress-stairway-whitebox-reference.png"><img src="references/fortress-stairway-whitebox-reference.png" width="240" alt="城堡阶梯白盒"></a>
