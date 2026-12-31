@@ -1,54 +1,59 @@
-# 运行时 PIE 调试
+# PIE 验证、游玩与调试
 
-[PIE 启动边界](../SKILL.md#共用边界) · [单资产预览](asset-preview.md) · [静态场景](scene-creation.md)
+[启动边界](../SKILL.md#共用边界) · [资产预览](asset-preview.md) · [静态场景](scene-creation.md)
 
-## 默认只用输入、等待和截图
+## 按验证目的选择
 
-按要观察的行为组织序列。一起写启动、定位、执行、编码和恢复。多条路径复用同一会话和步骤函数，逐条核对起点与结果。需要观察后决策才分脚本。连续动作一次录完，切机位再分组。
+- 操作和状态已足够时，用 `s=c.pie.start("check",snapshot="player")`，`r=s.run(steps)`。只按脚本执行，默认不采图、不录像、不录音。`snapshot` 选择返回的状态范围，不是截图。需字段时查[调试](#调试-pie-世界)。
+- 视觉结果才按需取[截图](#截图与结果)，静止画面用 `s.play()` 或在 `run` 中安排 `capture`。需要检查动态过程再录相应区间。听觉是验收内容时才在启动加 `audio=True`。仅查看资产用[预览](asset-preview.md)。
+- 需要根据玩家视听反馈连续决定操作时，读[玩家实玩](pie-player.md)。不要为定点验证自动切换到这个流程。已有机位和世界调试各自按需使用。任何入口均须[结束并确认清理](#结束与恢复)。
 
-## 开始、运行、查看、继续
+## SDK、存档与正式录像
 
 ```python
-s = c.pie.start("current-test")             # 初始化后暂停
-def record(name, steps, **camera):          # 用不同文件名
-    r = s.run([dict(type="capture_start",name=name,interval=.12,**camera),
-               *steps, dict(type="capture_stop",name=name)])
-    print(uai.brief(r))
-    w.check(r,save=name)                    # w=c.work("tmp/session")
-    print(uai.video.encode(r,"tmp/"+name+".mp4"))
-    return r
-
-r = record("motion", [dict(type="input_key",key="W",event="pressed"),
-    dict(type="wait",duration_ms=650), dict(type="input_key",key="W",event="released")],
-    source="pie_output_surface")
+import uai
+c = uai.connect_project()
+s = c.pie.start("visit", snapshot="player")  # 需要游戏声时加 audio=True
+first = s.play()                         # 已暂停的玩家画面，含 HUD
+# 看清后执行。换脚本用 s = c.pie.recover("visit")
+turn = s.play(s.part("K", 120), s.part(ms=350))
+print(turn.summary)
+# 按时间查看 turn.images() 的 (秒, 图像句柄)。有 turn.audio 时听整段。句柄用 read_bytes()
+# 需要正式文件时用 s.play(..., view="tmp/visit/next.mp4") 或暂停图 view="tmp/visit/now.png"
 ```
 
-- `wait` 用游戏毫秒，绝对游戏秒用 `at_seconds`，同刻按声明顺序。按状态推进用下方 until。点击先 `dict(type="input_pointer",position=[x,y])`，再按下、释放 LeftMouseButton。位置从 PIE 左上起，单位物理像素。其他输入见 CMD `docs/active/pie_flows.md`。
-- 动态先在宿主看原速 MP4。用同一次 `functions.exec` 等脚本完成后按成片绝对路径接续 `get_metadata → video_view`，独立片段可一起看。[批量查看示例](asset-preview.md#打开与收尾)。录制与查看首行用 `// @exec: {"yield_time_ms":120000}`。
-- 至少核对两个不同实际采样时刻，覆盖起止与转折。正常播放已看清的变化不用重复导图。疑点先放大或加密对应时段，需无损原帧时用下节方法。确需像素量化时用 `uai.video.review(成片路径,on_rgb=回调)`，回调接收影片秒和原尺寸 RGB 数组，无需另装 OpenCV。[帧时间与测量](video.md#离线查看与测量)
+- 需要根据反馈决定等待多久时，在玩家观察末尾加 `watch_ms=上限毫秒`。输入照常完成，再等待可见突变、运动平息或新声响。`turn.summary` 的 `feedback` 为 `visual/audio/settled/limit`。具体意义看原画面和声音。固定时长用 `s.part(ms=...)`。
+- `turn.save("tmp/visit/one")` 保留完整采集。可用 `from uai.pie_observation import Observation` 后 `turn=Observation.open(c,"tmp/visit/one")`。同一段录制用 `uai.video.encode(turn.receipt,"tmp/visit/one.mp4",collection="play")`，按[视频检查](video.md)打开。文件用新项目相对路径。
+- `part` 返回普通步骤列表。跨段用 `input_key` 的 `pressed` 和 `released`，暂停不消耗游戏时间，恢复推进后才看得到输入效果。绝对点击先传 `dict(type="input_pointer",position=[x,y])` 再传 `s.part("LeftMouseButton",80)`，坐标从视口左上起。用游戏时间推进，避免按墙钟空等。
+
+## 观察已有摄像机
+
+玩家视野外的运动需要另一机位时，用 `cams=s.cameras()` 取现有相机和组件，按返回的 owner、name、active 选 alias，`s.play(view="tmp/visit/side.png",camera=alias)`。也可在输入段录视频。离屏观察不接管玩家视角，不含 HUD。不得将这些信息用作玩家已经看懂引导的证据。
 
 ## 截图与结果
 
-- UI 用上例来源。固定机位传 `source="scene_camera",fov_degrees=65,view_transform=dict(frame="ue_world",dimension=3,unit="centimeter",rotation_format="pitch_yaw_roll_degrees",location=xyz,rotation=pyr)`，对照时固定机位和曝光。
-- `interval` 为游戏秒，采到 stop 或段末。按 game_seconds 编码，不补帧。看 status、missed_frames、failed_frames、max_gap。capture_in_flight 表示读回积压，可调小尺寸或加长间隔。快速转折同步采属性。选组用 `collection=组名`。
-- 静态用 `r=s.run(步骤)`，各状态 capture_start / wait / capture_stop 同次执行。`a=uai.video.encode(r,"tmp/all.png")` 查 pages、collections、issues，每页最多 12 帧。多尺寸首档确认后，其余循环 start、run、close，`start` 的 viewport_width / viewport_height 默认 1280×720。循环内收集 `runs.append(r)`，结束后 `a=uai.video.encode(runs,"tmp/sizes.png")`，按 collections_per_receipt 核对，看 pages，细节有疑问再取原图。
-- 细看加 `crop=(x,y,w,h)`，从左上起且在所选图内。同尺寸全成功时组有 size。取原图用 `r.payload["results"]` 中 type 为 capture_collection 的 g，`r.artifacts[g["frames"][i]["artifact_index"]].materialize(项目相对路径).path`。无 FFmpeg 用 overview_index。落盘失败复用 r。
+- `s.play` 的定时观察默认 12 fps。录声音在启动时加 `audio=True`，该局录像默认带 PIE 独立游戏混音。单段静音传 `audio=False`。不开桌面录制、不切窗口、不操作系统键鼠。检查 status、missed_frames、failed_frames 和实际音画。silent_mix 表示采到了全零，不能据此判音效通过。
+- 同一段多机位用 `r=s.run([*starts,*actions])`，每个 start 为 `dict(type="capture_start",name=组名,source="scene_camera",camera=alias,interval=.1,overview=False)`。玩家含 UI 换 `source="pie_output_surface"` 并去掉 camera；纯玩家镜头用 `"pie_player_camera"`。每组用 `uai.video.encode(r,新路径,collection=组名)`。段末自动停录。只需一条音轨时给其余组传 `audio=False`。
+- `interval` 为游戏秒，按实测时间编码。`s.play` 默认在长帧时限制本局单步，需按原负载运行用 `paced=False`。`s.run` 的采集组按需加 `paced=True`。查看 `max_gap` 和 `gaps`。`sampling_delayed` 表示跨过时隙，`capture_in_flight` 的 `stage` 区分读回和处理积压。不要自行降低要求的采样率。视口默认 1280×720，启动时可传 viewport_width 和 viewport_height。
+- 批量看静态结果用 `a=uai.video.encode(r或收据列表,"tmp/visit/all.png")`。按 pages、issues、collections_per_receipt 核对。细看可加 crop=(x,y,w,h)。无 FFmpeg 用默认拼版 overview_index。按 `r.payload["results"]` 的组 g 取原帧 `r.artifacts[g["frames"][i]["artifact_index"]].materialize(新路径)`。只重试本地保存。
 
-## 确有缺口时使用属性
+## 调试 PIE 世界
 
-暂停时批取 `s.refs("别名片段","属性A","属性B")`，按完整别名和字段取 ref，多实例消歧。已知单一对象时直接在首段脚本中使用。
+只在定位问题、设置实验或确需核实时使用。定点读写用 `s.ref` 和 `s.run(steps)`。需要导出全部属性时才用 `s.run([],snapshot="world")`。经调试改过的位置、状态或输入不能作为正常游玩证据。区分观察机位与人为摆放视角。
 
 ```python
-[root] = s.refs("player.pawn.root_component","RelativeLocation").values()
-x = dict(root["RelativeLocation"],path=[dict(field="X")])
+root = s.ref("player.pawn.root_component", "RelativeLocation")
+x = dict(root, path=[dict(field="X")])
 until = dict(type="wait",duration_ms=1500,until=dict(ref=x,op="changed",value=30))
-steps = [*s.sample(x), *actions, until, *s.sample(x,count=5,interval_ms=80)]
+r = s.run([*s.sample(x), *actions, until, *s.sample(x,count=5,interval_ms=80)])
+print(uai.brief(r))
 ```
 
-- Actor 也可加 .root_component，相对变换受挂接影响。until 逐帧检测，超时仍继续，查 matched/actual。changed 省值看任意变化。可用 gt/ge/lt/le 或数值、布尔 eq/ne。
-- `s.sample(*refs)` 先读，重复时读间等待。`uai.brief(r)` 汇总连续标量为 [游戏秒,起始操作号,值…]。需要精算时从 `r.payload["results"]` 取成功的 property_get 标量 `row["value"]["value"]["literal"]` 和 game_seconds。引用更新只报结构变化。不改快照。普通输入做不到且确需改运行属性才用 property_set，集合成员修改后用新 set_value，读回失败不代表回滚。
+- `ref` 按需取字段索引。多候选用 `s.refs(别名片段,属性名)`，按实际引用选，不猜名。相对位置受挂接影响。until 逐帧检测，超时仍继续，看 matched/actual。可用 changed、gt/ge/lt/le 和数值或布尔 eq/ne。
+- `sample` 立即读再按间隔采样。读回行的 `v=row["value"]` 含类型。`property_set` 用 `value=v["value"]`（例如 `{"literal":70.0}`）。保留完整类型写回时用 `property_write` 和 `value=v`。集合修改后重新取引用。写后读回失败不代表回滚。输入注入、Actor 变换、自定义机位和流程内定时 at_seconds 见 CMD `docs/active/pie_flows.md` 及其插件契约链接。
 
 ## 结束与恢复
 
-- 暂停保留输入，显式释放。跨脚本用 `s=c.pie.recover("current-test")`，未完成的 run 先 `s.resume()`。不重放、不改恢复文件。
-- 结束或叫停 `z=s.close(); print(z.ok,z.payload.get("cleanup_complete"),z.diagnostics)`。对比开工前的 `c.editor.open_assets()` 和 `c.editor.dirty_resources()`。仅处理自己的改动，保留原 dirty、窗口及 Editor override。首次出现 config 标记单列，不擅自保存或丢弃。
+- 桥接器可用 `await eval(load("play"))("resume")` 领取待结算操作。重新加载桥接器后传原 `{name:"visit"}`。查看指定存档用 `"review",{folder:"tmp/visit/实际目录"}`。已结算的输入不要重发。
+- Python 中断先 `s=c.pie.recover("visit")`，未完成的流程用 `r=s.resume()` 领取，勿重放。确认已执行但编码失败时用保留的收据重新编码。
+- 结束或叫停 `z=s.close(); print(z.ok,z.payload.get("cleanup_complete"),z.diagnostics)`。对比前后的 `c.editor.open_assets()` 和 `c.editor.dirty_resources()`。只处理自己产生的改动，保留用户窗口、偏好和原有未保存项。

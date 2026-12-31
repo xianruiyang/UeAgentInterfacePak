@@ -7,11 +7,11 @@
 - [资产提交](hjson-workspace.md#资产编辑)看 `readback[].result.compile_status`。单独执行 `niagara.compile_refresh_settle` 看 `payload["compile_status"]`。保存成功、validation.is_valid 或定义资产有效不能证明使用者编译已通过。
 - 原生问题用 `c.content_graph.diagnostics(target=资产路径)`。kind=diagnostic 才是问题，coverage.sources 看 owner/context/status。observed 只证明读到原生状态。查询不触发编译或运行。保留日志不证明当前图已执行。不可用、未完成、过期或不适用不当成功。
 - 材质 pending 看 material_compile。UE 5.9 editor_preview 若为 unapplied_editor_changes_preserved 或 refresh_unconfirmed，保留编辑器改动，另核实预览。Niagara 原生修复以诊断中的发射器名、消息及 fix 描述唯一匹配 `stack_issue_fix` 的 emitter_handle_id/issue_id/fix_id。
-- 运行验证遵守 [PIE 启动边界](../SKILL.md#共用边界)。场景专项见[场景设计](scene-creation.md#从空间设计到ue搭建)。
+- 运行验证遵守 [PIE 启动边界](../SKILL.md#共用边界)。
 
 ## 运行与视觉任务
 
-观察路径在入口选择；具体操作分别见[资产预览](asset-preview.md)、[场景制作](scene-creation.md)和[运行时 PIE](pie.md)。
+按交付物选择[资产预览](asset-preview.md)、[场景取景](scene-view.md)或[运行时 PIE](pie.md)。场景按[成品验收](../../ue-essential-knowledge/references/07-world-level-rendering/scene-visual-design.md#成品验收)亲自看最终画面，复刻需同原图对照。
 视觉结论必须来自实际打开并查看的目标画面。capture完成、文件存在或结果中的`verified`等状态，
 只证明对应工具合同，不证明模型看过或判断过画面；导入、编译成功也只说明相应处理完成。
 无法辨认目标的黑图、遮挡、尺度不足、镜头在实体内或近墙裁切等画面，不能计为所问关系通过。
@@ -32,8 +32,8 @@
 只有缺少会影响当前判断的知识时才补读：
 
 - [ue-essential-knowledge](../../ue-essential-knowledge/SKILL.md) 提供 UE 关键基础知识、关卡设计原理与跨系统关系，不维护 UAI 操作流程。
-- [ue-kb](../../ue-kb/SKILL.md) 提供版本敏感、source-backed 资料与来源检索：按所加载的知识包定位 manifest，检索运行时交给当前有效的 `kbcli-knowledge-base`，重要结论由 fetch 原文支撑。历史教程的固定轮次、制作顺序、阈值和检查清单是参考方法，不自动成为当前任务要求。
-- Niagara 需要[效果拆解与选材原则](../../ue-essential-knowledge/references/05-niagara-vfx/index.md#通用原则)、[专题与版本来源](../../ue-kb/references/Supplemental/Niagara/niagara.md)或 [B+ 教程拆解](../knowledge/niagara-bplus/SKILL.md)时按缺口选读。当前工程的[选材、改值和观察](hjson-graphs.md#niagara-选材与返修)以实际对象为准。
+- 选装 `ue-kb` 后，可用[版本资料与来源检索](https://github.com/xianruiyang/UeAgentInterfacePak/blob/v2026.12.31/skills/ue-kb/SKILL.md)。按所加载的知识包定位 manifest，检索运行时交给当前有效的 `kbcli-knowledge-base`，重要结论由 fetch 原文支撑。历史教程的固定轮次、制作顺序、阈值和检查清单是参考方法，不自动成为当前任务要求。
+- Niagara 需要[效果拆解与选材原则](../../ue-essential-knowledge/references/05-niagara-vfx/index.md#通用原则)、[可选专题与版本来源](https://github.com/xianruiyang/UeAgentInterfacePak/blob/v2026.12.31/skills/ue-kb/references/Supplemental/Niagara/niagara.md)或 [B+ 教程拆解](../knowledge/niagara-bplus/SKILL.md)时按缺口选读。当前工程的[选材、改值和观察](hjson-graphs.md#niagara-选材与返修)以实际对象为准。
 - 当前命令、字段和工作区操作由本 skill 及 Plugin/CMD 的正式合同说明；当前项目状态由公开 UAI 结果说明。
 
 不因是 UE 任务就默认读取全部索引或教程。知识资料不能替代当前 UAI readback，UAI 结果也不替代版本事实查证。

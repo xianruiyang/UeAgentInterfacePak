@@ -2,7 +2,7 @@
 
 # Getting the UE 5.9 release
 
-The main branch targets UE 5.9.0 on Windows. [Download the complete ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) and [install](INSTALL.md) plugin 0.8.0 and Python SDK 0.9.0 together.
+The main branch targets UE 5.9.0 on Windows. [Download the complete ZIP](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-UE5.9.0-Win64-Source.zip) and [install](INSTALL.md) plugin 0.9.0 and Python SDK 0.10.0 together.
 
 For a pinned Git checkout, keep the two submodule commits selected by this package. Run `git submodule update --init --recursive` from the repository root. GitHub’s automatic source archives omit those components.
 

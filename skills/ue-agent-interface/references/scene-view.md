@@ -9,8 +9,9 @@
 
 ### 核对画面
 
-- 先看主体是否入画、被遮挡或裁切。场景视口看尺度、遮挡和受光，[资产预览](asset-preview.md)隔离网格、材质槽或动画，能复用同一张图就复用。`viewport.ray_trace` 可辅助定位，碰撞面可能不同于可见表面。最小化时依 T45 指定冷尺寸并以截图回执为准。
-- 用正式地图实例、玩家来向和正式灯光。角色只在运行时出现，区分预览与[场景取证](../../ue-essential-knowledge/references/07-world-level-rendering/lighting-and-exposure.md#给人物实际活动的空间布光)范围。注明辅助显示用途，不为截图补光。仅输入、交互或游戏逻辑等需要运行证据且已获授权时进入 [PIE](pie.md)。
+打开最后一次修改后的实际交付画面，按[成品验收](../../ue-essential-knowledge/references/07-world-level-rendering/scene-visual-design.md#成品验收)判断。保持目标画幅、视点、显示、曝光和后期。还原时与原图并看，移动镜头看原速实录。用诊断视图定位后回到交付视图确认。
+
+需要辨认遮挡、接面或其他来向时换角度。[单资产预览](asset-preview.md)辨认网格和槽位，`viewport.ray_trace` 辅助定位碰撞面。最终观感看地图中的组合。对仅在运行中出现的内容，按[授权](../SKILL.md#共用边界)取证并说明观察范围。
 
 ### 对照前台和恢复
 

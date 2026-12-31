@@ -1,45 +1,42 @@
 # 场景制作
 
-本页维护通过 UAI 将场景设计落实到 UE 对象、组织和公开操作的方式。布局、构造和可见关系通常在 Editor 状态下处理；
-需要运行证据时仍遵守 [PIE 启动边界](../SKILL.md#共用边界)，静态复核不自动授权试玩。
+## 场景创作、按图还原与验收
 
-只动已有 Actor 时用[关卡草稿](level-edit.md)。搭建时按当前工作选用。
+按交付范围选读。只讨论设计时留在设计层。已有设计从当前问题接续。
 
-- [分配对象与搭建](scene-actors.md) · [基础体](scene-modeling.md) · [可改实体](scene-solids.md) · [CubeGrid](cubegrid.md)
-- [重导与替换](scene-replacement.md) · [空间与通行](scene-spatial.md) · [视口取景](scene-view.md)
+**完整关卡的美术白盒要能从头玩到结局。** 先按[可玩内容与状态承接](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#可玩内容与状态承接)确定玩家实际能做什么，再把一次完整行动连同失败、反馈、恢复做进代表场所。只有明确限定的布景、局部或构图任务才按局部交付。
 
-## 与 UE 基础知识的分工
+强调弱引导时，先在[不透露路线的试玩](../../ue-essential-knowledge/references/07-world-level-rendering/level-layout-and-player-guidance.md#局部决策与引导)里查玩家为何行动。类魂箱庭另见[从冒险到返回](../../ue-essential-knowledge/references/07-world-level-rendering/interconnected-action-levels.md)。
 
-[场景设计与制作阶段](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md)维护概念、功能空间、阶段职责及 UE 与外部软件的分工。
-房区怎样接入路线见[关卡布局与玩家引导](../../ue-essential-knowledge/references/07-world-level-rendering/level-layout-and-player-guidance.md)，尺寸、碰撞与接边见[白盒与通行](../../ue-essential-knowledge/references/07-world-level-rendering/blockout-and-traversal.md)。
-光照和视口问题从[关卡知识入口](../../ue-essential-knowledge/references/07-world-level-rendering/index.md)选读，角色控制、检查点与存档见[游戏框架与状态](../../ue-essential-knowledge/references/10-gameplay-framework/index.md)。
-空间坐标、脚点、边界和净空的推理按需使用当前环境可用的 `understand-space`。
-这里只维护实际执行方式，不复制设计原理，也不把知识阅读或新文档设为每次操作的前置阶段。
+- **从无到有**看[各阶段做到哪里](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#从背景到具体场景的设计链)。多区域先定[全局关系](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#全局设计)，选一个代表性场所做深再扩展。单个场所从[活动、画面和玩法](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#局部设计)构思。
+- **画面创作**看[视觉设计](../../ue-essential-knowledge/references/07-world-level-rendering/scene-visual-design.md#视觉设计)。**按图还原**先看原图，按[参考图还原](../../ue-essential-knowledge/references/07-world-level-rendering/scene-visual-design.md#参考图还原)找机位与大形。还原可探索空间时，另处理单图看不到的接面和走法。
+- **已有布局**按[白盒目标选形体与刻度](scene-actors.md#白盒与尺度)。可玩内容把[关键行动](../../ue-essential-knowledge/references/07-world-level-rendering/level-layout-and-player-guidance.md#从场所到可玩的区域)落实到[对象与行为](scene-actors.md#把设计约束落到对象和-workspace)。
+- **已有场景**仅改布局用[地图与摆放](level-edit.md#地图与摆放)。换资产用[替换与引用](scene-replacement.md#资产替换与引用承接)。只看效果直接[取景核对](scene-view.md#核对画面)。
 
 ## 从空间设计到UE搭建
 
-从[设计链](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#从背景到具体场景的设计链)取得本轮功能空间的用途、使用者或设备、与邻层邻区的实际接点。制作脚本按各输入的本义取数。路线站点确定经过的位置，高程线给出标高，房名和网格标签用于定位；这些信息单独不足以推出楼板轮廓、梯段、平台、墙或门的位置。将已定轮廓、完成面和接点按 SVG 单位、原点和轴向转换到 UE。具体场景搭建承接美术白盒已定的关系，需调整时按[阶段衔接](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#阶段衔接与回流)回到对应来源。原画透视或截图像素不足以确定实际尺寸。
+按[二维与三维分工](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#二维与三维如何配合)找出最影响布局的疑问。用[简化形体](scene-actors.md#白盒与尺度)把活动占用、空间边界、遮挡、邻区与主要光照放在一起，从[目标视角](level-edit.md#看场景)看实际组合。已知关系可合批，独立小改直接完成。
+
+逐区试摆带上邻区的遮挡和阻挡。接近、操作、失败与离开要能连起来。续改既有工程时，先区分设想、已放置和实际生效的状态。依赖先前结果的检查跟着当前关卡、实例与状态走，未变的独立查询可合批。局部结果改变跨区视线、通行或状态时，先[调整相关设计](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#阶段衔接与回流)，再推广到条件相同处。交付时核对整个约定范围。
+
+复杂遮挡难辨时，可用 `image-reading` 理清可见边界。深度、尺度或坐标转换存疑时，可用 `understand-space`。已有判断足够就沿用。
 
 ### 选择制作单位并保留阶段身份
 
-按[阶段归属与制作单位](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#阶段内容的归属与替代)确定对象边界。Actor `folder_path` 统一采用“场景内容根/阶段/可选多级子目录”；每个场景内容Actor都须在一个阶段文件夹下面，阶段内层级按实际需要安排。导入到工具默认位置的正式内容归入此结构；标签仅辅助查询，不替代文件夹归属。灯光、机关及共享玩法也在所属阶段内分组，不在场景根下另设绕过阶段的分类。需要独立替换的墙、地坪、屋面或陈设保留分别定位的对象身份，组件跟随所属Actor，不能等退场时再从整区网格猜归属。阶段切换用下节现有入口组合，不为分类先启动Data Layer或子关卡开发。
-
-按[制作单位](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#制作单位与ue外部软件的分工)选择实际写入对象：布局编辑Level Actor及组件，部件内容编辑网格或材质资产，整体行为或复用组合编辑相应Blueprint/组件。需要随角色或机构运动的装备沿真实组件、父对象和socket建立挂接，使用当前导出及所属公开入口；文件夹分组不承担装配关系。
+[独立修改与共同运动](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#制作单位与ue外部软件的分工)决定用实例、组件或整体资产。采用分阶段交付时，按[阶段归属](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#阶段内容的归属与替代)在同一份草稿写[实例文件夹](scene-actors.md#阶段归属)。普通改摆沿用现有组织。
 
 ### 阶段隐藏、停用与恢复
 
-仅在替换或恢复时查[阶段切换](scene-stages.md)。先按对象身份确认范围并保留待变更的原值，分别处理显示、碰撞和行为，保留仍在使用的对象。旧内容退场后再看新组合。流送和资源释放另见[加载边界](scene-actors.md#流送与分区)。
+只处理被替换的对象，分别确认显示、碰撞和行为，保留仍被引用的实例与恢复所需原值。操作见[阶段切换](scene-stages.md)。[流送](scene-actors.md#流送与分区)另按实际加载需求处理。
 
 ## 制作中按问题取得反馈
 
-按本批空间实际承担的作用选读回。结构与使用空间看已放置的几何、位姿、支承面和相邻开口；通行有疑点时在实际接点查脚下碰撞或角色净空。对依靠设备、机关或其他角色发挥作用的空间，查相应实例的操作面、配置、绑定及受影响对象，即使玩家不进入该处也能核实这些关系。可见信息与受光按[实际查看与有效画面](verification-and-knowledge.md#运行与视觉任务)查看。只有运行获授权且确需时才核实际交互或状态切换；仅有配置读回时说明已接入的行为和仍未验证的运行效果。
-
-引导疑点明确来向、当前目标、相机以及有关门、机关、奖励、人物事件和威胁状态，选择真正改变判断的访问顺序、遭遇后位置或回返出口。通行目标与额外收益分别定位；先前经历和结束位置不能仅由设计预设为事实。一处入口或总览图不代表其他差异视角，不机械采集全部入口与状态组合；具体设计原则由[路线与玩法选择](../../ue-essential-knowledge/references/07-world-level-rendering/level-layout-and-player-guidance.md)维护。
-
-已有有效信息足够就继续搭建，仅补改变后的关系或尚存疑点。新旧叠置的诊断图不作新组合完成证据，退场后只重取受影响画面；不为每件物体固定拍摄，也不以密集查询或全场巡检代替设计。反复微调仍无法解释问题时，返回设计、对象归属或实际绑定。
+- 画面有差距时，保留主机位，区分取景、形体与受光的影响。实际玩法接替展示用占位时，核对两者的可见物、碰撞、提示和光源，尤其是触发、离开和重进后还剩什么。
+- **落位前**先查[原位与邻接](scene-spatial.md#落位前看什么)，在草稿或建模源检查本批内部和与旧物的[接面、重面](level-edit.md#重面检查)。发现冲突就定位实际部件和生成依据，连同受影响的同类实例修正。分批替换后按最终装配复查，区分中途新旧件混用、共用制作原点与运行时确实同时可见的重面。
+- 状态影响结果时，用实际入口、相机、行为和状态判断。仅在[授权范围](../SKILL.md#共用边界)内取运行证据，编辑器观察可完成的任务留在编辑器。
 
 ## 保存与交付边界
 
-后续编辑留下 dirty 地图时，按[仅保存既有资源](hjson-recovery.md#仅保存既有资源)只保存该地图。
-设计被实际关系推翻时，按[阶段衔接与回流](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#阶段衔接与回流)在已授权范围返回所属设计或构造输入；保留仍有效的结果，收窄已被推翻的结论，不自动重做全场。
-交付按[目标质量与组合反馈](../../ue-essential-knowledge/references/07-world-level-rendering/scene-production-stages.md#选型与组合反馈)说明哪些功能空间及接面已落图、实际核到了什么、哪些作用仍未验证。静态路线线段、Actor 数量和保存回执只能说明各自的布局或写入事实；仅完成源码、资产或工具准备时，说明尚未绑定的关卡实例。局部修补只覆盖受影响部分。用户停止检查时保留未覆盖范围。通用证据复用、后续修改的影响和收尾由[验证与知识](verification-and-knowledge.md)维护。
+可玩关卡以最终玩家入口跑通各路线和改变去向的状态。先关闭额外引路，按[选择与确认](../../ue-essential-knowledge/references/07-world-level-rendering/level-layout-and-player-guidance.md#局部决策与引导)检查，再验辅助显示随任务和机关变化，接到可行走的站位，保持提示和交互一致。已知坐标的脚本实走只能证明通行。
+
+复用提交的保存与读回结果。后续编辑留下 dirty 地图时按[保存既有资源](hjson-recovery.md#仅保存既有资源)处理。交付前亲自看[最终成品](../../ue-essential-knowledge/references/07-world-level-rendering/scene-visual-design.md#成品验收)，复刻要对照原图。说明实际效果、重要推断和未验证项。修改后只补受影响的[证据](verification-and-knowledge.md#运行与视觉任务)。

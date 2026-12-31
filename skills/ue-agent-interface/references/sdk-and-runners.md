@@ -17,18 +17,21 @@ with uai.connect_project() as c:
 
 **取结构直接 `print(uai.brief(d))`，不要先打印整份文件**。同处新增用 `rows=w.addable(o,集合,名称列表,file=文件名)`。按序核对 entry、needs、choose。用 `d=c.draft(o,row)`，同文件复用，`d.add(row,键,properties={组:{字段:值}},values={引脚:值},links={输入:(源键,输出)})`。唯一归属可省 file。字段不明只查 `w.rules(o,键路径或路径列表,file=文件名)`。候选和规则直接传 `uai.brief`。
 
-用 Codex 时将脚本执行和看图合在同次调用，长任务首行 `// @exec: {"yield_time_ms":120000}`。可复用以下函数，cmd 末步运行目标脚本，images 只给当次成功后要看的新文件绝对路径。
+用 Codex 时把执行、收尾、打开产物放在同一个 `functions.exec`。首次保存下面的 run，后续复用。末步运行目标脚本，images 只传本次要看的新图绝对路径。
 
 ```js
+// @exec: {"yield_time_ms":120000}
 async function run(cmd, images=[]) {
   let r=await tools.exec_command({cmd,yield_time_ms:30000})
   while(r.session_id){
-    text([r.session_id,r.output])
+    if(r.output) text([r.session_id,r.output])
     r=await tools.write_stdin({session_id:r.session_id,chars:"",yield_time_ms:90000})
   }
   text([r.exit_code,r.output])
   if(r.exit_code===0) for(const path of images) image((await tools.view_image({path})).image_url)
+  return r
 }
+store("uai.run", "("+run.toString()+")")
 ```
 
 ## Result 与文件产物
@@ -37,11 +40,11 @@ async function run(cmd, images=[]) {
 
 ## 同次续读
 
-用[上面的调用方式](#连续-sdk-操作与环境)保存和复用 run。若外层提前返回，用 `functions.wait` 续读，进程返回 session_id 则由 run 在本次调用内等到退出。
+回合执行用 `const r=await eval(load("uai.run"))(cmd,images)`。录制、构建等仍用首行 `// @exec: {"yield_time_ms":120000}`，成功后原地接[视频查看](asset-preview.md#打开与收尾)。外层返回 cell_id 用 `functions.wait` 接原调用。进程的 session_id 由 run 收到退出。等待间隔按下一次有效判断安排，不用毫秒级提前返回、另发查询或再启动脚本。
 
 ## 按需查阅
 
 - [环境与 runner](sdk-environment.md) · [Editor 启停](editor-lifecycle.md) · [验证与知识](verification-and-knowledge.md) · [冲突或部分提交](hjson-recovery.md)
 - [导入与设置](project-and-import.md) · [Fab](fab.md) · [缩略图](asset-browser.md) · [骨轨与换手](motion-hjson.md) · [穿插](motion-checks.md#骨骼动画网格自穿插)
-- [阶段切换](scene-creation.md#阶段隐藏停用与恢复) · [视口](scene-view.md#形成目标画面) · [模拟时间与原帧](preview-capture.md) · [多片对照与离线测量](video.md)
+- [场景制作](scene-creation.md) · [阶段切换](scene-stages.md) · [视口](scene-view.md#形成目标画面) · [模拟时间与原帧](preview-capture.md) · [多片对照与离线测量](video.md)
 - 多份原始结果或草稿可用 `uai.brief({"标签":r, "另一项":d})` 合看。摘要用于定位，实际检查用原结果。`c.probe()` 只返回 bool。`io_timeout_seconds` 控制通信等待。

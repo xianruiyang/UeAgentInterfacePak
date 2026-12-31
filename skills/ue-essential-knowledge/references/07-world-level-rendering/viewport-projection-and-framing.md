@@ -4,7 +4,7 @@
 
 透视投影随深度产生近大远小；正交投影保持平行线，同尺寸对象不因远近改变屏幕尺度。正交视图适合看平面关系、标高和对齐；透视视图适合判断玩家能看到的入口、纵深与遮挡。二者可以观察同一场景，但尺寸感和构图不能直接互相替代。参见 [Epic：Using Editor Viewports](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-editor-viewports-in-unreal-engine)。
 
-FOV、相机位置和画幅共同决定透视构图。提高 FOV 与后退相机不是同一种变化：两者对近远物体的相对大小和边缘变形影响不同。水平 FOV、垂直 FOV、Cine Camera 的焦距与传感器尺寸也不是可互换数值；涉及具体计算时先确定正在使用的相机与投影参数。
+同一视点改变 FOV 会改变取景范围。前后移动视点还会改变近远物体的相对大小和遮挡。先区分水平与垂直视角、画幅、Cine Camera 的焦距与传感器尺寸。按图搭建见[参考图还原](scene-visual-design.md#参考图还原)。
 
 ## 窗口、渲染目标与输出画幅
 

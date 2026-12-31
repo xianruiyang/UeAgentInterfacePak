@@ -2,7 +2,7 @@
 
 # UE 5.9 版本选择
 
-主线面向 Windows 上的 UE 5.9.0。[下载完整源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip)后，按[安装指南](INSTALL.zh-CN.md)一起安装插件 0.8.0 和 Python SDK 0.9.0。
+主线面向 Windows 上的 UE 5.9.0。[下载完整源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-UE5.9.0-Win64-Source.zip)后，按[安装指南](INSTALL.zh-CN.md)一起安装插件 0.9.0 和 Python SDK 0.10.0。
 
 用 Git 获取指定版本时，保留分发仓库记录的子模块提交。在仓库根目录运行 `git submodule update --init --recursive`。GitHub 自动生成的源码压缩包缺少这两个子模块。
 

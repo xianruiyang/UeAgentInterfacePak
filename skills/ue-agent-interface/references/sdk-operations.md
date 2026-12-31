@@ -2,6 +2,8 @@
 
 ## 非 PIE 长任务与恢复
 
+让 SDK 等到下一项可判断的结果。回调只处理新信息。就绪信号会立即返回，轮询周期含上次请求和回调耗时。宿主等待见[同次续读](sdk-and-runners.md#同次续读)。
+
 常规 `asset.apply`、`world.scene_context` 直接读业务结果。新建或切换地图后，同一客户端首次依赖该地图的操作自动等待完成，单次 CLI 直接返回终态。仅单独提交地图切换且无后续读取时，用 `result.operation.finish()` 收尾。
 其他返回句柄的有限操作用 `handle = result.operation`。终态信号为 `uai.command.result.v1` 用 `handle.finish_result().raise_for_error()` 取业务结果，其余用 `handle.finish(timeout=...)` 取领域收据。两者都负责释放。
 持久 Editor 会话用 `handle.wait(until=...)` 等 policy 就绪信号；`asset_editor/open` 的就绪是

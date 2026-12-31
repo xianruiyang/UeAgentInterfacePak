@@ -2,7 +2,7 @@
 
 ## 地图与摆放
 
-已有网格、基础体、蓝图类、灯光、相机共用这条路径。需新几何才查[独立建模](scene-modeling.md#基础体)。
+已有网格、蓝图类、灯光、相机可直接摆放。设计或还原见[场景制作](scene-creation.md)，带刻度的白盒见[形体选择](scene-actors.md#白盒与尺度)。
 
 当前地图取 `w.check(c.world.summary())["worlds"]` 中编辑器 `object_path.split(".")[0]`。仅新建或切换才在处理已有改动后执行：
 
@@ -42,7 +42,7 @@ shot = uai.video.capture(c,"tmp/shot.png",view=view,parameters=dict(render_width
 print(shot["path"])
 ```
 
-构图迭代先用宽 640–960 的等比例图，细节存疑与最终验收再看足尺寸。静态构图可加 `temporal_check="off"` 到 parameters。每次用项目相对新路径，临时取景自动恢复。固定角度把 look_at_cm 换成 `rotation_degrees=[pitch,yaw,roll]`。显示异常查[视口](scene-view.md#形成目标画面)。
+构图迭代用等比例小图，细部与交付亲自看足尺寸[最终画面](scene-view.md#核对画面)。静态构图可在 parameters 加 `temporal_check="off"`。用项目相对新路径，临时取景自动恢复。固定角度时用 `rotation_degrees=[pitch,yaw,roll]` 替换 `look_at_cm`。
 
 ## 直接编辑分片
 
@@ -59,7 +59,7 @@ print(shot["path"])
 
 ## 重面检查
 
-对当前地图已保存的本地草稿做检查。省略 `regions` 时覆盖改动影响的旧、新位置与邻域，也可指定世界坐标区域。
+安排几何时先确定外露面的唯一归属。对新增、移位、替换等尚未覆盖的接面，在提交前查询当前地图落盘的本地草稿。省略 `regions` 覆盖改动前后位置与邻域，也可指定世界区域。成组导入或合并还要在建模源检查网格内部，尤其是拼缝和被埋入却仍保留的面。
 
 ```python
 r = c.world.scene_context(input={"workspace_root":o, "surface_overlap":"fragments"}).raise_for_error()
@@ -68,4 +68,4 @@ surface = r.payload["analysis"]["surface_overlap"]
 
 `exists` 可在首次确认重面后返回，`fragments` 返回分组位置。结合 `presence`、`region_coverage_complete` 和 `limitations` 判断同向共面、近面与未查范围。区域粗查或其他几何事实按需用 `world.geometry_overlap`。
 
-用 `c.asset.apply([o])` [提交](hjson-workspace.md#资产编辑)，核对 `status`、`issues`，重开比对分片、实例与改动值。常规提交无需绑定或重跑重面检查。见[完成面与连接](../../ue-essential-knowledge/references/07-world-level-rendering/blockout-and-traversal.md#完成面与连接) · [静态网格重导](scene-replacement.md#重导关卡引用的静态网格) · [空间查询](scene-spatial.md)。
+`c.asset.apply([o])` 后核对 `status`、`issues` 和相关[读回](hjson-workspace.md#资产编辑)。已有结果足够就复用，必要时重开对应分片。重面检查不随每次提交重跑。见[接面](../../ue-essential-knowledge/references/07-world-level-rendering/blockout-and-traversal.md#完成面与连接) · [重导](scene-replacement.md#重导关卡引用的静态网格) · [空间查询](scene-spatial.md)。

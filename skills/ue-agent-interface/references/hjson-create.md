@@ -23,7 +23,7 @@ d.save()
 - 自绘素材先用 `importlib.util.find_spec("PIL")` 检查 Pillow。它是可选制图依赖，与 SDK、NumPy 分开，缺哪项补哪项。
 - Widget Blueprint 是蓝图。控件在 `widgets.hjson`，同一容器 `key=["widgets"]` 用 `where.names` 查齐类型。复用同一 `d=c.draft(o,"widgets.hjson")`，每次 `v=d.add(row,实例名)`，按需设 `v["parent"]=父实例名`、`v["make_variable"]=True`。根用面板。实例键默认也作成员名，优先用带用途的名称，避免与继承属性重名。
 - 每种控件和槽位存一个代表项。父容器决定槽位。合查用 `paths=[["widgets",a,"properties"],["widgets",b,"slot","properties"]]; print(uai.brief(w.rules(o,paths,file="widgets.hjson",save="props")))`。批量写好后 `d.save()`。控件变量查 `[f"Get {k} (Self)" for k in keys]`，核对输出键 k，事件查 `OnClicked (实例名)`。界面与图表一次提交。
-- 交互与尺寸用 [PIE 批量合图](pie.md#开始运行查看继续)，多尺寸先合看状态变化，尺寸或细节存疑再看对应原图。要观察 Designer 时读[预览](preview-types.md#umg)。
+- 交互与尺寸用 [PIE 批量合图](pie.md#截图与结果)，多尺寸先合看状态变化，尺寸或细节存疑再看对应原图。要观察 Designer 时读[预览](preview-types.md#umg)。
 
 ## 蓝图声明和连线
 

@@ -21,7 +21,7 @@ print(v.closed["cleanup_complete"], shot)
 **一次录完并看成片。** 在 Codex 用同一次 `functions.exec`，首行 `// @exec: {"yield_time_ms":120000}`。用[已有执行循环](sdk-and-runners.md#连续-sdk-操作与环境)等脚本退出，成功后直接看这批新片。短间隔提前返回、单独等每段会重复计入上下文。多个独立短片可 `await Promise.all(片单.map(view))`。宿主支持视频理解且允许传文件时可用下例，Python 端无需解码。
 
 ```js
-async function view({path, fps, resolution, start=0, end}) {
+async function view({path, fps, resolution, start=0, end, sound=false, cursor}) {
   const k="clip/"+path, api="mcp__codex_apps__video_understanding_"
   let source_ref=load(k)
   if(!source_ref){
@@ -30,14 +30,16 @@ async function view({path, fps, resolution, start=0, end}) {
     if(!source_ref) return text(m.content)
     store(k,source_ref)
   }
-  const v=await tools[api+"video_view"]({source_ref,modalities:["frames"],start,end,fps,resolution})
+  const v=await tools[api+"video_view"]({source_ref,modalities:sound?["frames","audio"]:["frames"],start,end,fps,resolution,cursor})
   text(path)
   for(const a of v.content) if(a.type==="image") image(a)
+    else if(a.type==="audio") audio(a)
     else if(a.type==="text") text(a.text)
 }
+store("uai.view", "("+view.toString()+")")
 ```
 
-用原速成片判断运动，按变化选帧率和画幅。上例用于无声短片，path 取绝对路径。疑点用同一引用看更密的局部，分页按 next_cursor 续看，涉及声音还要听[同期音轨](video.md#录制-mp4-和同步对照)。需要数值先取 UE 读值，确需测像素或离线查看见[专节](video.md#离线查看与测量)。
+用原速成片判断运动，按变化选帧率和画幅。复用 `await eval(load("uai.view"))({path,fps,resolution,sound:true})`，path 取绝对路径，静音片省略 sound。疑点用同一引用看更密的局部，分页按 next_cursor 续看，涉及声音还要听[同期音轨](video.md#录制-mp4-和同步对照)。需要数值先取 UE 读值，确需测像素或离线查看见[专节](video.md#离线查看与测量)。
 
 窗口按 `managed` 接续，最后持有者负责关闭，用户窗口只借用。超时或清理异常用 `v.handle.recovery_name` 和[长任务恢复](sdk-operations.md)核实，勿重放。核对 `c.editor.open_assets()`。关窗不保存或丢弃内容修改。
 

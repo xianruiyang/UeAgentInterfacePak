@@ -6,7 +6,7 @@
 
 ## 阶段隐藏、停用与恢复
 
-复用Level的HJSON workspace，不新增阶段指令、统一停用字段或整区容器。按当前区域的替换关系定位Actor及组件；留作旧阶段备份的对象保留原归属，继续使用的玩法或构件则保持实例身份、修改 `folder_path` 迁入接收阶段，保留恢复所需原归属后再处理旧阶段，不动未涉及的集合行。迁移文件夹不改变显示、碰撞或行为。只作临时显示对照可用 `asset.open(at=地图包, profile_id="scene_editing")`；涉及碰撞、导航或其他完整属性时使用 `llm_authoring`，不能向精简profile硬补字段。
+沿用原 Level 工作区。保留作恢复的实例留在原阶段。继续使用的实例保留身份及引用，在旧内容退场前改 `state.folder_path` 迁入[接收阶段](scene-actors.md#阶段归属)，保留恢复所需原值。文件夹不改变显示、碰撞或行为。临时显示对照可用 `asset.open(at=地图包, profile_id="scene_editing")`，处理碰撞、导航等完整属性用 `llm_authoring`。
 
 1. 从当前导出保留实际要改的Actor/组件身份、字段原值及预期退场值，供本次操作与恢复使用；需要跨轮或协作恢复时才写入已有记录。碰撞保留原配置，包含继承标志、profile、启用状态、对象类型和通道响应，承接原生归一化可能联动的值。无需复制全图或另建通用状态系统。新阶段创建需要先刷新时，保留这个中间状态，不把重叠画面作为完成证据。
 2. 静态白盒退出显示用Actor `bHidden` 和各相关组件 `bVisible` / `bHiddenInGame`；退出碰撞用原生 `BodyInstance` 的无碰撞配置。StaticMeshComponent还须在同批明确 `bUseDefaultCollision=false`，否则网格资产默认碰撞仍可能覆盖实例设置。重叠与阴影分别处理；旧照明、导航贡献及烘焙残留按其实际owner处理，不由隐藏网格推定已清除。字段、碰撞profile及恢复方式见CMD `t26_level_world_domain.md` 的阶段操作节，保留原导出的类型与无关值。

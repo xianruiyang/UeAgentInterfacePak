@@ -3,7 +3,7 @@
 # ![UAI · 用 HJSON 编辑 Unreal Engine 资产](docs/images/uai.zh-CN.svg)
 
 <p align="center">
-  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>下载 UE 5.9 源码</strong></a>　<a href="docs/INSTALL.zh-CN.md">安装</a>　<a href="#showcase">作品</a>　<a href="#by-task">八题实测</a>　<a href="docs/releases/2026-12-29.zh-CN.md">更新</a>
+  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-UE5.9.0-Win64-Source.zip"><strong>下载 UE 5.9 源码</strong></a>　<a href="docs/INSTALL.zh-CN.md">安装</a>　<a href="#playtesting">PIE 试玩</a>　<a href="#animation">骨骼动画</a>　<a href="#by-task">八题实测</a>　<a href="docs/releases/2026-12-31.zh-CN.md">更新</a>
 </p>
 
 AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara 特效和关卡，按需读取，批量提交。
@@ -50,12 +50,31 @@ AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara �
 </details>
 
 <a id="showcase"></a>
-
 <a id="效果一览"></a>
 
-## 阶段展示
+## UAI 还能做什么？
 
-### V0.0.3　·　首次收录 2026-12-23
+<a id="playtesting"></a>
+
+### 从玩家视角试玩关卡
+
+**裂谷学院**　·　关卡搭建与试玩 **GPT-6.3 Astra**　·　2026-12-31
+
+关掉引导线，模型能找到并击败第一个敌人吗？这次编辑器内试玩（PIE）只根据玩家画面、界面提示和游戏声音决定下一步。看画面下方的按键记录，可以跟着它冲上楼梯、进入公共讲堂，挨了一击后近身反击。
+
+[![裂谷学院试玩，角色进入公共讲堂并击败首敌，画面下方显示实际按键和时长](docs/showcase/pie/rift-academy.webp)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-PIE-Rift-Academy.mp4)
+
+**[53 秒有声试玩短片 ↗](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-PIE-Rift-Academy.mp4)**（MP4，33.4 MiB）　·　**[B 站完整版 · 关卡设计、搭建与全程试玩 ↗](https://www.bilibili.com/video/BV14E2Uz7E7T/)**
+
+每次操作结束后，游戏会暂停，模型可以保持按键、回看刚才的细节，或等画面和声音有变化再做决定。需要调试时，还可以查看已有摄像机或读取运行中的世界状态。[了解 PIE 用法](skills/ue-agent-interface/references/pie.md)
+
+<a id="animation"></a>
+
+### 制作骨骼动画
+
+选择骨骼或所持道具上的作用点，用少量目标描出轨迹，再给每段动作安排发力节奏。UAI 在关节限位内解算骨链，其余骨骼自然随动。模型可以从多个角度检查实际成片。[了解逐骨制作方法](skills/ue-agent-interface/references/motion-authoring.md)
+
+**以下两段作品首次收录于 2026-12-23 的 V0.0.3 阶段展示。**
 
 **左轮逐颗装填**　·　制作模型 **GPT-6.3 Astra**
 
@@ -72,7 +91,7 @@ AI 助手用[同一套 HJSON 操作](#workflow)编辑蓝图、材质、Niagara �
 左侧为[参考视频](https://b23.tv/aFXBFlj)，右侧为 UE 中的双刀、角色和特效。[原速同屏视频](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4)连续播放三遍，方便对照。
 
 <details>
-<summary><strong>往期展示</strong>　·　V0.0.2 与 V0.0.1</summary>
+<summary><strong>往期展示</strong>　·　V0.0.2 建筑漫游和 V0.0.1 灰盒试玩</summary>
 
 ### V0.0.2　·　首次收录 2026-10-31
 
@@ -92,7 +111,7 @@ https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
 
 </details>
 
-编号记录 UAI 在各开发阶段的作品，日期为首次收录时间。源码包不含演示工程。
+展示编号记录开发阶段，源码包不含演示工程。
 
 <a id="workflow"></a>
 
@@ -114,7 +133,7 @@ https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
 
 ## 第一次使用
 
-**UE 5.9.0 · Windows x64 · 插件 0.8.0 · SDK 与 CLI 0.9.0**
+**UE 5.9.0 · Windows x64 · 插件 0.9.0 · SDK 与 CLI 0.10.0**
 
 请使用上方的完整源码包，内含插件、SDK、CLI 和两套 Codex 技能。GitHub 自动生成的源码压缩包缺少子模块。
 
@@ -124,4 +143,4 @@ https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
 
 ## 相关文档
 
-[UE 插件与编译](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.29/README.zh-CN.md) · [Python SDK 和 CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.29/docs/PYTHON_SDK_AND_CLI.md) · [其他版本](docs/UPGRADING.zh-CN.md) · [历次发行](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [许可证](LICENSE)
+[UE 插件与编译](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.31/README.zh-CN.md) · [Python SDK 和 CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.31/docs/PYTHON_SDK_AND_CLI.md) · [其他版本](docs/UPGRADING.zh-CN.md) · [历次发行](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [许可证](LICENSE)

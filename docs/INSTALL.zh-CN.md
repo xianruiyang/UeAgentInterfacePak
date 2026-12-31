@@ -2,20 +2,20 @@
 
 # 在 Windows 上安装 UAI · UE 5.9.0
 
-[下载完整源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) · [返回首页](../README.zh-CN.md)
+[下载完整源码包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-UE5.9.0-Win64-Source.zip) · [返回首页](../README.zh-CN.md)
 
-本指南使用 **插件 0.8.0** 和 **SDK 0.9.0**。请准备 Win64 开发环境、Python 3.10 或更高版本，以及当前引擎要求的 Visual Studio C++ 工具和 Windows SDK。复制和编译插件前先关闭目标项目的编辑器。
+本指南使用 **插件 0.9.0** 和 **SDK 0.10.0**。请准备 Win64 开发环境、Python 3.10 或更高版本，以及当前引擎要求的 Visual Studio C++ 工具和 Windows SDK。复制和编译插件前先关闭目标项目的编辑器。
 
 ## 1. 取得配套文件
 
-把 [UAI 压缩包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip) 解压到项目以外的固定目录。打开 PowerShell，进入能同时看到 `UeAgentInterface`、`UeAgentInterfaceCMD`、`docs` 和 `skills` 的目录。GitHub 自动生成的源码压缩包缺少插件和 SDK。使用 Git 时执行下面两行即可取得完整内容。
+把 [UAI 压缩包](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-UE5.9.0-Win64-Source.zip) 解压到项目以外的固定目录。打开 PowerShell，进入能同时看到 `UeAgentInterface`、`UeAgentInterfaceCMD`、`docs` 和 `skills` 的目录。GitHub 自动生成的源码压缩包缺少插件和 SDK。使用 Git 时执行下面两行即可取得完整内容。
 
 ```powershell
-git clone --recurse-submodules --branch v2026.12.29 https://github.com/xianruiyang/UeAgentInterfacePak.git UAI-5.9
+git clone --recurse-submodules --branch v2026.12.31 https://github.com/xianruiyang/UeAgentInterfacePak.git UAI-5.9
 Set-Location UAI-5.9
 ```
 
-**首次编译直接用原版 UE 5.9.0。** 只有需要特定编辑器行为时才查看[可选引擎补丁](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.29/EnginePatches/README.zh-CN.md)。
+**首次编译直接用原版 UE 5.9.0。** 只有需要特定编辑器行为时才查看[可选引擎补丁](https://github.com/xianruiyang/UeAgentInterface/blob/v2026.12.31/EnginePatches/README.zh-CN.md)。
 
 ## 2. 复制插件并配置项目
 
@@ -75,7 +75,7 @@ python.exe $SDK cli -- --project "$Project" exec project.summary
 ## 5. 开始使用
 
 - **AI 助手**　[安装两个 Codex skill](../skills/README.zh-CN.md)，然后用 Codex 打开项目目录。
-- **Python**　参阅 [SDK 示例](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.29/README.zh-CN.md)。在源码包目录使用 `python.exe $SDK run -- script.py` 运行脚本。
+- **Python**　参阅 [SDK 示例](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.31/README.zh-CN.md)。在源码包目录使用 `python.exe $SDK run -- script.py` 运行脚本。
 - **可选依赖**　`python.exe $SDK install --with-animation` 可安装 NumPy 和 SciPy。录制 MP4 时，把支持 libx264 和 AAC 的 FFmpeg 以及 FFprobe 加入 PATH。
 
 ## 首次连接排查

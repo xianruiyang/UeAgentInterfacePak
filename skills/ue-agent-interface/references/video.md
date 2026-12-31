@@ -21,9 +21,11 @@ with uai.connect_project() as client:
 
 无声循环预览用同一收据分别编码原速和慢放，只采一圈，省去重复渲染。采集区间含首帧、不含与首帧重复的终点，首尾机位和构图也要能衔接。`repeat` 是总播放次数。检查跨圈根位移、接触或引擎实际播放接缝时，另外读取骨轨或采集真实跨圈时段。
 
-场景相机和预览配置仍走各自入口，先设好机位、骨骼显示、曝光和采样。独立 Level Sequence 用下方相机策略和有序 `frames`。采集不会提交草稿、启动 PIE 或代替播放指令。结果返回 `path`、`clock`、`first/last`、`max_gap` 和重复时刻数，按最大采样空档判断能否看清关键变化。合并同一时刻，保留其余间隔。末帧展示时长按间隔中位数估计，不表示额外采到一帧。
+场景相机和预览配置仍走各自入口，先设好机位、骨骼显示、曝光和采样。独立 Level Sequence 用下方相机策略和有序 `frames`。采集不会提交草稿、启动 PIE 或代替播放指令。结果返回 `path`、`clock`、`first/last`、`max_gap` 和重复时刻数，按最大采样空档判断能否看清关键变化。合并同一时刻，保留其余间隔。PIE 用实测停录时刻，其他录制按间隔中位数估计末帧时长。
 
-需要同期声音时，在实时视口、Realtime 或实际连续播放采集加 `audio_seconds=5`，按准备、预热和实际观察时长选择录音秒数。默认录 Editor 主混音，也可指定 `submix`。使用同一 UE 实例的回调和画面采样时间，复核 `audio_offset_samples`、`sample_rate_hz`、`max_callback_error_seconds` 和音轨实况。不能把回调时刻解释为扬声器或屏幕呈现时刻。时间轴跳转与逐帧渲染不能配同期声。音轨缺失、静音、采样不足分别说明。
+[PIE 录音](pie.md#截图与结果) 在启动时传 `audio=True`。录像自动用这一局的游戏时钟与独立混音，不传外部 audio_receipt。
+
+非 PIE 需要同期声音时，在实时视口、Realtime 或实际连续播放采集加 `audio_seconds=5`，按准备、预热和实际观察时长选择录音秒数。默认录 Editor 主混音，也可指定 `submix`。使用同一 UE 实例的回调和画面采样时间，复核 `audio_offset_samples`、`sample_rate_hz`、`max_callback_error_seconds` 和音轨实况。不能把回调时刻解释为扬声器或屏幕呈现时刻。时间轴跳转与逐帧渲染不能配同期声。音轨缺失、静音、采样不足分别说明。
 
 ```python
 pair = uai.video.compare([reference_path, shot["path"]], output_path,

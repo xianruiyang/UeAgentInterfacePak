@@ -22,7 +22,7 @@ description: Unreal Engine 关键基础知识与设计原理。用于需要理�
 | 材质、着色、参数、UV 与编译 | [材质与着色](references/04-materials-shaders/index.md) |
 | System、Emitter、Module、Renderer 与属性 | [Niagara](references/05-niagara-vfx/index.md) |
 | Skeleton、骨骼动画制作、速度曲线、骨链可达性、关节限位、接触、随动、Control Rig、IK 与重定向 | [动画与 Control Rig](references/06-animation-controlrig/index.md) · 先定作用点、运动参照和最少的独立目标。复刻从两端展开处辨认走向。整链试摆验证可达性，中段先交给 IK 与随动。必须亲自原速看完[最终成品](references/06-animation-controlrig/index.md#动画成品验收)的正面和侧面，禁止单机位或只凭数值验收。 |
-| 场地、用途与完整建筑，空间和玩法的相互校正，白盒实测通行、资产替换、光照与视口 | [世界、关卡与渲染](references/07-world-level-rendering/index.md) |
+| 全局布局、场所设计、玩法与视觉、参考图还原、白盒、替换、光照与验收 | [场景与关卡](references/07-world-level-rendering/index.md) |
 | 日志、崩溃、CPU/GPU 性能与调试 | [性能与调试](references/08-performance-debugging/index.md) |
 | C++、反射宏、模块、插件与 API | [C++ 与插件](references/09-cpp-plugins-api/index.md) |
 | Pawn、控制、GameMode、机关状态、存档与重生、输入反馈与音画时序 | [游戏框架与状态](references/10-gameplay-framework/index.md) |

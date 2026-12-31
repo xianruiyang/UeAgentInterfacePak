@@ -3,7 +3,7 @@
 # ![UAI · HJSON for Unreal Engine](docs/images/uai.svg)
 
 <p align="center">
-  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.29/UAI-UE5.9.0-Win64-Source.zip"><strong>Download for UE&nbsp;5.9</strong></a>　<a href="docs/INSTALL.md">Install</a>　<a href="#showcase">Showcase</a>　<a href="#by-task">8 tasks</a>　<a href="docs/releases/2026-12-29.md">Release&nbsp;notes</a>
+  <a href="https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-UE5.9.0-Win64-Source.zip"><strong>Download for UE&nbsp;5.9</strong></a>　<a href="docs/INSTALL.md">Install</a>　<a href="#playtesting">PIE playtest</a>　<a href="#animation">Skeletal animation</a>　<a href="#by-task">8 tasks</a>　<a href="docs/releases/2026-12-31.md">Release&nbsp;notes</a>
 </p>
 
 AI agents use [one HJSON workflow](#workflow) to edit Blueprints, materials, Niagara effects and levels.
@@ -49,11 +49,32 @@ Each row compares the mean of two accepted UAI runs with one MCP run after warm-
 
 </details>
 
+<a id="showcase"></a>
 <a id="效果一览"></a>
 
-## Showcase
+## What else can UAI do?
 
-### V0.0.3　·　First featured Dec 23, 2026
+<a id="playtesting"></a>
+
+### Playtest from the player’s point of view
+
+**Rift Academy**　·　Built and playtested with **GPT-6.3 Astra**　·　Dec 31, 2026
+
+Can the agent find and defeat the first enemy without a route overlay? In this Play in Editor (PIE) run, it chose each move from the player’s view, HUD and game audio. Watch the input strip as it climbs the stairs, takes a hit and counters in the lecture hall.
+
+[![Rift Academy playtest showing the player entering the lecture hall and defeating the first enemy, with timed inputs underneath](docs/showcase/pie/rift-academy.webp)](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-PIE-Rift-Academy.mp4)
+
+**[53-second playtest with game audio ↗](https://github.com/xianruiyang/UeAgentInterfacePak/releases/download/v2026.12.31/UAI-PIE-Rift-Academy.mp4)** (MP4, 33.4 MiB)　·　**[Level design and full walkthrough on Bilibili ↗](https://www.bilibili.com/video/BV14E2Uz7E7T/)**
+
+PIE pauses between decisions. The agent can keep a key down, review a moment without replaying the input, or wait for a change on screen or in the sound. For debugging, it can also inspect existing cameras or query the live world. [See the PIE workflow](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.31/docs/active/pie_flows.md)
+
+<a id="animation"></a>
+
+### Author skeletal animation
+
+Choose a point on a bone or an attached prop, sketch its path with a few targets and set the timing of each motion. UAI solves the joint chain within its limits. The remaining bones follow, and the agent can inspect the result from more than one angle. [See the animation workflow](https://github.com/xianruiyang/UeAgentInterfaceCMD/blob/v2026.12.31/docs/active/t22_sequence_domain.md)
+
+**Both examples first appeared in the V0.0.3 showcase on Dec 23, 2026.**
 
 **Revolver reload**　·　Made with **GPT-6.3 Astra**
 
@@ -70,7 +91,7 @@ Two views of the same eight-second skeletal animation. Six rounds go in one at a
 The [reference](https://b23.tv/aFXBFlj) plays on the left and the Unreal animation on the right. The [full-speed comparison](https://raw.githubusercontent.com/xianruiyang/UeAgentInterfacePak/v2026.12.23/docs/showcase/v0.0.3/dual-blades.mp4) repeats three times.
 
 <details>
-<summary><strong>Earlier showcases</strong>　·　V0.0.2 and V0.0.1</summary>
+<summary><strong>Earlier showcases</strong>　·　V0.0.2 walkthrough and V0.0.1 playable blockout</summary>
 
 ### V0.0.2　·　First featured Oct 31, 2026
 
@@ -90,7 +111,7 @@ https://github.com/user-attachments/assets/2cb24660-7e34-4d27-a46e-383c59d5cac0
 
 </details>
 
-Each ID marks a stage in UAI’s development. Dates show when the demos first appeared in this repository. The source package excludes demo projects.
+Showcase numbers mark development milestones. The source package excludes demo projects.
 
 <a id="workflow"></a>
 
@@ -112,7 +133,7 @@ The same operations work with graph nodes and emitter settings. The full draft s
 
 ## First session
 
-**UE 5.9.0 · Windows x64 · Plugin 0.8.0 · SDK and CLI 0.9.0**
+**UE 5.9.0 · Windows x64 · Plugin 0.9.0 · SDK and CLI 0.10.0**
 
 Use the named source ZIP above. It includes the plugin, SDK, CLI and two Codex skills. GitHub’s automatic source archives omit the submodules.
 
@@ -122,4 +143,4 @@ Use the named source ZIP above. It includes the plugin, SDK, CLI and two Codex s
 
 ## Documentation
 
-[Plugin and build](https://github.com/xianruiyang/UeAgentInterface/tree/v2026.12.29) · [Python SDK and CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.29) · [Other versions](docs/UPGRADING.md) · [Releases](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [License](LICENSE)
+[Plugin and build](https://github.com/xianruiyang/UeAgentInterface/tree/v2026.12.31) · [Python SDK and CLI](https://github.com/xianruiyang/UeAgentInterfaceCMD/tree/v2026.12.31) · [Other versions](docs/UPGRADING.md) · [Releases](https://github.com/xianruiyang/UeAgentInterfacePak/releases) · [License](LICENSE)
